@@ -1,0 +1,71 @@
+# Future Thinking Studio documentation
+
+The user guide and installation guide for [Future Thinking Studio](https://github.com/CoachSteff/future-thinking-studio),
+a web app for learning systems thinking and scenario thinking. You build a causal loop diagram with stocks and
+flows, simulate it, find the feedback loops and system archetypes that drive it, and test strategies across a
+scenario matrix. A presentation mode lets a trainer build the diagram up for a group.
+
+This guide describes **studio version 0.5.0**.
+
+## Who this guide is for
+
+- **Participants** in a workshop who want to look something up while they work.
+- **Trainers and facilitators** who prepare a session and want to know what each step does.
+- **Self-learners** who explore systems thinking on their own.
+- **People who run the studio themselves**, locally or on their own web server, and developers who build an
+  edition on top of it.
+
+You need no background in system dynamics. The guide uses the standard vocabulary of systems thinking, the same
+words the studio uses, and explains each one where it first appears and again in the [glossary](en/guide/glossary.md).
+
+## Two ways to use the studio
+
+| | Community edition | Hosted edition |
+|---|---|---|
+| Where | On your own computer or server | [futurethinkingstudio.coachsteff.live](https://futurethinkingstudio.coachsteff.live) |
+| Install | Yes, see the [installation guide](en/installation.md) | Nothing to install |
+| Account | None | Optional coachsteff.live account |
+| Your models | Kept in your browser | Kept with your account (without an account: only while the tab is open) |
+| Extras | | System archetypes folder for everyone; for Leverage and Leap members an assistant on every step and styling of exported images |
+
+Everything in this guide works in both editions unless a page says it is for the hosted edition.
+
+## Contents
+
+**Installation**
+
+- [Installation guide](en/installation.md): run the community edition, build it, host it, and build your own edition
+
+**User guide**, in the order a workshop uses the studio:
+
+1. [Getting started and the screen layout](en/guide/01-getting-started.md)
+2. [Projects](en/guide/02-projects.md)
+3. [Models: framing, variables, causal links and comments](en/guide/03-models.md)
+4. [Simulate](en/guide/04-simulate.md)
+5. [Feedback loops and system archetypes](en/guide/05-feedback-loops.md)
+6. [Scenarios](en/guide/06-scenarios.md)
+7. [Wind tunnel](en/guide/07-wind-tunnel.md)
+8. [Presentation](en/guide/08-presentation.md)
+9. [The Share menu](en/guide/09-share.md)
+10. [Settings](en/guide/10-settings.md)
+11. [The assistant (hosted edition, members)](en/guide/11-assistant.md)
+
+**Reference**
+
+- [Glossary](en/guide/glossary.md): the systems thinking terms of the studio, in English, Dutch and French
+- [FAQ and troubleshooting](en/guide/faq.md)
+
+## Languages
+
+The studio speaks Dutch, English and French. This guide is written in English first. The English pages live in
+`en/`; translations go in `nl/` and `fr/` with the same file names, and every language shares the screenshots in
+`images/`. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a translation or retake the screenshots.
+
+## Licence
+
+The text and screenshots of this guide are licensed under
+[Creative Commons Attribution-ShareAlike 4.0 International](LICENSE.md) (CC BY-SA 4.0), like the studio's own
+documentation. Credit "Steff Vanhaverbeke, Future Thinking Studio" and share adaptations under the same licence.
+The glossary draws on the studio's terminology lexicon (`docs/lexicon.json`), also CC BY-SA 4.0.
+
+The studio's source code is licensed separately, under AGPL-3.0-or-later; see its repository.
