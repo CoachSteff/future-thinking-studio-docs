@@ -1,0 +1,269 @@
+# 3. Models
+
+The **Models** step is where you build the **causal loop diagram**: variables connected by causal links. As soon
+as a chain of links closes into a circle, the studio shows the **feedback loop** it forms. You can simulate the
+model on the same screen; see [Simulate](04-simulate.md).
+
+- [Frame the model](#frame-the-model)
+- [Variables](#variables)
+- [Causal links](#causal-links)
+- [Exact values and formulas](#exact-values-and-formulas)
+- [Comment boxes](#comment-boxes)
+- [Working on the canvas](#working-on-the-canvas)
+- [Keyboard and trackpad](#keyboard-and-trackpad)
+
+## Frame the model
+
+With nothing selected, the side panel shows **Your model**: the framing. Good framing keeps the diagram small and
+relevant.
+
+![The side panel showing Your model, with the research question being filled in: Why does our service quality drop every time we grow faster? The help below explains what a research question is.](../../images/models-framing.png)
+
+| Field | What to write |
+|---|---|
+| Title | A short name. It appears in the top bar, in the Recent list, in share links and in the file name when you save. |
+| Research question | The question the model helps to answer, for example *why does our quality drop every time we grow faster?* A sharp question decides which variables belong in the model. |
+| Time horizon | How far ahead the simulation looks, from 4 to 120, in weeks, months, quarters or years. Pick a horizon long enough for delays to play out: often two to three times the longest delay. |
+| System boundary | What lies inside the system and what you deliberately leave out. What lies outside but still has influence goes in as an exogenous variable. |
+| Description | A short summary for whoever opens the model later. It also appears in the top bar. |
+
+Text fields are saved when you click outside them (or press `Enter` in the title).
+
+## Variables
+
+A **variable** is a quantity that can rise or fall: *workload*, *customer trust*, *cash cushion*. Avoid actions or
+events such as *sell more*; name what changes instead.
+
+**Add a variable** by double-clicking an empty spot on the canvas, or with **Variable** in the toolbar. It
+appears as *New variable* and is selected straight away, so you can type its name in the side panel.
+
+**Select a variable** by clicking it. The side panel shows its settings:
+
+![The side panel for the variable Active clients: name, variable type (Endogenous selected), kind (Stock selected) and colour.](../../images/models-variable.png)
+
+### Name
+
+What the card shows on the canvas.
+
+### Variable type
+
+The type decides where a variable's value comes from.
+
+| Type | Meaning | Mark on the card |
+|---|---|---|
+| **Endogenous** | Determined inside the system, by the causal links acting on it. Only endogenous variables can be part of a feedback loop and change by themselves during the simulation. A new variable is endogenous. | none |
+| **Policy variable** | An exogenous variable you set yourself as the decision maker: a budget, a price, a rule. It stays constant unless you apply a pulse. Strategies in the [wind tunnel](07-wind-tunnel.md) set only policy variables. | sliders icon |
+| **Exogenous** | Determined outside the system, like the market or regulation. It influences the system, but the system does not influence it. The axes of the [scenario matrix](06-scenarios.md) are exogenous variables. | cloud icon |
+
+### Kind: stock or auxiliary
+
+Only for endogenous variables. This is the distinction system dynamics rests on.
+
+- An **auxiliary** follows its causes: when a cause changes, it changes along, and when the causes fall back, it
+  falls back too. A new variable is an auxiliary.
+- A **stock** accumulates: its causes make something flow in or out per time unit, and what is in it stays.
+  Clients, cash, knowledge and inventory are stocks. Growth and memory live in stocks: a reinforcing loop without
+  a stock does not grow by itself.
+
+### Colour
+
+Give variables a colour to group them, for example everything about clients or everything about the team. The
+colour follows the variable everywhere: its card, its line in the behaviour-over-time chart and the dots that
+leave it during a simulation. A colour changes nothing in how the model behaves.
+
+### Initial value
+
+The variable's value when the simulation starts, on a slider from *Very low* to *Very high*. Without a unit it
+is an index: 50 is average (*Medium*), 100 is high, and a stock can grow far beyond it. The card shows the value
+as a bar and a word; beyond the scale it shows how many times, for example *Very high ×3.2*. With ƒx you give an
+exact number and a unit; see [Exact values](#exact-values-and-formulas).
+
+### Performance indicator
+
+Mark whether a higher or a lower value of this variable is desirable: **No**, **Higher is better** or **Lower is
+better**. Performance indicators are what the [wind tunnel](07-wind-tunnel.md) uses to judge strategies, and what
+the scenario cards summarise. Choose *No* for variables the model needs but that are not good or bad in
+themselves.
+
+### Show in the behaviour-over-time graph
+
+Ticked variables appear as a line in the chart under the canvas. Pick a few that tell the story. A new variable
+is ticked.
+
+### Definition
+
+Write down what exactly you mean by this variable and which assumption you make. A shared definition keeps
+participants from talking about different things.
+
+### Delete
+
+The bin at the top of the panel, or `Delete` / `Backspace` on the keyboard, removes the variable and every
+causal link to and from it. **Undo** brings it back.
+
+## Causal links
+
+A **causal link** is an arrow from a cause to an effect.
+
+**Draw a link:** every variable has small bullets on its edges. Drag from a bullet to another variable. If the
+link already exists, the studio selects it instead of drawing a second one. A link drawn back along an existing
+one bends the other way, so the two stay readable.
+
+**Select a link** by clicking it. The side panel shows a sentence that reads the link out loud, such as *When AI
+adoption in the market increases, Active clients decreases, after a long delay.*
+
+![The side panel for the causal link from AI adoption in the market to Active clients: the sentence that reads the link, polarity set to Opposite, strength Moderate and delay Long. The selected link is highlighted on the canvas.](../../images/models-link.png)
+
+### Polarity: same or opposite
+
+Polarity says which way the effect moves when the cause changes. It says nothing about good or bad.
+
+- **Same**: cause and effect change in the same direction. When the cause rises the effect rises; when it falls
+  the effect falls. *More marketing, more clients.*
+- **Opposite**: cause and effect change in opposite directions. *More workload, less quality.* On the canvas an
+  opposite link is drawn dashed.
+
+The mark on each arrow shows the polarity. By default the studio uses the system dynamics marks **+** (same) and
+**−** (opposite). Under **Settings > Diagram** you can switch to Senge's **s** (same) and **o** (opposite):
+
+![The same diagram with the Senge marks: s on same-direction links and o on opposite links.](../../images/models-marks-senge.png)
+
+Polarity decides whether a feedback loop is reinforcing or balancing. See [Feedback loops](05-feedback-loops.md).
+
+### Strength
+
+How strongly the effect responds to a change in the cause: **Weak**, **Moderate** or **Strong**. A strong link
+lets a loop dominate sooner; a weak link passes on only part of the change.
+
+### Delay
+
+How long it takes before a change in the cause reaches the effect: **None**, **Short** or **Long**. On the canvas
+two marks across the link show a short delay, three marks a long one. Delays are a major source of surprising
+behaviour: in a balancing loop they cause overshoot and oscillation.
+
+### Shape and docking
+
+The shape of a link only serves readability; it changes nothing in how the model behaves.
+
+- Drag the **middle** of a link to bend its arc.
+- Drag one of the **blue ends** of a selected link to another bullet, or to any spot on a variable's edge, to make
+  the link leave or arrive elsewhere.
+- **Pick bullets automatically** appears on a link whose ends you placed yourself; it lets the studio choose the
+  bullets again.
+
+## Exact values and formulas
+
+You can build and run a whole model without a single number. Behind the **ƒx** button the same model takes exact
+values. The simple choices are not a rougher model: each stands for a fixed exact value, and ƒx only lets you
+replace it. ƒx opens by itself on a variable or link that already has exact values.
+
+### On a variable
+
+Click **ƒx** next to *Initial value*:
+
+![The side panel of a variable with ƒx open: unit, starting value, minimum and maximum, the May go below zero box, then the performance indicator, the chart tick box and the definition.](../../images/models-variable-fx.png)
+
+| Field | Meaning |
+|---|---|
+| Unit | For example *clients* or *EUR*. With a unit the card shows the number and the unit. Without one, the value is an index where 50 is average and 100 is high. |
+| Starting value | The exact value at the start. |
+| Minimum / Maximum | Limits. By default a variable cannot go below zero and has no upper limit. If you want a ceiling, set it here, or better, draw it as a balancing loop in the model. |
+| May go below zero | Allows negative values, for something like a cash balance. |
+| Formula | Endogenous auxiliaries only: see below. |
+
+### On a link
+
+Click **ƒx** next to *Exact values* in the link's panel:
+
+![The side panel of a link with ƒx open: Effect in % set to 1 and Delay in time units empty, showing default 6.](../../images/models-link-fx.png)
+
+| Field | Meaning |
+|---|---|
+| Effect in % | Into a **stock**: the share of the cause that flows in per time unit (out, for an opposite link). Into an **auxiliary**: how much the effect moves with every change of the cause; 100 % is one to one. Empty means the strength you chose above. |
+| Delay in time units | How long the effect takes to follow, in the model's time unit. After the delay about two thirds of the change has come through. Empty means the delay you chose above. |
+
+The fields show the default they stand for when empty. The simple choices correspond to these exact values:
+
+| Strength | Into an auxiliary | Into a stock, per time unit |
+|---|---|---|
+| Weak | 50 % | 5 % |
+| Moderate | 100 % | 10 % |
+| Strong | 200 % | 20 % |
+
+| Delay | None | Short | Long |
+|---|---|---|---|
+| Time units | 0 | 2 | 6 |
+
+### Formulas
+
+An endogenous auxiliary can compute its value with a **formula** instead of the percentages on its arrows. Draw
+the arrows into the variable first: a formula computes with its causes, and the panel lists them so you can click
+to insert one.
+
+- Use the names as they appear on the canvas, in square brackets when they have several words:
+  `[Active clients] * Churn rate`.
+- Compute with `+ - * / ^` and brackets; compare with `< > =` (the outcome is 1 or 0).
+- Functions: `min`, `max`, `abs`, `exp`, `ln`, `sqrt`, `round` and `if(condition, then, else)`.
+- A flow is a formula plus an arrow of 100 % into a stock.
+
+With a formula, the starting value is the formula's outcome, and the percentages on the arrows into that variable
+no longer count. The panel tells you when it cannot read a formula, names an unknown function or variable, or
+points out a variable without an arrow into this one.
+
+How every rule of the simulation works, with a worked example, is in the studio's
+[model rules](https://github.com/CoachSteff/future-thinking-studio/blob/main/docs/model-rules.md).
+
+## Comment boxes
+
+Comment boxes hold explanation, a story or questions for the group, right on the canvas. They do not take part
+in the simulation.
+
+- **Add** one with **Comment** in the toolbar. It opens ready for typing.
+- **Write** in it with markdown: `# Heading`, `**bold**`, `*italic*`, `~~strikethrough~~`, `- bullet`,
+  `1. numbered`, `> quote`, `` `code` `` and `[link](https://...)`. While you type you see the characters.
+
+  ![A new comment box being written on the canvas, showing the markdown characters as typed.](../../images/models-comment-editing.png)
+
+- **Finish** by clicking outside the box (or `Esc`, or `Cmd`/`Ctrl` + `Enter`). The box then shows the formatted
+  text.
+- **Edit** again by double-clicking the box.
+- **Move** it by dragging; **change its width** with the handle on its side.
+- **Colour:** select the box and pick a colour in the side panel, to make it stand out or to link it to variables
+  of the same colour.
+
+![A comment box titled Our story, with bold text and two bullet questions, placed in an empty corner of the canvas. The side panel shows the comment's colours and the markdown cheat sheet.](../../images/models-comment.png)
+
+## Working on the canvas
+
+- **Move a variable** by dragging it. While you drag, the card **snaps** into line when its centre comes close to
+  another card's centre line, and a guide line shows the alignment.
+- **Select several** by dragging across an empty spot: a selection box selects every variable and comment it
+  touches. Drag one of them to move the whole group together, or delete them together.
+
+  ![A selection box has selected Marketing push, Active clients, Word of mouth and Service quality, which are outlined in blue.](../../images/models-selection.png)
+
+- **Copy, cut and paste** a selection with `Cmd`/`Ctrl` + `C`, `X` and `V`, also into another model: copy here,
+  open the other model, paste.
+- **Undo** and **Redo** are in the toolbar.
+- **Zoom** with the buttons at the bottom left (between 30 % and 250 %); the frame button **fits** the whole
+  diagram on screen.
+
+## Keyboard and trackpad
+
+| Action | How |
+|---|---|
+| Add a variable | Double-click an empty spot |
+| Select several | Drag across an empty spot |
+| Move the canvas | Hold the space bar and drag; or scroll with two fingers on a trackpad; or drag with the middle mouse button; on a touch screen, drag with a finger |
+| Zoom | Pinch on a trackpad, or `Ctrl`/`Cmd` + scroll, around the pointer; or the + and − buttons |
+| Nudge the selection | Arrow keys move it 1 pixel; with `Shift`, 10 pixels |
+| Copy, cut, paste | `Cmd`/`Ctrl` + `C`, `X`, `V` |
+| Delete the selection | `Delete` or `Backspace` |
+| Undo / redo | `Cmd`/`Ctrl` + `Z` / `Cmd`/`Ctrl` + `Shift` + `Z` |
+| Deselect, close the side panel | `Esc` |
+| Play or pause the simulation | Space bar, while the simulation panel is open |
+
+Keyboard shortcuts do nothing while you are typing in a text field.
+
+---
+
+Previous: [Projects](02-projects.md) · Next: [Simulate](04-simulate.md)
