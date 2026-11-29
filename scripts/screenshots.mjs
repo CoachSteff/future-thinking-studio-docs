@@ -1,0 +1,337 @@
+// Takes the guide's screenshots from a running studio and saves them as PNG under images/.
+//
+//   node scripts/screenshots.mjs                 every shot
+//   node scripts/screenshots.mjs map-overview    only the shots whose name contains this text
+//
+// Needs the community edition on http://localhost:4110 (npm run dev in future-thinking-studio) and, for the
+// member screens, the hosted mock on http://localhost:4120 (npm run dev:mock in future-thinking-studio-hosted).
+import { mkdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { launch } from './cdp.mjs';
+
+const STUDIO = process.env.STUDIO_URL ?? 'http://localhost:4110';
+const HOSTED = process.env.HOSTED_URL ?? 'http://localhost:4120';
+const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'images');
+mkdirSync(OUT, { recursive: true });
+
+const STARTER = 'agency-growth-burnout';
+
+/** Fresh storage, then the studio's own preference keys: English, light, default text size. */
+async function open(b, base, path, prefs = {}) {
+  // A fresh query string forces a real page load, even when only the #step would differ.
+  await b.goto(`${base}/?fresh=${Date.now()}#/settings`, 800);
+  const p = { locale: 'en', theme: 'light', ...prefs };
+  await b.evaluate(`(() => {
+    localStorage.clear(); sessionStorage.clear();
+    localStorage.setItem('fts-locale', JSON.stringify({ state: { locale: ${JSON.stringify(p.locale)} }, version: 0 }));
+    localStorage.setItem('fts-theme', JSON.stringify({ state: { theme: ${JSON.stringify(p.theme)} }, version: 0 }));
+    ${p.preferences ? `localStorage.setItem('fts-preferences', JSON.stringify({ state: ${JSON.stringify(p.preferences)}, version: 0 }));` : ''}
+  })()`);
+  await b.goto(`${base}${path}`, 1200);
+}
+
+/** The centre of a variable card, found by its name on the canvas. */
+async function card(b, name) {
+  return b.evaluate(`(() => {
+    const el = [...document.querySelectorAll('[data-factor-id]')].find((e) => e.textContent.includes(${JSON.stringify(name)}));
+    const r = el.getBoundingClientRect();
+    return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+  })()`);
+}
+
+/** The centre of a loop marker (R1, B2 ...) on the canvas. */
+async function marker(b, code) {
+  return b.evaluate(`(() => {
+    const el = [...document.querySelectorAll('svg text')].find((e) => e.textContent.trim() === ${JSON.stringify(code)});
+    const r = el.getBoundingClientRect();
+    return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+  })()`);
+}
+
+/** Clicks the polarity mark of a link, which selects it. */
+async function clickLink(b, id) {
+  const r = await b.evaluate(`(() => {
+    const g = document.querySelector('[data-link-visual="${id}"]') ?? document.querySelector('[data-link-id="${id}"]');
+    const r = g.getBoundingClientRect();
+    return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+  })()`);
+  await b.clickAt(r.x, r.y);
+}
+
+const shots = {
+  // Getting started
+  async 'layout-overview'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    await b.shot(join(OUT, 'layout-overview.png'));
+  },
+  async 'layout-sidebar-collapsed'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    await b.click('text=Collapse sidebar');
+    await b.sleep(400);
+    await b.shot(join(OUT, 'layout-sidebar-collapsed.png'));
+  },
+  // Projects
+  async 'projects-my-models'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/projects`);
+    await b.click('text=New folder');
+    await b.type('Workshop March');
+    await b.click('text=Create');
+    await b.sleep(400);
+    await b.shot(join(OUT, 'projects-my-models.png'));
+  },
+  async 'projects-starters'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/projects`);
+    await b.click('text=Starter models');
+    await b.sleep(400);
+    await b.shot(join(OUT, 'projects-starters.png'));
+  },
+  async 'models-blank'(b) {
+    await open(b, STUDIO, `/#/projects`);
+    await b.click('text=New model');
+    await b.sleep(600);
+    await b.shot(join(OUT, 'models-blank.png'));
+  },
+  // Models step
+  async 'models-framing'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    await b.click('textarea', { nth: 0 });
+    await b.type('Why does our service quality drop every time we grow faster?');
+    await b.sleep(300);
+    await b.shot(join(OUT, 'models-framing.png'));
+  },
+  async 'models-variable'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    const c = await card(b, 'Active clients');
+    await b.clickAt(c.x, c.y);
+    await b.shot(join(OUT, 'models-variable.png'));
+  },
+  async 'models-variable-fx'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    const c = await card(b, 'Active clients');
+    await b.clickAt(c.x, c.y);
+    await b.evaluate(`(() => { const t = document.querySelector('button[title="Exact values"]'); if (t.getAttribute('aria-pressed') !== 'true') t.click(); })()`);
+    await b.sleep(300);
+    await b.evaluate(`document.querySelector('aside .overflow-y-auto').scrollTop = 520`);
+    await b.sleep(300);
+    await b.shot(join(OUT, 'models-variable-fx.png'));
+  },
+  async 'models-link'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    await clickLink(b, 'l10');
+    await b.shot(join(OUT, 'models-link.png'));
+    // This starter link already has exact values, so its ƒx section is open; open it when it is not.
+    await b.evaluate(`(() => { const t = document.querySelector('button[title="Exact values"]'); if (t.getAttribute('aria-pressed') !== 'true') t.click(); })()`);
+    await b.sleep(300);
+    await b.evaluate(`document.querySelector('aside .overflow-y-auto').scrollTop = 2000`);
+    await b.sleep(300);
+    await b.shot(join(OUT, 'models-link-fx.png'));
+  },
+  async 'models-comment'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    await b.click('text=Comment');
+    await b.sleep(400);
+    await b.type('## Our story\nGrowth feels great until **quality** slips.\n- Who notices first?\n- How long does it take?');
+    await b.sleep(300);
+    await b.clickAt(930, 760);
+    await b.sleep(400);
+    const n = await b.locate('[data-note-id]');
+    await b.drag({ x: n.x + n.w / 2, y: n.y + 12 }, { x: 390, y: 150 });
+    await b.sleep(300);
+    await b.shot(join(OUT, 'models-comment.png'));
+    const m = await b.locate('[data-note-id]');
+    await b.clickAt(m.x + m.w / 2, m.y + m.h / 2, 2);
+    await b.sleep(400);
+    await b.shot(join(OUT, 'models-comment-editing.png'));
+  },
+  async 'models-selection'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    await b.drag({ x: 270, y: 260 }, { x: 700, y: 590 });
+    await b.sleep(300);
+    await b.shot(join(OUT, 'models-selection.png'));
+  },
+  async 'models-marks-senge'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`, { preferences: { polarityNotation: 'senge' } });
+    await b.shot(join(OUT, 'models-marks-senge.png'));
+  },
+  // Simulate
+  async 'simulate-running'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    await b.click('text=Simulate');
+    await b.sleep(9000);
+    await b.shot(join(OUT, 'simulate-running.png'));
+  },
+  async 'simulate-pulse'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    await b.click('text=Simulate');
+    await b.sleep(2500);
+    await b.click('text=Pause');
+    const c = await card(b, 'Marketing push');
+    await b.clickAt(c.x, c.y);
+    await b.sleep(300);
+    await b.shot(join(OUT, 'simulate-pulse.png'));
+  },
+  async 'simulate-predict'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    await b.click('text=Simulate');
+    await b.sleep(500);
+    await b.click('text=Pause');
+    await b.click('[aria-label="Start over"]');
+    await b.click('text=Predict first');
+    await b.sleep(400);
+    await b.shot(join(OUT, 'simulate-predict.png'));
+    await b.click('text=Overshoot and collapse');
+    await b.click('text=Simulate');
+    await b.sleep(19000);
+    await b.shot(join(OUT, 'simulate-compare.png'));
+  },
+  async 'simulate-chart-full'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    await b.click('text=Simulate');
+    await b.sleep(19000);
+    await b.click('text=Full');
+    await b.sleep(400);
+    await b.shot(join(OUT, 'simulate-chart-full.png'));
+  },
+  // Feedback loops
+  async 'loops-loop'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    const m = await marker(b, 'B2');
+    await b.clickAt(m.x, m.y);
+    await b.shot(join(OUT, 'loops-loop.png'));
+    await b.evaluate(`document.querySelector('aside .overflow-y-auto').scrollTop = 2000`);
+    await b.sleep(300);
+    await b.shot(join(OUT, 'loops-loop-archetype.png'));
+  },
+  async 'loops-overview'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    await b.evaluate(`document.querySelector('aside .overflow-y-auto').scrollTop = 2000`);
+    await b.sleep(300);
+    await b.shot(join(OUT, 'loops-overview.png'));
+  },
+  // Scenarios, wind tunnel, presentation
+  async 'scenarios-matrix'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/futures`);
+    await b.shot(join(OUT, 'scenarios-matrix.png'));
+  },
+  async 'scenarios-setup'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/futures`);
+    await b.click('text=Delete the scenario matrix');
+    await b.sleep(500);
+    await b.shot(join(OUT, 'scenarios-setup.png'));
+  },
+  async 'windtunnel'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/stress`);
+    await b.shot(join(OUT, 'windtunnel.png'));
+  },
+  async 'presentation'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/present`);
+    await b.key('ArrowRight');
+    await b.key('ArrowRight');
+    await b.sleep(500);
+    await b.shot(join(OUT, 'presentation.png'));
+  },
+  async 'presentation-full'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/present`);
+    await b.click('[aria-label="Present full screen"]');
+    await b.sleep(700);
+    await b.key('ArrowRight');
+    await b.key('ArrowRight');
+    await b.key('ArrowRight');
+    await b.sleep(600);
+    await b.shot(join(OUT, 'presentation-full.png'));
+  },
+  // Share
+  async 'share-menu'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    await b.click('text=Share');
+    await b.shot(join(OUT, 'share-menu.png'));
+  },
+  async 'share-qr'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    await b.click('text=Share');
+    await b.click('text=Show QR code');
+    await b.sleep(500);
+    await b.shot(join(OUT, 'share-qr.png'));
+  },
+  // Settings
+  async 'settings-'(b) {
+    for (const [section, file] of [['Appearance', 'settings-appearance'], ['Language', 'settings-language'], ['Diagram', 'settings-diagram'], ['Charts', 'settings-charts'], ['About', 'settings-about']]) {
+      await open(b, STUDIO, `/?starter=${STARTER}#/settings`);
+      await b.click(`text=${section}`);
+      await b.sleep(400);
+      await b.shot(join(OUT, `${file}.png`));
+    }
+  },
+  async 'settings-text-larger'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`, { preferences: { textSize: 'large', cardShadows: true } });
+    await b.shot(join(OUT, 'settings-text-larger.png'));
+  },
+  // Hosted edition (mock)
+  async 'hosted-signed-out'(b) {
+    await open(b, HOSTED, `/?mock=out&starter=${STARTER}#/projects`);
+    await b.shot(join(OUT, 'hosted-signed-out.png'));
+  },
+  async 'hosted-member-projects'(b) {
+    await open(b, HOSTED, `/?mock=assistant&starter=${STARTER}#/projects`);
+    await b.sleep(800);
+    await b.shot(join(OUT, 'hosted-member-projects.png'));
+  },
+  async 'hosted-archetypes'(b) {
+    await open(b, HOSTED, `/?mock=assistant#/projects`);
+    await b.sleep(800);
+    await b.click('text=System archetypes');
+    await b.sleep(500);
+    await b.shot(join(OUT, 'hosted-archetypes.png'));
+  },
+  async 'hosted-share-menu'(b) {
+    await open(b, HOSTED, `/?mock=assistant&starter=${STARTER}#/map`);
+    await b.sleep(800);
+    await b.click('text=Share');
+    await b.shot(join(OUT, 'hosted-share-menu.png'));
+  },
+  async 'hosted-assistant'(b) {
+    await open(b, HOSTED, `/?mock=assistant&starter=${STARTER}#/map`);
+    await b.sleep(800);
+    await b.click('[aria-label="Open the assistant"]');
+    await b.sleep(400);
+    await b.click('[placeholder="Your question about this model"]');
+    await b.type('Which loop slows our growth, and where is the delay?');
+    await b.sleep(300);
+    await b.shot(join(OUT, 'hosted-assistant.png'));
+  },
+  async 'hosted-settings'(b) {
+    for (const [section, file] of [['Exporting images', 'hosted-settings-export'], ['Profile', 'hosted-settings-profile']]) {
+      await open(b, HOSTED, `/?mock=assistant&starter=${STARTER}#/settings`);
+      await b.sleep(800);
+      await b.click(`text=${section}`);
+      await b.sleep(400);
+      await b.shot(join(OUT, `${file}.png`));
+    }
+  },
+  async 'hosted-account-menu'(b) {
+    await open(b, HOSTED, `/?mock=assistant&starter=${STARTER}#/map`);
+    await b.sleep(800);
+    await b.click('[aria-label="Your account"]');
+    await b.sleep(300);
+    await b.shot(join(OUT, 'hosted-account-menu.png'));
+  },
+};
+
+const only = process.argv[2];
+const b = await launch();
+try {
+  for (const [name, take] of Object.entries(shots)) {
+    if (only && !name.includes(only)) continue;
+    process.stdout.write(`${name} ... `);
+    try {
+      await take(b);
+      console.log('ok');
+    } catch (e) {
+      console.log(`FAILED: ${e.message}`);
+      process.exitCode = 1;
+    }
+  }
+} finally {
+  await b.close();
+}
