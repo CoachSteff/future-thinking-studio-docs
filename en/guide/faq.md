@@ -70,21 +70,37 @@ shows at most 24 loops, shortest first; a longer loop is not marked. Keep in min
 variable is meant to be set from outside the system, so a loop through one usually means its type should be
 *Endogenous*.
 
+**Nothing moves when I press Simulate.**
+A model with every variable at 50, the middle, is at rest: no cause pushes anything. Set a policy variable above or
+below 50, or give a variable a pulse during the run, and the loops start to work.
+
 **My reinforcing loop does not grow.**
-A loop without a stock has no memory: it moves only through a pulse or a change from outside. If something in the
-loop accumulates, such as clients, cash or knowledge, make that variable a stock. The loop panel warns about this.
+A loop of plain variables (levels) grows as soon as something pushes it away from the middle; see the question
+above. A loop in which every variable has a unit or a formula has no memory: it moves only through a pulse or a
+change from outside. If something in the loop accumulates, such as clients, cash or knowledge, make that variable
+a stock. The loop panel warns about this.
+
+**My reinforcing loop stops at 100.**
+That is the top of the index: a variable without a unit stops at 100, like a glass that is full. If it should keep
+growing, for example a stock that keeps piling up, tick **May grow above 100** behind ƒx, or give it a unit.
 
 **A variable grows without limit.**
-That is correct behaviour for a dominant reinforcing loop: the studio adds no limits of its own. Add the balancing
-loop that would slow it in reality, or set a maximum under ƒx.
+That is correct behaviour for a dominant reinforcing loop through a stock with a unit, or an index allowed above
+100: the studio adds no limits of its own. Add the balancing loop that would slow it in reality, or set a maximum
+under ƒx.
 
 **Is a link with an opposite polarity bad?**
 No. Same and opposite describe the direction of change only: *more workload, less quality* is opposite, *more
 marketing, more clients* is same. Whether an effect is desirable is a separate question, which you answer with
 performance indicators.
 
-**Why can I not pick a kind (stock or auxiliary) for this variable?**
+**Why can I not pick a kind (level, stock or auxiliary) for this variable?**
 Kind is only for endogenous variables. Policy and exogenous variables are set from outside the system.
+
+**Why does the kind say Level for one variable and Auxiliary for another?**
+A plain variable, without a unit or formula, is a level: it moves gradually between 0 and 100. Give it a unit or a
+formula behind ƒx and it becomes an auxiliary, which follows the exact rule of system dynamics. Either way you can
+choose **Stock** instead. See [Models](03-models.md#kind-level-stock-or-auxiliary).
 
 **My formula shows an error.**
 Use the names as on the canvas, in square brackets when they contain spaces, and draw an arrow from every variable

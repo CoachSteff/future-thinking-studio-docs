@@ -39,7 +39,7 @@ appears as *New variable* and is selected straight away, so you can type its nam
 
 **Select a variable** by clicking it. The side panel shows its settings:
 
-![The side panel for the variable Active clients: name, variable type (Endogenous selected), kind (Stock selected) and colour.](../../images/models-variable.png)
+![The side panel for the variable Active clients: name, variable type (Endogenous selected), kind with the choices Level and Stock (Stock selected) and colour.](../../images/models-variable.png)
 
 ### Name
 
@@ -55,15 +55,23 @@ The type decides where a variable's value comes from.
 | **Policy variable** | An exogenous variable you set yourself as the decision maker: a budget, a price, a rule. It stays constant unless you apply a pulse. Strategies in the [wind tunnel](07-wind-tunnel.md) set only policy variables. | sliders icon |
 | **Exogenous** | Determined outside the system, like the market or regulation. It influences the system, but the system does not influence it. The axes of the [scenario matrix](06-scenarios.md) are exogenous variables. | cloud icon |
 
-### Kind: stock or auxiliary
+### Kind: level, stock or auxiliary
 
-Only for endogenous variables. This is the distinction system dynamics rests on.
+Only for endogenous variables. The panel offers two choices, and which two depends on whether the variable has
+exact values behind ƒx.
 
-- An **auxiliary** follows its causes: when a cause changes, it changes along, and when the causes fall back, it
-  falls back too. A new variable is an auxiliary.
-- A **stock** accumulates: its causes make something flow in or out per time unit, and what is in it stays.
-  Clients, cash, knowledge and inventory are stocks. Growth and memory live in stocks: a reinforcing loop without
-  a stock does not grow by itself.
+- A **level** is a plain variable: no unit and no formula. It is how a causal loop diagram reads, and a new
+  variable is a level. It sits between 0 and 100, with 50 in the middle, and moves gradually towards where its
+  causes push it. While a simulation runs its card fills and drains. A reinforcing loop of levels fills up, a
+  balancing loop of levels settles.
+- A **stock** accumulates: its causes make something flow in or out per time unit, and what is in it stays, even
+  when the causes fall back. Clients, cash, knowledge and inventory are stocks. Mark a variable as a stock when
+  something really piles up.
+- An **auxiliary** follows its causes directly, the exact rule of system dynamics: when a cause changes, it changes
+  along, and when the causes fall back, it falls back too. A variable becomes an auxiliary when you give it a unit
+  or a formula behind ƒx, such as revenue in EUR or crowding as customers above capacity.
+
+So a plain variable reads **Level / Stock**, and one with a unit or formula reads **Auxiliary / Stock**.
 
 ### Colour
 
@@ -74,9 +82,11 @@ leave it during a simulation. A colour changes nothing in how the model behaves.
 ### Initial value
 
 The variable's value when the simulation starts, on a slider from *Very low* to *Very high*. Without a unit it
-is an index: 50 is average (*Medium*), 100 is high, and a stock can grow far beyond it. The card shows the value
-as a bar and a word; beyond the scale it shows how many times, for example *Very high ×3.2*. With ƒx you give an
-exact number and a unit; see [Exact values](#exact-values-and-formulas).
+is an index from 0 to 100: 50 is the middle (*Medium*), 100 is high. Above or below the middle a variable pushes
+its effects from the very start: a policy variable at 80 pushes them up from the first month, one at 20 pushes
+them down. A model with everything at 50 stays at rest until something moves it. The card shows the value as a
+bar and a word; beyond the scale it shows how many times, for example *Very high ×3.2*. With ƒx you give an exact
+number and a unit; see [Exact values](#exact-values-and-formulas).
 
 ### Performance indicator
 
@@ -132,7 +142,9 @@ Polarity decides whether a feedback loop is reinforcing or balancing. See [Feedb
 ### Strength
 
 How strongly the effect responds to a change in the cause: **Weak**, **Moderate** or **Strong**. A strong link
-lets a loop dominate sooner; a weak link passes on only part of the change.
+lets a loop dominate sooner. Into a level, every strength passes on a little more than it gets (see the table
+under [On a link](#on-a-link)), so a reinforcing loop of levels always grows until it fills up; a stronger link
+only makes it fill faster.
 
 ### Delay
 
@@ -160,15 +172,16 @@ replace it. ƒx opens by itself on a variable or link that already has exact val
 
 Click **ƒx** next to *Initial value*:
 
-![The side panel of a variable with ƒx open: unit, starting value, minimum and maximum, the May go below zero box, then the performance indicator, the chart tick box and the definition.](../../images/models-variable-fx.png)
+![The side panel of a variable with ƒx open: unit, starting value, minimum and maximum (the maximum showing 100), the boxes May grow above 100 (no ceiling) and May go below zero, then the performance indicator, the chart tick box and the definition.](../../images/models-variable-fx.png)
 
 | Field | Meaning |
 |---|---|
-| Unit | For example *clients* or *EUR*. With a unit the card shows the number and the unit. Without one, the value is an index where 50 is average and 100 is high. |
+| Unit | For example *clients* or *EUR*. With a unit the card shows the number and the unit, and the variable becomes an auxiliary instead of a level. Without one, the value is an index from 0 to 100 with 50 in the middle. |
 | Starting value | The exact value at the start. |
-| Minimum / Maximum | Limits. By default a variable cannot go below zero and has no upper limit. If you want a ceiling, set it here, or better, draw it as a balancing loop in the model. |
+| Minimum / Maximum | Limits. By default a variable cannot go below zero. An index (no unit) stops at 100; a variable with a unit has no upper limit. If you want a ceiling, set it here, or better, draw it as a balancing loop in the model. |
+| May grow above 100 (no ceiling) | Only for an index: lets it grow past 100, for a stock without a unit that keeps piling up. The Maximum field is then switched off. |
 | May go below zero | Allows negative values, for something like a cash balance. |
-| Formula | Endogenous auxiliaries only: see below. |
+| Formula | Endogenous variables only: see below. A formula makes the variable an auxiliary. |
 
 ### On a link
 
@@ -178,16 +191,21 @@ Click **ƒx** next to *Exact values* in the link's panel:
 
 | Field | Meaning |
 |---|---|
-| Effect in % | Into a **stock**: the share of the cause that flows in per time unit (out, for an opposite link). Into an **auxiliary**: how much the effect moves with every change of the cause; 100 % is one to one. Empty means the strength you chose above. |
+| Effect in % | Into a **level**: how far the effect is pushed from its middle, as a share of how far the cause sits from its own middle. At 130 %, a cause 10 above the middle pushes the effect 13 above it. Into a **stock**: the share of the cause that flows in per time unit (out, for an opposite link). Into an **auxiliary**: how much the effect moves with every change of the cause; 100 % is one to one. Empty means the strength you chose above. |
 | Delay in time units | How long the effect takes to follow, in the model's time unit. After the delay about two thirds of the change has come through. Empty means the delay you chose above. |
 
 The fields show the default they stand for when empty. The simple choices correspond to these exact values:
 
-| Strength | Into an auxiliary | Into a stock, per time unit |
-|---|---|---|
-| Weak | 50 % | 5 % |
-| Moderate | 100 % | 10 % |
-| Strong | 200 % | 20 % |
+| Strength | Into a level | Into an auxiliary | Into a stock, per time unit |
+|---|---|---|---|
+| Weak | 110 % | 50 % | 5 % |
+| Moderate | 130 % | 100 % | 10 % |
+| Strong | 160 % | 200 % | 20 % |
+
+The percentages into a level are above 100 % on purpose. Around a reinforcing loop each link passes on a little
+more than it got, so the loop grows until it fills up (or empties): an S-curve. Around a balancing loop the same
+links pull back, so the loop settles, overshooting a little, and swings for longer when it holds a delay. A level
+moves towards where its causes push it with a lag: it closes about two thirds of the gap in 2 time units.
 
 | Delay | None | Short | Long |
 |---|---|---|---|
@@ -195,7 +213,7 @@ The fields show the default they stand for when empty. The simple choices corres
 
 ### Formulas
 
-An endogenous auxiliary can compute its value with a **formula** instead of the percentages on its arrows. Draw
+An endogenous variable can compute its value with a **formula** instead of the percentages on its arrows. Draw
 the arrows into the variable first: a formula computes with its causes, and the panel lists them so you can click
 to insert one.
 
@@ -205,8 +223,8 @@ to insert one.
 - Functions: `min`, `max`, `abs`, `exp`, `ln`, `sqrt`, `round` and `if(condition, then, else)`.
 - A flow is a formula plus an arrow of 100 % into a stock.
 
-With a formula, the starting value is the formula's outcome, and the percentages on the arrows into that variable
-no longer count. The panel tells you when it cannot read a formula, names an unknown function or variable, or
+A variable with a formula is an auxiliary. Its starting value is the formula's outcome, and the percentages on the
+arrows into that variable no longer count. The panel tells you when it cannot read a formula, names an unknown function or variable, or
 points out a variable without an arrow into this one.
 
 How every rule of the simulation works, with a worked example, is in the studio's

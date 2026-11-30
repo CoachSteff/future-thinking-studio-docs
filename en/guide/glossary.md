@@ -48,6 +48,7 @@ and o. They describe the direction of change, never whether an effect is good or
 | Causal link | Causale relatie | Lien causal |
 | Causal loop diagram (CLD) | Causaal lusdiagram | Diagramme causal |
 | Delay (\|\|) | Vertraging | Retard |
+| Level | Niveau | Niveau |
 | Endogenous variable | Endogene variabele | Variable endogène |
 | Equilibrium | Evenwicht | Équilibre |
 | Exogenous variable | Exogene variabele | Variable exogène |
@@ -71,7 +72,7 @@ and o. They describe the direction of change, never whether an effect is good or
 | Time horizon | Tijdshorizon | Horizon temporel |
 | Variable | Variabele | Variable |
 
-**Auxiliary variable**: An intermediate algebraic variable computed instantaneously from stocks, constants or other auxiliaries to clarify flow equations without introducing accumulation.
+**Auxiliary variable**: An intermediate algebraic variable computed instantaneously from stocks, constants or other auxiliaries to clarify flow equations without introducing accumulation. In the studio a variable becomes an auxiliary when it has a unit or a formula behind ƒx.
 
 **Balancing loop** (B): A feedback loop containing an odd number of opposite links that counteracts change and steers the system towards a goal, constraint or equilibrium.
 
@@ -98,6 +99,8 @@ and o. They describe the direction of change, never whether an effect is good or
 **Inertia**: A system's resistance to rapid change, arising from accumulated stocks, adjustment times, institutional habits or physical lags.
 
 **Initial value**: The starting value assigned to a variable or stock at the beginning of a simulation (t = 0).
+
+**Level**: In the studio, a plain variable without a unit or formula: an index from 0 to 100 that moves gradually towards where its causes push it, away from the middle (50). A reinforcing loop of levels fills up in an S-curve; a balancing loop of levels settles. In classical system dynamics "level" is an older word for a stock; the studio uses it for this plain kind instead.
 
 **Loop dominance**: The condition in which one feedback loop exerts the strongest influence over a system's behaviour during a given period; shifts in dominance explain major turning points such as growth giving way to saturation or collapse.
 

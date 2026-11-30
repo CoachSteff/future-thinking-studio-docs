@@ -58,6 +58,11 @@ right away.
 | Shop cash & supply delay | Balancing process with delay |
 | Consultancy futures | Scenarios and wind tunnelling, with two strategies |
 
+Each starter is tuned so its story shows when you press **Simulate**. In **AI adoption & team trust**, the
+current policy tips the team: psychological safety falls to 0 by month 18 and real adoption ends at 14, however
+good the usage numbers looked at first. **Discount death spiral** starts from the middle and slides by itself,
+without a policy to push it.
+
 Starter models load in the language of the interface. After that the words are yours: switching the language
 later does not translate a model you already opened.
 

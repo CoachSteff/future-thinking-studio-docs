@@ -3,20 +3,32 @@
 A causal loop diagram describes structure. Simulating it shows the **behaviour over time** that structure
 produces: growth, decline, equilibrium, overshoot, oscillation. You simulate on the Models step, under the canvas.
 
-The simulation is a stock-and-flow model in the sense of system dynamics. It shows what your assumptions imply
-over the time horizon; it does not forecast. The engine adds no limits of its own: a reinforcing loop keeps
-growing until something in your model stops it.
+The simulation shows what your assumptions imply over the time horizon; it does not forecast. It follows one
+rule, in two forms:
+
+- **Plain variables are levels** from 0 to 100. Each cause pushes a level away from the middle (50), as far as
+  the cause sits from its own middle, times the link's strength, and the level moves there with a lag of about
+  2 time units. So a setting of 80 pushes its effects from the first month, a reinforcing loop fills up in an
+  S-curve and then levels off near 100, a balancing loop settles (and swings for longer when it holds a delay),
+  and a model with everything at 50 stays at rest until a pulse or a setting moves it.
+- **Variables with a unit or formula** follow the exact stock-and-flow rule of system dynamics, as an auxiliary
+  or a stock.
+
+An index stops at 100 unless it may grow above 100 behind ƒx. Beyond that the engine adds no limits of its own: a
+stock with a unit, or an index allowed above 100, keeps growing in a reinforcing loop until something in your
+model stops it. See [Kind: level, stock or auxiliary](03-models.md#kind-level-stock-or-auxiliary).
 
 ## Run the simulation
 
 Press **Simulate** under the canvas. The simulation panel opens and the run starts straight away.
 
-![The simulation running: dots travel along the active links on the canvas, and the behaviour-over-time chart under it shows Active clients rising, Service quality dipping and recovering, and Team workload. The loop dominance strip runs under the chart.](../../images/simulate-running.png)
+![The simulation running at month 27 of 36: every card is filled from the bottom to its value, dots travel along the active links, and the behaviour-over-time chart under it shows Active clients rising, overshooting and settling, and Service quality dipping and recovering, with Team workload alongside. The loop dominance strip runs under the chart.](../../images/simulate-running.png)
 
 While it runs:
 
 - **Dots travel along the links** that carry a change at that moment, in the colour of the variable they leave.
-  The cards update their values.
+- **Every card fills from the bottom** to its value, as a share of its scale, so you can read the state of the
+  whole system on the canvas at a glance. The cards update their values as they fill and drain.
 - The **behaviour-over-time chart** draws a line for every variable ticked *Show in the behaviour-over-time
   graph*, with its current value at the end of the line.
 - The clock at the top right counts the time steps, for example *Month 29 of 36*.
@@ -43,7 +55,9 @@ reached the end of the time horizon: press **Start over** first.
 
 ![The simulation paused at month 5 with Marketing push selected: the panel shows Marketing push with Decrease and Increase buttons.](../../images/simulate-pulse.png)
 
-A pulse is also the only way a policy variable or a constant exogenous variable changes during a run.
+A pulse pushes a variable by 15 % of its scale. What happens next depends on its kind: a stock keeps the pulse,
+a level carries on from there towards where its causes push it, and an auxiliary stays shifted for good. A pulse
+is also the only way a policy variable or a constant exogenous variable changes during a run.
 
 ## Predict first
 

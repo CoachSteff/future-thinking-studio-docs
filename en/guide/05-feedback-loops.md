@@ -32,10 +32,12 @@ shows the loop:
 - What a reinforcing or balancing loop does, and what its delay means.
 - **Dominant in the baseline simulation**: the periods in which this loop drives the behaviour most strongly,
   such as *Month 9 to 11*. If it never dominates, the panel says so.
-- **No stock**: if the loop holds no stock, the panel warns that the loop has no memory. It moves only through a
-  pulse or a change from outside and does not keep growing by itself. If something accumulates in the loop, such
-  as clients or knowledge, make that variable a stock. Where such a loop closes, the studio uses a delay of one
-  time unit, because a loop without any time in it cannot exist.
+- **No stock**: if every variable in the loop is an auxiliary (it has a unit or a formula), the panel warns that
+  the loop has no memory. It moves only through a pulse or a change from outside and does not keep growing by
+  itself. If something accumulates in the loop, such as clients or knowledge, make that variable a stock. Where
+  such a loop closes, the studio uses a delay of one time unit, because a loop without any time in it cannot
+  exist. A loop with a level or a stock in it has memory, so a plain causal loop diagram never shows this
+  warning.
 - **System archetypes** the loop belongs to, if any (see below).
 
 ## All loops at a glance

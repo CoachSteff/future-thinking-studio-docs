@@ -100,11 +100,11 @@ Signing out keeps the open model in the tab.
 
 ## About
 
-![Settings, About: Future Thinking Studio version 0.6.0, the licences of the source code (AGPL-3.0-or-later) and of the starter models and documentation (CC BY-SA 4.0), a link to the source on GitHub, and Designed by CoachSteff with a link to coachsteff.live.](../../images/settings-about.png)
+![Settings, About: Future Thinking Studio version 0.7.0, the licences of the source code (AGPL-3.0-or-later) and of the starter models and documentation (CC BY-SA 4.0), a link to the source on GitHub, and Designed by CoachSteff with a link to coachsteff.live.](../../images/settings-about.png)
 
 **About** shows:
 
-- the **version** of the studio, such as *Version 0.6.0*;
+- the **version** of the studio, such as *Version 0.7.0*;
 - the **licences**: the source code is AGPL-3.0-or-later (free to use and adapt; whoever offers a modified version
   shares the changes), the starter models and documentation CC BY-SA 4.0 (share and adapt, also commercially, with
   credit and under the same licence);
