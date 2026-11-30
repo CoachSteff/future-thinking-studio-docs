@@ -35,7 +35,7 @@ The assistant can do in your model what you can do yourself. It **coaches by def
 it answers and leaves your model alone. It acts only when you plainly ask for a change, for example:
 
 - *Add a variable called Burnout risk.*
-- *Draw a causal link from Team workload to Burnout risk, positive, with a delay.*
+- *Draw a causal link from Team workload to Burnout risk, same direction, with a delay.*
 - *Name loop R1 "Growth engine".*
 - *Run a simulation with a pulse of 20 on Marketing push in month 6.*
 - *Set up the scenario matrix with AI adoption and client budgets as the two uncertainties.*
