@@ -82,7 +82,7 @@ a stock. The loop panel warns about this.
 
 **My reinforcing loop stops at 100.**
 That is the top of the index: a variable without a unit stops at 100, like a glass that is full. If it should keep
-growing, for example a stock that keeps piling up, tick **May grow above 100** behind ƒx, or give it a unit.
+growing, for example a stock that keeps piling up, tick **Can exceed 100%** under its start slider, or give it a unit.
 
 **A variable grows without limit.**
 That is correct behaviour for a dominant reinforcing loop through a stock with a unit, or an index allowed above

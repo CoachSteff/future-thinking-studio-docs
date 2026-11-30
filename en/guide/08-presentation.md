@@ -4,7 +4,7 @@ The **Presentation** step is for the trainer at the projector. Instead of showin
 once, which overwhelms a group, it builds the diagram up step by step, so the story unfolds one feedback loop at a
 time.
 
-![The Presentation step at step 3 of 4, Forces and choices: part of the diagram is visible on the canvas, with the step title and an explanation under it, a progress bar and the buttons Previous, Next and full screen.](../../images/presentation.png)
+![The Presentation step at step 3 of 4, Forces and choices: part of the diagram is visible on the canvas, with the step title and an explanation under it, a progress bar and the buttons Previous, Next and full screen. Below, the help box about the Presentation step.](../../images/presentation.png)
 
 ## What the steps are
 
@@ -27,7 +27,8 @@ usual.
 | Full screen on and off | The full screen button or `F` |
 | Stop presenting | `Esc`, or the button again |
 
-The progress bar under the explanation shows where you are; the line at the bottom repeats the keys.
+The progress bar under the explanation shows where you are. Below it a help box explains the Presentation step
+and repeats the keys; it is hidden in full screen.
 
 ## Full screen
 

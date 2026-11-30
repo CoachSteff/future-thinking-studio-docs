@@ -35,6 +35,9 @@ move it elsewhere, save it as a file (**Share > Save as file**).
 
 In the hosted edition, see [My models in the hosted edition](#my-models-in-the-hosted-edition) below.
 
+A help box at the foot of the Projects step explains where to start: open one of your own models, pick a starter
+model to learn from, or begin with a blank one.
+
 ## New model
 
 **New model** in the sidebar opens an empty canvas on the Models step, titled *Untitled model*, with a time

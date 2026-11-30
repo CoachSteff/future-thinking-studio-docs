@@ -67,9 +67,18 @@ const shots = {
   },
   async 'layout-sidebar-collapsed'(b) {
     await open(b, STUDIO, `/?starter=${STARTER}#/map`);
-    await b.click('text=Collapse sidebar');
+    await b.click('[aria-label="Collapse sidebar"]');
     await b.sleep(400);
     await b.shot(join(OUT, 'layout-sidebar-collapsed.png'));
+  },
+  async 'layout-panel-folded'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    const c = await card(b, 'Active clients');
+    await b.clickAt(c.x, c.y);
+    await b.sleep(300);
+    await b.click('[aria-label="Collapse panel"]');
+    await b.sleep(400);
+    await b.shot(join(OUT, 'layout-panel-folded.png'));
   },
   // Projects
   async 'projects-my-models'(b) {

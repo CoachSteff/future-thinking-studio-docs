@@ -14,21 +14,23 @@ rule, in two forms:
 - **Variables with a unit or formula** follow the exact stock-and-flow rule of system dynamics, as an auxiliary
   or a stock.
 
-An index stops at 100 unless it may grow above 100 behind ƒx. Beyond that the engine adds no limits of its own: a
-stock with a unit, or an index allowed above 100, keeps growing in a reinforcing loop until something in your
-model stops it. See [Kind: level, stock or auxiliary](03-models.md#kind-level-stock-or-auxiliary).
+An index stops at 100 unless you tick **Can exceed 100%** for it, under the start slider in the variable's panel.
+Beyond that the engine adds no limits of its own: a stock with a unit, or an index allowed above 100, keeps
+growing in a reinforcing loop until something in your model stops it. To see where a model would go without any
+limits, use [No limits](#no-limits). See [Kind: level, stock or auxiliary](03-models.md#kind-level-stock-or-auxiliary).
 
 ## Run the simulation
 
 Press **Simulate** under the canvas. The simulation panel opens and the run starts straight away.
 
-![The simulation running at month 27 of 36: every card is filled from the bottom to its value, dots travel along the active links, and the behaviour-over-time chart under it shows Active clients rising, overshooting and settling, and Service quality dipping and recovering, with Team workload alongside. The loop dominance strip runs under the chart.](../../images/simulate-running.png)
+![The simulation running at month 27 of 36: Active clients, a stock, shows its level as a ring and the other variables as a bar, dots travel along the active links, and the behaviour-over-time chart under it shows Active clients rising, overshooting and settling, and Service quality dipping and recovering, with Team workload alongside. The loop dominance strip runs under the chart.](../../images/simulate-running.png)
 
 While it runs:
 
 - **Dots travel along the links** that carry a change at that moment, in the colour of the variable they leave.
-- **Every card fills from the bottom** to its value, as a share of its scale, so you can read the state of the
-  whole system on the canvas at a glance. The cards update their values as they fill and drain.
+- **A stock shows its level as a ring** on its card, and **every other variable as a bar**, as a share of its
+  scale, so you can read the state of the whole system on the canvas at a glance. The cards update their values as
+  the ring and the bars grow and shrink.
 - The **behaviour-over-time chart** draws a line for every variable ticked *Show in the behaviour-over-time
   graph*, with its current value at the end of the line.
 - The clock at the top right counts the time steps, for example *Month 29 of 36*.
@@ -41,6 +43,7 @@ The controls in the panel:
 | **1× / 2×** | The speed. |
 | ↺ **Start over** | Back to the start of the time horizon. |
 | **Automatic / Zoomed / Full** | The range of the vertical axis; see [Chart ranges](#chart-ranges). |
+| **No limits** | A switch beside the chart; see [No limits](#no-limits). |
 | ⌄ **Close the simulation** | Folds the panel away. |
 
 You can keep editing while the panel is open: change a link or a starting value and the run follows your
@@ -92,6 +95,15 @@ remembered.
 | **Full** | One shared axis from zero to high, and beyond when a line grows past it. Good for comparing levels honestly. |
 
 ![The finished run with the Full range: one shared vertical axis, with the lines for Team workload, Active clients and Service quality.](../../images/simulate-chart-full.png)
+
+## No limits
+
+Beside the range buttons sits a **No limits** switch. Switched on, every variable can run past its limits during
+the run: below 0 and above 100, and past the minimum and maximum you set behind ƒx. Use it to see where the model
+would go if nothing stopped it. Choose **Full** as well, so the lines can show it.
+
+The switch only changes the run you are watching. It is not saved in the model and it is off again in a new
+session, so the model itself behaves as before.
 
 ## The loop dominance strip
 

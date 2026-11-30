@@ -86,25 +86,26 @@ In the hosted edition, a signed-in member finds an **Account** heading with a **
 
 ![Settings, Profile: the member's avatar, name and plan (Leap), a note that name and photo come from the coachsteff.live account, and a My account button. Above it: your settings are kept with your account and follow you to any computer.](../../images/hosted-settings-profile.png)
 
-- Your **name and photo** come from your coachsteff.live account; change them there with **My account**.
+- Your **name and photo** come from your coachsteff.live account; change them there with **My account**, which
+  opens your profile page on coachsteff.live.
 - Your **plan**: Learn, Leverage or Leap.
 - A line about where your settings are kept. Today that applies to the **chart range**: when you are signed in
   it is kept with your account and follows you to any computer. Your folders are kept with your account too. The
   other settings (appearance, card shadows, text size, language, diagram marks, export styling) stay in this
   browser.
 
-The same avatar menu at the top right of the hosted edition holds **My account**, **Settings** and **Sign out**.
+The same avatar menu at the top right of the hosted edition holds **My account** (your profile page on coachsteff.live), **Settings** and **Sign out**.
 Signing out keeps the open model in the tab.
 
 ![The account menu at the top right of the hosted edition: name and plan, My account, Settings and Sign out.](../../images/hosted-account-menu.png)
 
 ## About
 
-![Settings, About: Future Thinking Studio version 0.7.0, the licences of the source code (AGPL-3.0-or-later) and of the starter models and documentation (CC BY-SA 4.0), a link to the source on GitHub, and Designed by CoachSteff with a link to coachsteff.live.](../../images/settings-about.png)
+![Settings, About: Future Thinking Studio version 0.7.5, the licences of the source code (AGPL-3.0-or-later) and of the starter models and documentation (CC BY-SA 4.0), a link to the source on GitHub, and Designed by CoachSteff with a link to coachsteff.live.](../../images/settings-about.png)
 
 **About** shows:
 
-- the **version** of the studio, such as *Version 0.7.0*;
+- the **version** of the studio, such as *Version 0.7.5*;
 - the **licences**: the source code is AGPL-3.0-or-later (free to use and adapt; whoever offers a modified version
   shares the changes), the starter models and documentation CC BY-SA 4.0 (share and adapt, also commercially, with
   credit and under the same licence);

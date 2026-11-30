@@ -88,6 +88,10 @@ them down. A model with everything at 50 stays at rest until something moves it.
 bar and a word; beyond the scale it shows how many times, for example *Very high ×3.2*. With ƒx you give an exact
 number and a unit; see [Exact values](#exact-values-and-formulas).
 
+For an index (a variable without a unit), the box **Can exceed 100%** sits under the slider. It is off by default,
+so the index stops at 100. Tick it for something that keeps piling up, such as a stock without a unit; the index
+then has no upper limit. To look at a whole run without any limits, see [No limits](04-simulate.md#no-limits).
+
 ### Performance indicator
 
 Mark whether a higher or a lower value of this variable is desirable: **No**, **Higher is better** or **Lower is
@@ -172,14 +176,13 @@ replace it. ƒx opens by itself on a variable or link that already has exact val
 
 Click **ƒx** next to *Initial value*:
 
-![The side panel of a variable with ƒx open: unit, starting value, minimum and maximum (the maximum showing 100), the boxes May grow above 100 (no ceiling) and May go below zero, then the performance indicator, the chart tick box and the definition.](../../images/models-variable-fx.png)
+![The side panel of a variable with ƒx open: unit, starting value, minimum and maximum (the maximum showing 100), the box May go below zero, then the performance indicator, the chart tick box and the definition.](../../images/models-variable-fx.png)
 
 | Field | Meaning |
 |---|---|
 | Unit | For example *clients* or *EUR*. With a unit the card shows the number and the unit, and the variable becomes an auxiliary instead of a level. Without one, the value is an index from 0 to 100 with 50 in the middle. |
 | Starting value | The exact value at the start. |
-| Minimum / Maximum | Limits. By default a variable cannot go below zero. An index (no unit) stops at 100; a variable with a unit has no upper limit. If you want a ceiling, set it here, or better, draw it as a balancing loop in the model. |
-| May grow above 100 (no ceiling) | Only for an index: lets it grow past 100, for a stock without a unit that keeps piling up. The Maximum field is then switched off. |
+| Minimum / Maximum | Limits. By default a variable cannot go below zero. An index (no unit) stops at 100 unless **Can exceed 100%** is ticked under the slider; a variable with a unit has no upper limit. If you want a ceiling, set it here, or better, draw it as a balancing loop in the model. |
 | May go below zero | Allows negative values, for something like a cash balance. |
 | Formula | Endogenous variables only: see below. A formula makes the variable an auxiliary. |
 

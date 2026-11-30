@@ -24,7 +24,7 @@ the variable type of the right variables to *Exogenous* there (see [Models](03-m
 
 ## The matrix
 
-![The scenario matrix of the Agency growth and burnout starter: AI adoption in the market from Slow to Fast on the horizontal axis, Client budgets from Tight to Growing on the vertical axis, and four scenario cards Q1 Artisanal premium, Q2 AI-powered growth, Q3 Slow squeeze and Q4 Automation race. On the right, the settings of both axes.](../../images/scenarios-matrix.png)
+![The scenario matrix of the Agency growth and burnout starter: AI adoption in the market from Slow to Fast on the horizontal axis, Client budgets from Tight to Growing on the vertical axis, and four scenario cards Q1 Artisanal premium, Q2 AI-powered growth, Q3 Slow squeeze and Q4 Automation race. On the right, the settings of both axes, with the help box about scenarios at the foot of the panel.](../../images/scenarios-matrix.png)
 
 The four quadrants **Q1 to Q4** are the four scenarios, each a combination of one pole of each axis. A card shows:
 
@@ -51,6 +51,11 @@ poles.
 
 **Delete the scenario matrix** at the bottom of the panel removes the matrix and its names and stories, and brings
 you back to the setup. **Undo** on the Models step brings it back.
+
+### Help at the foot of the panel
+
+At the foot of the side panel sits a help box. It explains the axis or the scenario you last clicked or focused,
+and the step itself when you have clicked neither.
 
 ## Tips for a workshop
 

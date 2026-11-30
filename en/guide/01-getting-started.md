@@ -24,6 +24,8 @@ The screen has four parts.
 
 From top to bottom:
 
+- The logo, with the **Collapse sidebar** button beside it. It folds the sidebar into a narrow rail of icons,
+  which leaves more room for the canvas.
 - **New model** opens an empty canvas.
 - **Projects** holds your own models and the starter models. See [Projects](02-projects.md).
 - The four **steps** that work on the open model:
@@ -34,13 +36,12 @@ From top to bottom:
 - **Recent** lists the models you opened or changed last, up to eight. A dot marks the model that is open now.
   Click one to open it.
 - **Settings** at the bottom. See [Settings](10-settings.md).
-- **Collapse sidebar** folds the sidebar into a narrow rail of icons, which leaves more room for the canvas.
 
 ![The sidebar folded into a narrow rail of icons, leaving more room for the canvas.](../../images/layout-sidebar-collapsed.png)
 
-In the rail, hover over an icon to see the name and purpose of each step. Click the bottom icon to expand the
-sidebar again. The studio remembers your choice. On a narrow screen the labels fold away by themselves and the
-Recent list is hidden.
+In the rail, hover over an icon to see the name and purpose of each step. The logo at the top becomes the
+**Expand sidebar** button when you hover over it; click it to open the sidebar again. The studio remembers your choice. On a narrow screen the labels fold away by
+themselves and the Recent list is hidden.
 
 ### The top bar
 
@@ -65,9 +66,20 @@ The side panel shows whatever you are working on:
 - With a variable, causal link, comment or feedback loop selected: its settings. Close it with **×** or press
   `Esc`.
 
-The bottom part of the panel is the **help**. It explains whatever you last clicked or focused in the panel above:
-click *Stock*, *Polarity* or *Performance indicator*, and the help tells you what that term means and when to use
-it. With nothing clicked it shows a short summary of how to work on the canvas.
+The bottom part of the panel is the **help**. It follows what you select, on every step. On Models it explains the
+selected variable (a stock, a flow, or its role as policy or exogenous variable), the selected link (**same** or
+**opposite**), the selected feedback loop (reinforcing R or balancing B) or the selected comment. With nothing
+selected it explains the step. Click a field in the panel, such as *Stock*, *Polarity* or *Performance indicator*,
+and the help explains that field instead.
+
+The other steps have a help box too: at the foot of the side panel on Scenarios, in a column on the right on
+Windtunnel, and on the page of Projects and Presentation. It explains the item you last clicked, or the step.
+
+On a wide screen, the **Collapse panel** button at the top right of the panel folds it into a narrow strip with a
+vertical label: *Properties*, or the type of the selected item. Click the strip to open the panel again. The
+studio remembers your choice in the browser.
+
+![The side panel folded into a narrow strip on the right, with the vertical label Variable, leaving more room for the canvas.](../../images/layout-panel-folded.png)
 
 On a small screen the side panel only appears when something is selected.
 

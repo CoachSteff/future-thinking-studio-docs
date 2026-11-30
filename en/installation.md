@@ -135,7 +135,7 @@ Depend on the package from GitHub, pinned to a release tag:
 
 ```json
 "dependencies": {
-  "future-thinking-studio": "github:CoachSteff/future-thinking-studio#v0.7.0"
+  "future-thinking-studio": "github:CoachSteff/future-thinking-studio#v0.7.5"
 }
 ```
 
