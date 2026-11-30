@@ -1,0 +1,15 @@
+{
+  "name": "future-thinking-studio-docs",
+  "private": true,
+  "type": "module",
+  "description": "User guide and installation guide for Future Thinking Studio, published as a documentation website.",
+  "scripts": {
+    "dev": "vitepress dev --port 4130",
+    "build": "vitepress build",
+    "preview": "vitepress preview --port 4131",
+    "deploy": "sh scripts/deploy.sh"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  }
+}
