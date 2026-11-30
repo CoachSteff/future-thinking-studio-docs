@@ -2,11 +2,11 @@
 
 ## Getting started
 
-**The studio is in Dutch. How do I switch to English?**
-Click **EN** in the top bar, or choose it under **Settings > Language**. The studio starts in Dutch the first time
-you open it in a browser and remembers your choice after that.
+**How do I switch the studio to Dutch or French?**
+Click **NL** or **FR** in the top bar, or choose it under **Settings > Language**. The studio starts in English the
+first time you open it in a browser and remembers your choice after that.
 
-**The model I opened is still in Dutch after I switched to English.**
+**The model I opened is still in English after I switched to Dutch.**
 Starter models load in the language of the interface at the moment you open them; after that the words are
 yours. Open the starter again from **Projects > Starter models** to get it in the new language. (This gives you a
 new copy; your earlier one stays in My models.)
@@ -39,7 +39,8 @@ a share link. Hosted members simply sign in on the other computer.
 **Can I undo a mistake?**
 On the Models step, use **Undo** and **Redo** in the toolbar, or `Cmd`/`Ctrl` + `Z` and `Cmd`/`Ctrl` + `Shift` +
 `Z`. Undo also covers changes made on other steps, such as deleting the scenario matrix. Deleting a model under
-Projects cannot be undone.
+Projects cannot be undone. In the hosted edition, every change the assistant makes is one undo step too (see
+[The assistant](11-assistant.md#undo-what-the-assistant-did)).
 
 ## Sharing in a workshop
 

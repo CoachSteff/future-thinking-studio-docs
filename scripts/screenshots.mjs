@@ -295,8 +295,8 @@ const shots = {
     await b.sleep(800);
     await b.click('[aria-label="Open the assistant"]');
     await b.sleep(400);
-    await b.click('[placeholder="Your question about this model"]');
-    await b.type('Which loop slows our growth, and where is the delay?');
+    await b.click('[placeholder="Ask a question or ask for a change"]');
+    await b.type('Add a variable called Burnout risk and link it to Team workload.');
     await b.sleep(300);
     await b.shot(join(OUT, 'hosted-assistant.png'));
   },

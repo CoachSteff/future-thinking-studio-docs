@@ -21,8 +21,8 @@ That is all. It is the same studio as the community edition, with a few addition
 - A **System archetypes** folder beside the starter models, for everyone: the ten classic archetypes as small
   models, each with its story.
 - **Leverage and Leap members** also get:
-  - the **assistant**, a panel beside every step that reads your model and answers questions about it
-    (see [The assistant](guide/11-assistant.md));
+  - the **assistant**, a panel beside every step that reads your model, answers questions about it and, when
+    you ask, makes changes in it (see [The assistant](guide/11-assistant.md));
   - **export styling**: light or dark colours, shadows and the copyright line of exported images
     (see [Settings](guide/10-settings.md#exporting-images-hosted-edition-members)).
 
@@ -73,8 +73,8 @@ another one. Stop the server with `Ctrl+C` in the terminal.
 
 A few things to know about a local copy:
 
-- The interface opens in Dutch the first time. Click **EN** (or **FR**) at the top right to switch; the choice is
-  remembered in that browser.
+- The interface opens in English the first time. Click **NL** (or **FR**) at the top right to switch; the choice
+  is remembered in that browser.
 - QR codes and share links point to `localhost`, which only your own computer can open. The QR dialog warns
   about this. To use them in a workshop, host the studio on a public address (see below).
 - `npm test` runs the studio's automated tests.
@@ -135,7 +135,7 @@ Depend on the package from GitHub, pinned to a release tag:
 
 ```json
 "dependencies": {
-  "future-thinking-studio": "github:CoachSteff/future-thinking-studio#v0.5.0"
+  "future-thinking-studio": "github:CoachSteff/future-thinking-studio#v0.6.0"
 }
 ```
 

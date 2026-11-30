@@ -5,7 +5,7 @@ a web app for learning systems thinking and scenario thinking. You build a causa
 flows, simulate it, find the feedback loops and system archetypes that drive it, and test strategies across a
 scenario matrix. A presentation mode lets a trainer build the diagram up for a group.
 
-This guide describes **studio version 0.5.0**.
+This guide describes **studio version 0.6.0**.
 
 ## Who this guide is for
 
@@ -26,7 +26,7 @@ words the studio uses, and explains each one where it first appears and again in
 | Install | Yes, see the [installation guide](en/installation.md) | Nothing to install |
 | Account | None | Optional coachsteff.live account |
 | Your models | Kept in your browser | Kept with your account (without an account: only while the tab is open) |
-| Extras | | System archetypes folder for everyone; for Leverage and Leap members an assistant on every step and styling of exported images |
+| Extras | | System archetypes folder for everyone; for Leverage and Leap members an assistant on every step that answers questions and makes changes when asked, and styling of exported images |
 
 Everything in this guide works in both editions unless a page says it is for the hosted edition.
 
