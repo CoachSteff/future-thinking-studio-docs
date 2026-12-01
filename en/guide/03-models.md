@@ -230,8 +230,45 @@ to insert one.
 - Use the names as they appear on the canvas, in square brackets when they have several words:
   `[Active clients] * Churn rate`.
 - Compute with `+ - * / ^` and brackets; compare with `< > =` (the outcome is 1 or 0).
-- Functions: `min`, `max`, `abs`, `exp`, `ln`, `sqrt`, `round` and `if(condition, then, else)`.
+- Use the functions and constants in the table below. Their names are the same whatever language the studio
+  speaks; the table gives their meaning in English, Dutch and French.
+- A name in square brackets is always a variable. A bare word such as `time` or `e` means the constant only when
+  the model has no variable of that name, so a model with a variable called *time* keeps working as before.
 - A flow is a formula plus an arrow of 100 % into a stock.
+
+| Name | Example | English | Nederlands | Français |
+|---|---|---|---|---|
+| `pi` | `2 * pi * [Radius]` | 3.14159… | 3,14159… | 3,14159… |
+| `e` | `e ^ (-0.1 * time)` | 2.71828… | 2,71828… | 2,71828… |
+| `time` | `[Price] * (1 + 0.02 * time)` | the current time unit of the run | de huidige tijdseenheid van de simulatie | l'unité de temps en cours de la simulation |
+| `dt` | `[Stock] / dt` | the calculation step | de rekenstap | le pas de calcul |
+| `horizon` | `time / horizon` | the length of the run | de lengte van de simulatie | la durée de la simulation |
+| `min(a, b, …)` | `min([Demand], [Capacity])` | the smallest | de kleinste | le plus petit |
+| `max(a, b, …)` | `max(0, [Clients] - 100)` | the largest | de grootste | le plus grand |
+| `abs(x)` | `abs([Gap])` | without its sign | zonder minteken | sans son signe |
+| `exp(x)` | `exp(-0.5)` = 0.607 | e to the power x | e tot de macht x | e à la puissance x |
+| `ln(x)` | `ln([Users])` | natural logarithm | natuurlijke logaritme | logarithme naturel |
+| `log(x)` | `log(1000)` = 3 | logarithm base 10 | logaritme met grondtal 10 | logarithme en base 10 |
+| `sqrt(x)` | `sqrt(9)` = 3 | square root | vierkantswortel | racine carrée |
+| `root(x, n)` | `root(27, 3)` = 3 | nth root | n-de machtswortel | racine n-ième |
+| `round(x)` | `round(2.6)` = 3 | rounded | afgerond | arrondi |
+| `floor(x)` | `floor(2.7)` = 2 | rounded down | naar beneden afgerond | arrondi vers le bas |
+| `ceil(x)` | `ceil(2.1)` = 3 | rounded up | naar boven afgerond | arrondi vers le haut |
+| `mod(a, b)` | `mod(time, 12)` | remainder after dividing | rest na deling | reste de la division |
+| `clamp(x, lo, hi)` | `clamp([Morale], 0, 100)` | kept between two limits | tussen twee grenzen gehouden | maintenu entre deux bornes |
+| `if(c, then, else)` | `if([Quality] < 40, 0.2, 0.05)` | one of two values | een van twee waarden | une valeur parmi deux |
+| `and(a, b, …)` | `and([Budget] > 0, [Staff] > 5)` | 1 when all are true | 1 als alles waar is | 1 si tout est vrai |
+| `or(a, b, …)` | `or([Crisis], [Audit])` | 1 when at least one is true | 1 als minstens één waar is | 1 si au moins un est vrai |
+| `not(x)` | `not([Lockdown])` | 1 when x is 0 | 1 als x 0 is | 1 si x vaut 0 |
+| `choose(n, a, b, …)` | `choose(2, 10, 20, 30)` = 20 | the nth value, counting from 1 | de n-de waarde, vanaf 1 | la n-ième valeur, à partir de 1 |
+| `step(height, at)` | `step(10, 5)` | 0, then `height` from time `at` | 0, dan `height` vanaf tijd `at` | 0, puis `height` à partir du temps `at` |
+| `ramp(slope, from, to)` | `ramp(2, 3, 8)` | climbs by `slope` per time unit from `from` until `to` | stijgt `slope` per tijdseenheid van `from` tot `to` | monte de `slope` par unité de temps de `from` à `to` |
+| `pulse(height, at, width)` | `pulse(4, 12, 3)` | `height` from `at` for `width` time units | `height` vanaf `at` gedurende `width` tijdseenheden | `height` à partir de `at` pendant `width` unités de temps |
+
+`step`, `ramp` and `pulse` are **test inputs**, the classic way to see how a system answers a change at a moment:
+a new policy from month 5, a budget that climbs from month 3 to month 8, a shock that lasts three months. Put one
+in an endogenous variable with an arrow into the variable it should push; it needs no arrows of its own. Under
+the formula field the panel names every variable, function and constant the formula uses, in plain words.
 
 A variable with a formula is an auxiliary. Its starting value is the formula's outcome, and the percentages on the
 arrows into that variable no longer count. The panel tells you when it cannot read a formula, names an unknown function or variable, or
