@@ -32,7 +32,9 @@ While it runs:
   scale, so you can read the state of the whole system on the canvas at a glance. The cards update their values as
   the ring and the bars grow and shrink.
 - The **behaviour-over-time chart** draws a line for every variable ticked *Show in the behaviour-over-time
-  graph*, with its current value at the end of the line.
+  graph*, with its current value at the end of the line. The **full screen** button beside its title opens the
+  same chart over the whole screen, with the same lines, legend and hover values; `Esc` or the close button
+  brings you back exactly where you were.
 - The clock at the top right counts the time steps, for example *Month 29 of 36*.
 
 The controls in the panel:

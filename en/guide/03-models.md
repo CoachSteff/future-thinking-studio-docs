@@ -10,6 +10,7 @@ model on the same screen; see [Simulate](04-simulate.md).
 - [Exact values and formulas](#exact-values-and-formulas)
 - [Comment boxes](#comment-boxes)
 - [Working on the canvas](#working-on-the-canvas)
+- [On a tablet](#on-a-tablet)
 - [Keyboard and trackpad](#keyboard-and-trackpad)
 
 ## Frame the model
@@ -274,13 +275,32 @@ in the simulation.
 - **Zoom** with the buttons at the bottom left (between 30 % and 250 %); the frame button **fits** the whole
   diagram on screen.
 
+## On a tablet
+
+The studio works by touch on a tablet such as an iPad, upright or sideways. Buttons and fields grow to a size a
+finger can hit, and the map's hint names the touch gestures.
+
+| Action | How |
+|---|---|
+| Add a variable | Double-tap an empty spot |
+| Select | Tap a variable, link, loop marker or comment |
+| Select several | Rest a finger on an empty spot for a moment, then drag |
+| Move the canvas | Drag with one finger on an empty spot, or with two fingers anywhere |
+| Zoom | Pinch with two fingers, also when a finger starts on a card |
+| Edit a comment | Double-tap it |
+
+On a narrow screen, such as an iPad held upright, the side panel floats over the canvas; the **Your model** button
+opens the framing, and the panel's close button hides it again. While the on-screen keyboard is up, the studio keeps
+the field you are typing in, and what it says about it, in view. Sideways, the space above the keyboard is small,
+so part of the feedback under a formula can sit under the keyboard.
+
 ## Keyboard and trackpad
 
 | Action | How |
 |---|---|
 | Add a variable | Double-click an empty spot |
 | Select several | Drag across an empty spot |
-| Move the canvas | Hold the space bar and drag; or scroll with two fingers on a trackpad; or drag with the middle mouse button; on a touch screen, drag with a finger |
+| Move the canvas | Hold the space bar and drag; or scroll with two fingers on a trackpad; or drag with the middle mouse button; on a touch screen, see [On a tablet](#on-a-tablet) |
 | Zoom | Pinch on a trackpad, or `Ctrl`/`Cmd` + scroll, around the pointer; or the + and − buttons |
 | Nudge the selection | Arrow keys move it 1 pixel; with `Shift`, 10 pixels |
 | Copy, cut, paste | `Cmd`/`Ctrl` + `C`, `X`, `V` |

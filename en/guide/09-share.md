@@ -37,8 +37,10 @@ gets this model on their own device, as their own copy: what they change does no
 later does not reach them. If the browser does not allow copying, the studio shows the link so you can copy it
 yourself.
 
-Share links work in both editions, with or without an account. A large model makes a long link, and a link that
-was not copied in full cannot be read. The studio then says so and keeps the model that was already open. In that
+Share links work in both editions, with or without an account. Since version 0.9.0 the studio packs the model
+more tightly, so links are about a sixth shorter and every starter model fits a QR code in Dutch, English and
+French. Links made by older versions still open; a link made by 0.9.0 needs version 0.9.0 or later. A large model
+still makes a long link, and a link that was not copied in full cannot be read. The studio then says so and keeps the model that was already open. In that
 case, send the model file instead.
 
 ## QR code

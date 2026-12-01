@@ -27,6 +27,10 @@ My models. Opening the same starter twice therefore gives you two separate copie
 Click the bin on a model and confirm. **This cannot be undone.** If you delete the model that is open, the
 canvas becomes an empty, untitled model.
 
+You can also delete straight from the sidebar's **Recent** list: right-click a model, or use the **…** button that
+appears when you point at it (on a touch screen it is always there), and choose **Delete**. The same confirmation
+follows. In a collapsed sidebar the Recent list is hidden; use Projects instead.
+
 ### Where your models are kept
 
 In the community edition, models are stored in your browser on this computer. Another browser, another computer

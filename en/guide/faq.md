@@ -119,6 +119,13 @@ The run has reached the end of the time horizon. Press **Start over**.
 With the **Automatic** range every line has its own scale. Switch to **Zoomed** or **Full** for one shared axis.
 See [Simulate](04-simulate.md#chart-ranges).
 
+**Can I use the studio on an iPad?**
+Yes, in Safari, upright or sideways, by touch alone. See [On a tablet](03-models.md#on-a-tablet).
+
+**A share link from a colleague says it is broken.**
+A link made by version 0.9.0 or later does not open in an older studio. Make sure both of you use the same
+version, or send the model file instead.
+
 **A model I saved earlier behaves differently since version 0.8.0.**
 If it has delayed links, that is expected. A delayed link now starts empty: its effect arrives only after the
 delay, as an order still has to be delivered. Before 0.8.0 its effect arrived at once. See

@@ -5,7 +5,7 @@ a web app for learning systems thinking and scenario thinking. You build a causa
 flows where something piles up, simulate it, find the feedback loops and system archetypes that drive it, and test strategies across a
 scenario matrix. A presentation mode lets a trainer build the diagram up for a group.
 
-This guide describes **studio version 0.8.0**.
+This guide describes **studio version 0.9.0**.
 
 ## Who this guide is for
 

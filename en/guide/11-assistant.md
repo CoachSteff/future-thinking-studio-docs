@@ -68,8 +68,11 @@ make them yourself. Ask for those only when you mean them.
 
 - The conversation stays while you move between steps.
 - **New conversation** (the icon at the top of the panel) starts afresh.
-- Opening another model starts a new conversation, because a conversation is about one model.
-- Signing out forgets the conversation.
+- Every model keeps its own conversation. Open another model and you see its conversation (or an empty one);
+  come back and the earlier conversation is there again, also after a reload. The newest 60 messages per model are
+  kept, in this browser only; a conversation never goes into the model, a file or a share link.
+- Deleting a model also deletes its conversation.
+- Signing out forgets every stored conversation.
 
 ## When something goes wrong
 
