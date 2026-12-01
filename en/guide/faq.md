@@ -119,6 +119,15 @@ The run has reached the end of the time horizon. Press **Start over**.
 With the **Automatic** range every line has its own scale. Switch to **Zoomed** or **Full** for one shared axis.
 See [Simulate](04-simulate.md#chart-ranges).
 
+**A model I saved earlier behaves differently since version 0.8.0.**
+If it has delayed links, that is expected. A delayed link now starts empty: its effect arrives only after the
+delay, as an order still has to be delivered. Before 0.8.0 its effect arrived at once. See
+[Delay](03-models.md#delay).
+
+**The dominance strip shows R1+R2.**
+Those loops are tied: they drive the behaviour about equally hard, as two mirror-image actors each with their own
+growth loop do. See [The loop dominance strip](04-simulate.md#the-loop-dominance-strip).
+
 **Is the simulation a forecast?**
 No. It shows what your assumptions imply over time. Change an assumption and the behaviour changes with it.
 

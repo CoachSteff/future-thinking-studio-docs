@@ -134,21 +134,39 @@ and o. They describe the direction of change, never whether an effect is good or
 
 | English | Dutch (NL) | French (FR) |
 |---|---|---|
+| Accidental adversaries | Onbedoelde tegenstanders | Adversaires accidentels |
 | Balancing process with delay | Balancerend proces met vertraging | Processus d’équilibrage avec retard |
+| Eroding goals | Eroderende doelen | Érosion des objectifs |
+| Escalation | Escalatie | Escalade |
 | Fixes that fail | Oplossingen die averechts werken | Solutions qui échouent |
+| Growth and underinvestment | Groei en onderinvestering | Croissance et sous-investissement |
 | Limits to growth | Grenzen aan de groei | Limites à la croissance |
 | Shifting the burden | Verschuiving van de last | Transfert de charge |
+| Success to the successful | Succes voor de succesvollen | Le succès va au succès |
 | System archetype | Systeemarchetype | Archétype systémique |
+| Tragedy of the commons | Tragedie van de meent | Tragédie des biens communs |
+
+**Accidental adversaries**: A system archetype in which partners who intend to collaborate take unilateral protective fixes that inadvertently obstruct each other, eroding trust and turning allies into opponents.
 
 **Balancing process with delay**: A system archetype in which an actor adjusts towards a goal through a balancing loop whose feedback arrives late, causing repeated overcorrection, overshoot and oscillation.
 
+**Eroding goals**: A system archetype in which a gap between a goal and actual performance is closed by gradually lowering the standard or goal rather than taking corrective action to improve performance.
+
+**Escalation**: A system archetype in which two or more actors each view the other's defensive balancing action as a threat, creating a figure-eight reinforcing spiral of intensifying competition or conflict.
+
 **Fixes that fail**: A system archetype where a quick balancing fix alleviates a symptom in the short run but activates a delayed reinforcing side effect that makes the original problem worse over time.
+
+**Growth and underinvestment**: A system archetype extending limits to growth in which growth approaches a capacity limit that could be lifted by investing in capacity, but delayed recognition leads to lowered performance standards and chronic underinvestment.
 
 **Limits to growth**: A system archetype where a reinforcing loop drives rapid growth until it encounters a balancing loop representing a constraint or resource limit, causing growth to slow, stall or reverse.
 
 **Shifting the burden**: A system archetype where a fast symptomatic fix relieves pressure immediately, diverting attention and capacity away from a slower fundamental solution and often creating an addictive side effect that weakens fundamental capability.
 
+**Success to the successful**: A system archetype in which two activities or actors compete for limited support or resources, and whichever achieves an early advantage receives progressively more resources while the other starves.
+
 **System archetype**: A recurring generic structure of interacting reinforcing and balancing feedback loops that produces a recognisable behavioural pattern across completely different domains.
+
+**Tragedy of the commons**: A system archetype in which multiple actors independently draw on a shared finite resource for individual benefit until collective overuse depletes or destroys the commons for everyone.
 
 ## Scenario thinking
 

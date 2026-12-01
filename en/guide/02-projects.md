@@ -59,12 +59,26 @@ right away.
 | Discount death spiral | Fixes that fail |
 | AI adoption & team trust | Shifting the burden, with a side effect |
 | Shop cash & supply delay | Balancing process with delay |
-| Consultancy futures | Scenarios and wind tunnelling, with two strategies |
+| Consultancy futures | Limits to growth (a reinvestment moat until copycats catch up), with scenarios and wind tunnelling for two strategies |
 
-Each starter is tuned so its story shows when you press **Simulate**. In **AI adoption & team trust**, the
-current policy tips the team: psychological safety falls to 0 by month 18 and real adoption ends at 14, however
-good the usage numbers looked at first. **Discount death spiral** starts from the middle and slides by itself,
-without a policy to push it.
+Each starter is tuned so its story shows when you press **Simulate**, and the studio recognises in each the
+archetype it teaches:
+
+- **Agency growth & burnout**: word of mouth drives growth for the first ten months, then the reputation and
+  burnout brakes take over. Active clients overshoot to about 89 around month 14 and settle lower. Building
+  capacity first is the robust strategy in the wind tunnel.
+- **Feast-or-famine freelancer**: with reactive selling, projects boom and run dry at least twice. A protected
+  outreach habit gives steadier work and ends with more cash.
+- **Discount death spiral**: discounts relieve revenue pressure in the first months, then the eroding value
+  spiral takes over and the pressure ends higher than it started. Holding the price gets worse before it gets
+  better.
+- **AI adoption & team trust**: mandates are the quick fix. Under the current policy real adoption rises to about
+  61 by month 17 and then erodes, as psychological safety drains from 70 to under 30. Mandates alone erode safety
+  much deeper; coaching first takes real adoption close to 90.
+- **Shop cash & supply delay**: the shelves run short before the supplier's orders land, and cash bottoms out
+  after them. A safety stock never runs short of what customers want.
+- **Consultancy futures**: reinvesting builds a moat at first, then copycats catch up. Productised advisory is
+  robust across the four futures; hourly billing is not.
 
 Starter models load in the language of the interface. After that the words are yours: switching the language
 later does not translate a model you already opened.

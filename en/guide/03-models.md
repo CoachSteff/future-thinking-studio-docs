@@ -156,6 +156,12 @@ How long it takes before a change in the cause reaches the effect: **None**, **S
 two marks across the link show a short delay, three marks a long one. Delays are a major source of surprising
 behaviour: in a balancing loop they cause overshoot and oscillation.
 
+A delayed link **starts empty**: at the start nothing is under way through it, so its effect arrives only after
+the delay, like an order that still has to be delivered. Into a stock it adds nothing at first, and into a level
+it pushes nothing at first. Into an auxiliary or a formula it starts from the cause's starting value, so the
+model's own numbers hold at the start. A strategy or scenario that sets the cause differently also reaches the
+effect only after the delay.
+
 ### Shape and docking
 
 The shape of a link only serves readability; it changes nothing in how the model behaves.

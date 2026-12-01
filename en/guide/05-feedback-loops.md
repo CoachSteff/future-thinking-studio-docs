@@ -31,7 +31,8 @@ shows the loop:
   *Active clients (+) → Word of mouth (+ ||) → Active clients*.
 - What a reinforcing or balancing loop does, and what its delay means.
 - **Dominant in the baseline simulation**: the periods in which this loop drives the behaviour most strongly,
-  such as *Month 9 to 11*. If it never dominates, the panel says so.
+  such as *Month 10 to 12*. A period it shares with a tied loop counts for both. If it never dominates, the panel
+  says so.
 - **No stock**: if every variable in the loop is an auxiliary (it has a unit or a formula), the panel warns that
   the loop has no memory. It moves only through a pulse or a change from outside and does not keep growing by
   itself. If something accumulates in the loop, such as clients or knowledge, make that variable a stock. Where
@@ -54,15 +55,27 @@ its starting point.
 ## System archetypes
 
 A **system archetype** is a common pattern of feedback loops with recognisable behaviour. Once you recognise the
-archetype, you also know where the leverage points usually are. The studio recognises four archetypes from the
-structure of your loops:
+archetype, you also know where the leverage points usually are. The studio recognises the ten classic archetypes
+(Senge, *The Fifth Discipline*; Kim, *Systems Archetypes I*) from the structure of your loops:
 
 | Archetype | The pattern | The question it raises |
 |---|---|---|
-| **Limits to growth** | A reinforcing loop drives growth; a balancing loop slows it, with a delay, until growth stalls or reverses. | Which limiting factor can you remove or relax, instead of pushing harder on the growth loop? |
-| **Fixes that fail** | A balancing loop relieves a symptom quickly; a reinforcing loop makes the problem grow again after a delay, as an unintended consequence of the same fix. | What delayed, unintended consequences does this fix have, and what would a fundamental solution be? |
-| **Shifting the burden** | A fast, symptomatic solution and a slower, fundamental one act on the same symptom; the fast one removes the pressure the fundamental one needs, sometimes with a side effect that undermines it. | How do you strengthen the fundamental solution and reduce dependence on the symptomatic one? |
 | **Balancing process with delay** | A balancing loop corrects towards a goal, but each correction arrives late, so the system overshoots and oscillates. | Can you shorten the delay, or correct more patiently and in smaller steps? |
+| **Limits to growth** | A reinforcing loop drives growth; a balancing loop slows it, with a delay, until growth stalls or reverses. | Which limiting factor can you remove or relax, instead of pushing harder on the growth loop? |
+| **Fixes that fail** | A balancing loop relieves a symptom quickly; a reinforcing loop through that same fix makes the problem grow again after a delay, as an unintended consequence. | What delayed, unintended consequences does this fix have, and what would a fundamental solution be? |
+| **Shifting the burden** | A fast, symptomatic solution and a slower, fundamental one act on the same symptom; the fast one removes the pressure the fundamental one needs, sometimes with a side effect that undermines it. | How do you strengthen the fundamental solution and reduce dependence on the symptomatic one? |
+| **Eroding goals** | Two balancing loops close the same gap: one improves the state, but slowly; the other lowers the goal, and that works at once. So the goal quietly sinks with what you achieve. | What do you anchor the goal to, so it does not sink with what you achieve? And how do you shorten the delay of the real correction? |
+| **Escalation** | Each party has a balancing loop: when it feels threatened, it does more, until it feels safe again. What one does, the other experiences as a threat, so together they form a reinforcing loop that drives both up. | How can both parties redefine their goals, or can one party lower the pressure on its own and so reverse the loop? |
+| **Success to the successful** | Two reinforcing loops share the same resources. Whichever performs a little better gets a larger share and so performs even better; the other gets less and falls behind. | Which overarching goal matters more than the success of either one alone? And how can you allocate resources independently of today's success? |
+| **Tragedy of the commons** | Each user grows through a reinforcing loop of its own, and through balancing loops they all draw on the same resource. Once that resource is depleted, the gain falls for everyone at once. | How do you make the state of the shared resource visible to everyone, and which joint agreement or limit protects it? |
+| **Growth and underinvestment** | Limits to growth where the limit is capacity: investing in capacity moves the limit, but only after a delay. Sometimes the performance standard sinks meanwhile, so you invest too little. | Do you hold on to the performance standard, and do you invest early enough, based on tomorrow's demand rather than today's performance? |
+| **Accidental adversaries** | Two partners help each other through a reinforcing loop. Each also fixes problems alone, and those own fixes harm the other, so a second reinforcing loop of hostility undermines the partnership. | What do the partners know about each other's needs, and how do you make the harm of each party's own fixes visible to the other? |
+
+Each loop explains one archetype at most. When a structure fits two patterns, the studio names the richer one: a
+model with a shared resource reads as tragedy of the commons, not as limits to growth twice. A stock that simply
+drains through its own outflow, such as natural churn, is how that stock behaves on its own, so the studio usually
+leaves it out. The exact rules are in the studio's
+[model rules](https://github.com/CoachSteff/future-thinking-studio/blob/main/docs/model-rules.md#system-archetypes).
 
 The archetype appears under **System archetypes** in the side panel, naming the loops that form it, with its
 question for discussion:

@@ -110,7 +110,14 @@ session, so the model itself behaves as before.
 The coloured strip under the chart shows **which feedback loop dominates when**: at any moment one loop usually
 drives the behaviour most strongly, and when dominance shifts, the behaviour changes too. Growth turning into
 slowing down is often a reinforcing loop handing over to a balancing one. Hover over a segment to read the loop
-and the period, such as *R1 Word of mouth: Month 1 to 9*.
+and the period, such as *R1 Word of mouth: Month 0 to 10*.
+
+The strip keeps the story readable:
+
+- A period shorter than 1.5 time units joins its neighbour, so a brief flicker does not read as a shift.
+- Loops of the same type whose strength is almost equal dominate together, as a tie. Two mirror-image actors,
+  each with its own growth loop, then show as one period labelled **R1+R2**, instead of taking turns step by step.
+  A tie that lasts less than 1.5 time units, as where one loop overtakes another, counts for the top loop alone.
 
 The studio estimates dominance from the strength of the signals along each loop, following the Loops That Matter
 method. See [Feedback loops](05-feedback-loops.md) for how to read the loops themselves.
