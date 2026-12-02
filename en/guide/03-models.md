@@ -264,11 +264,53 @@ to insert one.
 | `step(height, at)` | `step(10, 5)` | 0, then `height` from time `at` | 0, dan `height` vanaf tijd `at` | 0, puis `height` à partir du temps `at` |
 | `ramp(slope, from, to)` | `ramp(2, 3, 8)` | climbs by `slope` per time unit from `from` until `to` | stijgt `slope` per tijdseenheid van `from` tot `to` | monte de `slope` par unité de temps de `from` à `to` |
 | `pulse(height, at, width)` | `pulse(4, 12, 3)` | `height` from `at` for `width` time units | `height` vanaf `at` gedurende `width` tijdseenheden | `height` à partir de `at` pendant `width` unités de temps |
+| `weigh(w1, x1, w2, x2, …)` | `weigh(0.5, 80, 0.3, 60, 0.2, 20)` = 62 | weighted average | gewogen gemiddelde | moyenne pondérée |
+| `score(x, worst, best)` | `score([Cost], 1000, 0)` | rescaled to 0–100, from `worst` (0) to `best` (100) | herschaald naar 0–100, van `worst` (0) tot `best` (100) | ramené à 0–100, de `worst` (0) à `best` (100) |
+| `threshold(x, limit)` | `threshold([Score], 65)` | 1 from `limit` on, else 0 | 1 vanaf `limit`, anders 0 | 1 à partir de `limit`, sinon 0 |
 
 `step`, `ramp` and `pulse` are **test inputs**, the classic way to see how a system answers a change at a moment:
 a new policy from month 5, a budget that climbs from month 3 to month 8, a shock that lasts three months. Put one
 in an endogenous variable with an arrow into the variable it should push; it needs no arrows of its own. Under
 the formula field the panel names every variable, function and constant the formula uses, in plain words.
+
+#### Decisions: weigh, score and threshold
+
+`weigh`, `score` and `threshold` turn several criteria into one decision, the way a team weighs options on a
+scorecard.
+
+- `score(x, worst, best)` puts a criterion on a 0–100 scale: 0 at its worst value, 100 at its best, and never
+  outside 0–100. When lower is better, such as a cost, write the worst value first: `score([Cost], 1000, 0)`.
+- `weigh(w1, x1, w2, x2, …)` takes pairs of a weight and a value and gives their weighted average. The weights
+  need not add up to 1 or 100: `weigh(2, A, 1, B)` counts A twice as heavily as B. A weight of 0 leaves its
+  criterion out.
+- `threshold(x, limit)` gives 1 when `x` is at or above `limit`, else 0, so a score can drive `if`, `and` and `or`.
+
+The panel names a mistake while you type: `weigh` with an odd number of values, a negative weight, all weights 0,
+or a `score` whose worst and best are the same number. When a weight or a bound comes from a variable, the run
+handles it instead: a negative weight counts as 0, no weight left gives 0, and a worst equal to the best gives 0.
+
+**Worked example: should the pilot roll out?** A team runs an AI pilot and wants the model to decide when it
+earns a rollout budget. Three criteria feed the decision, each a variable on the canvas:
+
+| Criterion | Now | Worst | Best | Score | Weight |
+|---|---|---|---|---|---|
+| *Cost per user* (euro a month) | 110 | 200 | 50 | `score([Cost per user], 200, 50)` = 60 | 2 |
+| *Adoption* (% of the team) | 70 | 0 | 100 | `score(Adoption, 0, 100)` = 70 | 3 |
+| *Incidents* (a month) | 2 | 10 | 0 | `score(Incidents, 10, 0)` = 80 | 1 |
+
+1. Add a variable *Readiness score* with an arrow from each criterion, and give it the formula
+   `weigh(2, score([Cost per user], 200, 50), 3, score(Adoption, 0, 100), 1, score(Incidents, 10, 0))`.
+   It comes to (2 × 60 + 3 × 70 + 1 × 80) / 6 = 410 / 6 ≈ 68.3.
+2. Add the policy variable *Rollout budget* with arrows from *Readiness score*, *Budget left* and *Board
+   approval*, and the formula
+   `if(and(threshold([Readiness score], 65), or([Budget left] > 0, [Board approval])), 20000, 0)`.
+   It reads: roll out with 20,000 when the pilot scores 65 or more and there is budget left or the board has
+   approved it; otherwise nothing.
+3. Draw an arrow from *Rollout budget* to whatever the money drives, for example a stock of trained users.
+
+With these values the rule says yes: 68.3 is above 65 and there is budget left. Should *Adoption* fall to 50,
+the score drops to (120 + 150 + 80) / 6 ≈ 58.3, the threshold gives 0 and the budget stops. Because the criteria
+are variables in the model, the simulation shows the moment the decision flips as the system moves.
 
 A variable with a formula is an auxiliary. Its starting value is the formula's outcome, and the percentages on the
 arrows into that variable no longer count. The panel tells you when it cannot read a formula, names an unknown function or variable, or
