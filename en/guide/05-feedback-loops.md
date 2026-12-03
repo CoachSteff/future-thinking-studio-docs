@@ -31,7 +31,7 @@ shows the loop:
   *Active clients (+) → Word of mouth (+ ||) → Active clients*.
 - What a reinforcing or balancing loop does, and what its delay means.
 - **Dominant in the baseline simulation**: the periods in which this loop drives the behaviour most strongly,
-  such as *Month 12 to 14*. A period it shares with a tied loop counts for both. If it never dominates, the panel
+  such as *Month 13 to 15*. A period it shares with a tied loop counts for both. If it never dominates, the panel
   says so.
 - **No stock**: if every variable in the loop is an auxiliary (it has a unit or a formula), the panel warns that
   the loop has no memory. It moves only through a pulse or a change from outside and does not keep growing by

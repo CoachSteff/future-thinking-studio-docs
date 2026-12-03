@@ -69,7 +69,7 @@ Each starter is tuned so its story shows when you press **Simulate**, and the st
 archetype it teaches:
 
 - **Agency growth & burnout**: word of mouth drives growth for the first twelve months, then the reputation and
-  burnout brakes take over. Active clients overshoot to about 84 around month 17 and settle lower. Building
+  burnout brakes take over. Active clients overshoot to about 83 around month 18 and settle lower. Building
   capacity first is the robust strategy in the wind tunnel.
 - **Feast-or-famine freelancer**: with reactive selling, projects boom and run dry at least twice. A protected
   outreach habit gives steadier work and ends with more cash.
@@ -77,8 +77,8 @@ archetype it teaches:
   spiral takes over and the pressure ends higher than it started. Holding the price gets worse before it gets
   better.
 - **AI adoption & team trust**: mandates are the quick fix. Under the current policy real adoption rises to about
-  50 by month 11 and then erodes, as psychological safety drains from 70 to about 34. Mandates alone erode safety
-  until it runs out; coaching first takes real adoption to about 72.
+  52 by month 13 and then erodes, as psychological safety drains from 70 to about 31. Mandates alone erode safety
+  until it runs out; coaching first takes real adoption to about 75.
 - **Shop cash & supply delay**: the shelves run short before the supplier's orders land, and cash bottoms out
   after them. A safety stock never runs short of what customers want.
 - **Consultancy futures**: reinvesting builds a moat at first, then copycats catch up. Productised advisory is
