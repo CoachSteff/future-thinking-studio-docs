@@ -24,6 +24,8 @@ own models will differ in timing and height, but a diagram with the same structu
   was.
 - A **limit marker**, a circle with an arrow, marks a line that is held at the top or bottom of its scale. See
   [The limit marker](#the-limit-marker).
+- A **dotted grey line** is the [expected curve](#the-expected-curve): the shape the archetype the studio
+  recognises in your diagram makes in the textbook.
 - The coloured strip under the chart shows which loop dominates when. See
   [The loop dominance strip](04-simulate.md#the-loop-dominance-strip).
 
@@ -172,19 +174,23 @@ harder as it nears.
 which lowers the *Resource* left and limits the Population. Three arrows have a long delay: Population to
 Consumption, Resource used up to Resource, and Resource to Net births. Disturbance: Population +10 at month 1.
 
-![Overshoot and collapse: Population rises from 60 to a peak of about 76 around month 27, then falls steeply and reaches Low near month 47, where a limit marker sits. The Resource, lighter, falls from 50 to Low by month 29.](../../images/reading-overshoot-and-collapse.png)
+![Overshoot and collapse: Population rises from 60 to a peak of about 76 around month 27, then falls steeply and reaches Low near month 47, where a limit marker sits. The Resource, lighter, falls from 50 to Low by month 29. A dotted grey S-curve, the expected curve of limits to growth, rises slowly across the whole run.](../../images/reading-overshoot-and-collapse.png)
 
 The population grows while the resource quietly runs out. Because it notices the shrinking resource late, it
 **overshoots**: it peaks at about 76 around month 27, when the resource is already almost gone, and then
 **collapses** to 0 by month 47. The resource only declines: a stock that a limit link leaves is used up and does
 not refill by itself.
 
+The dotted grey line is an [expected curve](#the-expected-curve): the studio recognises limits to growth in this
+diagram and expects an S-curve. The run does something else, and the note under the chart says so: *The
+simulation shows overshoot and collapse.* A resource that runs out is what turns the S into a collapse.
+
 ### Oscillation
 
 The goal-seeking loop again, with a short delay from Gap to Corrective action (noticing) and a long delay from
 Corrective action to State (acting). Disturbance: Goal +30 at month 1.
 
-![Oscillation: the State, in bold, rises past the Goal of 80 to High, where a limit marker sits, falls back to about 58, and repeats this three times over 90 months. The Gap swings in the opposite rhythm.](../../images/reading-oscillation.png)
+![Oscillation: the State, in bold, rises past the Goal of 80 to High, where a limit marker sits, falls back to about 58, and repeats this three times over 90 months. The Gap swings in the opposite rhythm. The dotted grey expected curve of a balancing loop with delay swings with it.](../../images/reading-oscillation.png)
 
 The correction keeps arriving after the goal is reached, so the State **swings around the goal** and keeps
 swinging: up to 100, down to about 58, and up again, about every 26 months. The tops are flattened because the
@@ -195,7 +201,8 @@ the swings would be round.
 
 The archetypes are recurring stories (Senge, *The Fifth Discipline*; Kim, *Systems Archetypes*). The studio
 recognises them in your diagram, see [System archetypes](05-feedback-loops.md#system-archetypes). Here is what
-each one does over time.
+each one does over time. Each picture also shows the dotted [expected curve](#the-expected-curve) of the
+archetype, and in all ten the studio finds that the run follows it.
 
 ### Limits to growth
 
@@ -203,7 +210,7 @@ A reinforcing loop between *Growing action* and *Performance*. Performance raise
 delay, and the Slowing action **limits** Performance; a *Limiting condition* lowers the Slowing action.
 Disturbance: Growing action +10 at month 1.
 
-![Limits to growth: Performance, in bold, rises in an S-curve from 50 and levels off near 92 around month 17. The Growing action, lighter, reaches High around month 10 with a limit marker.](../../images/reading-limits-to-growth.png)
+![Limits to growth: Performance, in bold, rises in an S-curve from 50 and levels off near 92 around month 17. The Growing action, lighter, reaches High around month 10 with a limit marker. A dotted grey S-curve, the expected curve, rises more slowly across the run.](../../images/reading-limits-to-growth.png)
 
 Performance grows, faster at first, then **slows as the limit bites and levels off**, at about 92 from month 17.
 Pushing harder on the growing action does not help: it is at 100 from month 10, and performance still stops.
@@ -215,7 +222,7 @@ A *Problem symptom* calls up a quick *Symptomatic solution* and a slow *Fundamen
 which lower it. The quick fix has a *Side effect* that undermines the fundamental solution. Disturbance: Problem
 symptom +20 at month 1.
 
-![Shifting the burden: the Problem symptom, in bold, flares to 70 at month 1, drops back to about 53 by month 6, then creeps back up to 70. The Side effect, lighter, rises to High by month 16; the Fundamental solution falls to Low by month 14.](../../images/reading-shifting-the-burden.png)
+![Shifting the burden: the Problem symptom, in bold, flares to 70 at month 1, drops back to about 53 by month 6, then creeps back up to 70. The Side effect, lighter, rises to High by month 16; the Fundamental solution falls to Low by month 14. The dotted grey expected curve dips and comes back.](../../images/reading-shifting-the-burden.png)
 
 The quick fix works at first: the symptom drops from 70 to about 53 by month 6. Then it **comes back**, and by
 month 60 it is at 70 again. Meanwhile the side effect has climbed to 100 (by month 16) and the fundamental
@@ -227,7 +234,7 @@ The goal-seeking loop with *Actual performance* as a stock and a long delay on t
 balancing loop: the *Gap* raises the *Pressure to lower the goal*, which lowers the *Goal*. A *Pressure on
 performance* from outside drags performance down. Disturbance: Pressure on performance +10 at month 1.
 
-![Eroding goals: the Goal, in bold, and Actual performance, lighter, both slide down from 50 in a straight line, to about 5 and 3.5 by month 60.](../../images/reading-eroding-goals.png)
+![Eroding goals: the Goal, in bold, and Actual performance, lighter, both slide down from 50 in a straight line, to about 5 and 3.5 by month 60. The dotted grey expected curve slopes down with them.](../../images/reading-eroding-goals.png)
 
 Instead of performance being lifted back to the goal, the **goal drifts down** to meet it. Both slide steadily:
 by month 60 the goal is at about 5 and performance at about 3.5, far below the 50 everyone started from. Nothing in
@@ -238,7 +245,7 @@ the chart looks dramatic at any moment, which is exactly how eroding goals goes 
 Two parties, each with its *activity* as a stock. Each party's *Threat* rises with the other's *Results* and its
 own *wish to be ahead*, and falls with its own activity. Disturbance: A's wish to be ahead +10 at month 1.
 
-![Escalation: A's activity, in bold, and B's activity, lighter, both climb from 50, ever more steeply, to about 99 and 92 by month 36. A's wish to be ahead steps from 50 to 60 at month 1.](../../images/reading-escalation.png)
+![Escalation: A's activity, in bold, and B's activity, lighter, both climb from 50, ever more steeply, to about 99 and 92 by month 36. A's wish to be ahead steps from 50 to 60 at month 1. The dotted grey expected curve climbs ever more steeply.](../../images/reading-escalation.png)
 
 A wants to be a little ahead, B answers, A answers B, and **both climb faster and faster**: A's activity ends at
 about 99 and B's at about 92 by month 36. Neither party ever gets the lead it wanted. Escalation only climbs when
@@ -251,7 +258,7 @@ how to draw it.
 One *Allocation to A instead of B* feeds *Resources to A* (same) and *Resources to B* (opposite). Each party's
 *Success* comes from its resources, and success wins the allocation. Disturbance: Success of A +10 at month 1.
 
-![Success to the successful: Success of A, in bold, jumps to 60 and races to High by month 3, where a limit marker sits. Success of B falls to Low just after month 3.](../../images/reading-success-to-the-successful.png)
+![Success to the successful: Success of A, in bold, jumps to 60 and races to High by month 3, where a limit marker sits. Success of B falls to Low just after month 3. The dotted grey expected curve rises steadily.](../../images/reading-success-to-the-successful.png)
 
 A small early lead **decides everything**: Success of A reaches 100 by month 3 and Success of B falls to 0 a moment
 later. Both are held at their limits for the rest of the run. In the real world the winner was not better; it was
@@ -263,7 +270,7 @@ Two parties each grow their *activity* in a reinforcing loop through their *Net 
 fills a stock, *Resource used up*, which **limits** both activities and, after a long delay, lowers the *Gain per
 individual activity*. Disturbance: Gain per individual activity +5 at month 1, a good season for both.
 
-![Tragedy of the commons: Total activity, in bold, rises to High around month 11, holds there, and crashes to Low by month 20. Net gains, Gain per activity and A's activity, lighter, rise and then fall to Low around months 18 to 23, each with a limit marker.](../../images/reading-tragedy-of-the-commons.png)
+![Tragedy of the commons: Total activity, in bold, rises to High around month 11, holds there, and crashes to Low by month 20. Net gains, Gain per activity and A's activity, lighter, rise and then fall to Low around months 18 to 23, each with a limit marker. The dotted grey expected curve rises and falls across the run.](../../images/reading-tragedy-of-the-commons.png)
 
 Each party does what makes sense for itself, and together they **use the resource up**. Total activity rises to
 100 by month 11 and collapses to 0 by month 20; each party's activity peaks at about 72 around month 15 and is gone
@@ -274,7 +281,7 @@ by month 22. The resource is fully used up from month 16 and does not come back.
 A *Problem symptom* (a stock) calls up a *Fix* that lowers it, but the Fix also feeds an *Unintended consequence*
 (a stock, long delay) that raises the symptom again. Disturbance: Problem symptom +20 at month 1.
 
-![Fixes that fail: the Problem symptom flares to 70 at month 1, eases to about 58 by month 12, then climbs steadily to about 88 by month 60.](../../images/reading-fixes-that-fail.png)
+![Fixes that fail: the Problem symptom flares to 70 at month 1, eases to about 58 by month 12, then climbs steadily to about 88 by month 60. The dotted grey expected curve dips and comes back higher.](../../images/reading-fixes-that-fail.png)
 
 The fix works once: the symptom eases from 70 to about 58 by month 12. Then the consequence catches up and the
 symptom **comes back worse than before**, at about 88 by month 60. The strip shows the hand-over: B1 (the fix)
@@ -286,7 +293,7 @@ A reinforcing loop between *Growing action* and *Demand*. Demand lowers *Perform
 Low performance raises the *Perceived need to invest*, which drives *Investment in capacity*; *Capacity* follows
 after a long delay and raises performance. Disturbance: Growing action +10 at month 1.
 
-![Growth and underinvestment: the Growing action, Demand (bold) and later Capacity all run up to High, each with a limit marker, Capacity last around month 14. Performance falls to Low by month 10.](../../images/reading-growth-and-underinvestment.png)
+![Growth and underinvestment: the Growing action, Demand (bold) and later Capacity all run up to High, each with a limit marker, Capacity last around month 14. Performance falls to Low by month 10. A dotted grey S-curve, the expected curve, rises across the run.](../../images/reading-growth-and-underinvestment.png)
 
 Demand grows to 100 by month 8, but performance has already **collapsed** to 0 by month 10. Capacity only reaches
 its top around month 14: the investment came, but too late. Note the limit markers: in this small diagram demand
@@ -300,7 +307,7 @@ successes as stocks). Each partner's success also feeds its *ambition* (a stock 
 fix*, which helps itself a little (weak) but hurts the other a lot (strong, short delay). Disturbance: A's
 activity for B +10 at month 1.
 
-![Accidental adversaries: A's success, in bold, and B's success rise to High around months 10 to 11, hold there with limit markers, then fall ever more steeply to Low around month 27.](../../images/reading-accidental-adversaries.png)
+![Accidental adversaries: A's success, in bold, and B's success rise to High around months 10 to 11, hold there with limit markers, then fall ever more steeply to Low around month 27. The dotted grey expected curve rises and falls across the run.](../../images/reading-accidental-adversaries.png)
 
 The partnership works: both successes reach 100 around month 11. But each partner's ambition keeps growing, its
 own fix with it, and the harm to the other adds up. From about month 20 the successes start to **fall**, ever
@@ -310,7 +317,7 @@ faster, and both reach 0 by month 28. Neither partner meant to harm the other.
 
 The goal-seeking loop with a long delay from Corrective action to State. Disturbance: Goal +30 at month 1.
 
-![Balancing loop with delay: the Goal steps from 50 to 80 at month 1. The State, in bold, rises past it to about 92 around month 12, swings back to about 75 around month 22, up to about 82 around month 33, and settles on 80. The Gap swings in the opposite rhythm.](../../images/reading-balancing-loop-with-delay.png)
+![Balancing loop with delay: the Goal steps from 50 to 80 at month 1. The State, in bold, rises past it to about 92 around month 12, swings back to about 75 around month 22, up to about 82 around month 33, and settles on 80. The Gap swings in the opposite rhythm. The dotted grey expected curve swings around the goal.](../../images/reading-balancing-loop-with-delay.png)
 
 The correction arrives late, so the State **overshoots**: to about 92 at month 12, 40 % past the step of 30.
 It swings back to about 75, then to about 82, and settles on the goal of 80. Compare it with
@@ -319,7 +326,31 @@ second delay.
 
 ## The expected curve
 
-*Pending: this section follows when the expected-curve ghost is in the studio.*
+When the studio recognises a system archetype in your diagram, the chart shows the curve that archetype makes in
+the textbook, as a **dotted grey line** on the variable that carries it: the performance in limits to growth, the
+problem symptom in fixes that fail, the goal in eroding goals. Under the chart a note says what the shape means.
+When the run is over, it says whether the simulation follows the curve, and if not, why.
+
+![The agency starter after a full run of 36 months. Expected curve is ticked beside No limits. Active clients rises and then falls back, while a dotted grey S-curve rises steadily under it. The note under the chart reads: Expected for Limits to growth, on Active clients: growth speeds up, slows once the limit bites, and levels off: an S-curve. The simulation shows overshoot and collapse. The limit B2 (Reputation brake) takes over from month 13, but its delay (//) makes it act too late, so the curve runs past and swings back.](../../images/reading-expected.png)
+
+- **Switch it** with **Expected curve**, beside **No limits** above the chart. It is on by default and only appears
+  when the studio recognises an archetype. The choice is remembered.
+- **Which archetype.** With several archetypes in the diagram, the chart follows the first one the studio found.
+  Click a loop of another archetype on the canvas to see that one's curve instead.
+- **Shape, not numbers.** The expected curve shows the shape, starting where the variable starts and, after a
+  disturbance test, from the disturbance on. Its height and timing are only a sketch. Compare the shapes: does
+  your line turn where the textbook turns?
+- **When it differs**, the note names the loop that should have changed the course and what happened to it,
+  read from the [loop dominance strip](04-simulate.md#the-loop-dominance-strip). It never dominates; it takes
+  over too late, or so early that the first part of the curve never shows; its delay (//) makes it act late, so
+  the curve runs past and swings back; or it does take over, and the strength of its arrows and its delay decide
+  how far the curve gets.
+- **At rest** the note says: *Nothing moves: test a disturbance to see the archetype at work.*
+
+In the agency starter above, the studio recognises limits to growth and expects an S-curve on *Active clients*.
+The run overshoots and comes back down instead, and the note explains why: the reputation brake takes over at
+month 13, but its delay makes it act too late. That is no fault in the model; it is a finding. A limit felt late
+gives overshoot, and that is worth talking about.
 
 ---
 

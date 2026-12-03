@@ -289,6 +289,17 @@ const shots = {
     await b.shot(join(OUT, 'reading-limit-marker.png'));
     await viewport(b, 1280, 800);
   },
+  async 'reading-expected'(b) {
+    await viewport(b, 1280, 900);
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    await b.click('text=Simulate');
+    await b.click('text=1×');
+    await b.sleep(9000);
+    await b.evaluate(`document.querySelector('[data-expected-note]')?.scrollIntoView({ block: 'end' })`);
+    await b.sleep(300);
+    await b.shot(join(OUT, 'reading-expected.png'));
+    await viewport(b, 1280, 800);
+  },
   ...Object.fromEntries(READING.map((c) => [`reading-${c.id}`, (b) => curve(b, c.id)])),
   // Feedback loops
   async 'loops-loop'(b) {
