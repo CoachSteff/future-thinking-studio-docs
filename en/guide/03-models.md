@@ -152,6 +152,23 @@ lets a loop dominate sooner. Into a level, every strength passes on a little mor
 under [On a link](#on-a-link)), so a reinforcing loop of levels always grows until it fills up; a stronger link
 only makes it fill faster.
 
+### Effect: pushes or limits
+
+Under **Effect** in the link's side panel you choose what the link does.
+
+- **Pushes**, the default: the cause pushes the effect up (same) or down (opposite), as strongly as the strength
+  says.
+- **⊣ Limits**: the cause does not push the effect at all. It leaves the effect less and less room to grow as the
+  cause comes closer to its maximum. Whatever else makes the effect grow is multiplied by the room that is left:
+  with the cause at 0 the effect grows at full speed, at 50 at half speed, at 100 it stops growing. A decline
+  passes untouched, so a limit on its own never makes the effect fall. Several limits into one effect multiply.
+
+On the canvas a limit link ends in a bar instead of an arrowhead and carries the mark ⊣ instead of + or −. Its
+direction and strength play no part, so the panel hides them. In a feedback loop a limit counts as opposite,
+because it always brakes: a loop through it is balancing. A reinforcing loop with a limit on it grows faster and
+faster at first, then ever more slowly, and levels off below the top: S-shaped growth. See
+[Reading a simulation](reading-a-simulation.md#s-shaped-growth).
+
 ### Delay
 
 How long it takes before a change in the cause reaches the effect: **None**, **Short** or **Long**. On the canvas
@@ -163,6 +180,26 @@ the delay, like an order that still has to be delivered. Into a stock it adds no
 it pushes nothing at first. Into an auxiliary or a formula it starts from the cause's starting value, so the
 model's own numbers hold at the start. A strategy or scenario that sets the cause differently also reaches the
 effect only after the delay.
+
+### What flows into a stock
+
+An arrow into a stock does not set the stock's value: it makes something flow in, or out for an opposite link,
+every time unit, for as long as the cause stays where it is. How much depends on the cause:
+
+| The cause is | It pours in | Example, at moderate strength (10 % per time unit) |
+|---|---|---|
+| An index (no unit) | its distance from the middle, 50 | at 70 it adds 2 every time unit, at 30 it drains 2, at 50 nothing |
+| An index with **Can exceed 100%** ticked | its distance from its own starting value, since it has no middle | started at 60 and now at 70, it adds 1 every time unit |
+| A quantity with a unit | its full value | 70 clients a month add 7 clients every time unit |
+
+Weak pours 5 % per time unit and strong 20 %, so an index at 70 adds 1 or 4. A stock fed only by causes at rest
+stays at rest.
+
+One exception: a stock that a limit link leaves is a resource that gets **used up**, such as *Resource used up*.
+An index cause pours into it only while it sits above the middle; below the middle it pours nothing, so the
+resource never comes back by itself. To let a resource renew, draw the regrowth as a link of its own: an opposite
+link from a *Regrowth* variable still drains the stock while regrowth sits above the middle. A cause with a unit
+keeps the plain rule.
 
 ### Shape and docking
 
