@@ -1,0 +1,2538 @@
+[
+ {
+  "id": "exponential-growth",
+  "name": "Exponential growth",
+  "kind": "mode",
+  "horizon": 36,
+  "disturbance": {
+   "factorId": "population",
+   "time": 1,
+   "delta": 10,
+   "why": "A reinforcing loop at rest needs a first push."
+  },
+  "carriers": [
+   "population"
+  ],
+  "code_a": "VY5BC8IwDIX_ivQcJZtTwaPgUfDiqfSwueICtS1dRXH4382qbo5cXvK-l0Rm0AmqxVboh3dW20ilmV-Cu8dGgIgUjWZzP5qzwax1ew7kIznLSKKv-mQpcndwNjYtzxoX6NkDyzUn2MJF9gIphXf-ZsoUBnH8a5BrhZBDkSNsEDIFUlQUPvt2XzGhClaomJMI08W_XJYCfDtnCsf5hP6DFHTpy6pstSGr-8uDRDaZQJBKvQE",
+  "atRest": {
+   "pass": true,
+   "value": "0.00 points"
+  },
+  "code_b": "VY5BC8IwDIX_ivQcJZtTwaPgUfDiqfSwueICtS1dRXH4382qbo5cXvK-l0Rm0AmqxVboh3dW20ilmV-Cu8dGgIgUjWZzP5qzwax1ew7kIznLSKKv-mQpcndwNjYtzxoX6NkDyzUn2MJF9gIphXf-ZsoUBnH8a5BrhZBDkSNsEDIFUlQUPvt2XzGhClaomJMI08W_XJYCfDtnCsf5hP6DFHTpy6pstSGr-8uDRDaZQJBKvQE",
+  "criteria": [
+   {
+    "id": "population.moves",
+    "pass": true,
+    "value": "range 40.0"
+   },
+   {
+    "id": "population.monotone",
+    "pass": true,
+    "value": "0 turns"
+   },
+   {
+    "id": "population.accelerating",
+    "pass": true,
+    "value": "2.70× until held at its limit (0.11)"
+   },
+   {
+    "id": "population.plateau",
+    "pass": true,
+    "value": "still moving until held at its limit (0.11)"
+   }
+  ],
+  "variables": [
+   {
+    "id": "population",
+    "label": "Population",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 5,
+    "min": 50,
+    "atMin": 0,
+    "end": 100,
+    "held": [
+     {
+      "at": 100,
+      "from": 4.9
+     }
+    ]
+   },
+   {
+    "id": "births",
+    "label": "Births",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 4.2,
+    "min": 50,
+    "atMin": 0,
+    "end": 100,
+    "held": [
+     {
+      "at": 100,
+      "from": 4.2
+     }
+    ]
+   }
+  ],
+  "links": [
+   {
+    "from": "population",
+    "to": "births",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "births",
+    "to": "population",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   }
+  ]
+ },
+ {
+  "id": "goal-seeking",
+  "name": "Goal seeking",
+  "kind": "mode",
+  "horizon": 36,
+  "disturbance": {
+   "factorId": "goal",
+   "time": 1,
+   "delta": 30,
+   "why": "The goal is raised from 50 to 80: a step, the standard test input."
+  },
+  "carriers": [
+   "state"
+  ],
+  "code_a": "XZC9bgMhEIRfxaJeR8vFP1LKpHCVKkqFKIi9slHOnAXIRay8ewbuuFhugJ1vdneE0XRT_qBe1HFw_TKJfPtwVKSyz71A3kFe_MsHSfvoL9kPAbD6zvIZfEb1PoR8StBOQ_Q_xfC8QQcQP-lfMqbuAN-NVy9XiYqY1kwdrTqmLZO2BJ-7FFs5ufEteLdBWQxuXxOQehtiFBRXWTSN7yeu1lNHyi4LGj7Gezbpaay2cBmmlrFG0NWH9B0gWBtS4fKRjqlbjEc6R56G3HFLt_o9Xy5J70PZ8Do_GRAOJmPtHw",
+  "atRest": {
+   "pass": true,
+   "value": "0.00 points"
+  },
+  "code_b": "XZC9bgMhEIRfxaJeR8vFP1LKpHCVKkqFKIi9slHOnAXIRay8ewbuuFhugJ1vdneE0XRT_qBe1HFw_TKJfPtwVKSyz71A3kFe_MsHSfvoL9kPAbD6zvIZfEb1PoR8StBOQ_Q_xfC8QQcQP-lfMqbuAN-NVy9XiYqY1kwdrTqmLZO2BJ-7FFs5ufEteLdBWQxuXxOQehtiFBRXWTSN7yeu1lNHyi4LGj7Gezbpaay2cBmmlrFG0NWH9B0gWBtS4fKRjqlbjEc6R56G3HFLt_o9Xy5J70PZ8Do_GRAOJmPtHw",
+  "criteria": [
+   {
+    "id": "state.moves",
+    "pass": true,
+    "value": "range 30.0"
+   },
+   {
+    "id": "state.monotone",
+    "pass": true,
+    "value": "0 turns"
+   },
+   {
+    "id": "state.overshoot",
+    "pass": true,
+    "value": "0.0%"
+   },
+   {
+    "id": "state.finalNearGoal",
+    "pass": true,
+    "value": "0.0% (80.0 of 80.0)"
+   },
+   {
+    "id": "state.plateau",
+    "pass": true,
+    "value": "levels off"
+   }
+  ],
+  "variables": [
+   {
+    "id": "goal",
+    "label": "Goal",
+    "kind": "level",
+    "role": "lever",
+    "max": 80,
+    "atMax": 1,
+    "min": 50,
+    "atMin": 0,
+    "end": 80,
+    "held": []
+   },
+   {
+    "id": "gap",
+    "label": "Gap",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 89,
+    "atMax": 1,
+    "min": 50,
+    "atMin": 0,
+    "end": 50,
+    "held": []
+   },
+   {
+    "id": "action",
+    "label": "Corrective action",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 1,
+    "min": 50,
+    "atMin": 0,
+    "end": 50,
+    "held": []
+   },
+   {
+    "id": "state",
+    "label": "State",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 80,
+    "atMax": 36,
+    "min": 50,
+    "atMin": 0,
+    "end": 80,
+    "held": []
+   }
+  ],
+  "links": [
+   {
+    "from": "goal",
+    "to": "gap",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "state",
+    "to": "gap",
+    "sign": "opposite",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "gap",
+    "to": "action",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "action",
+    "to": "state",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   }
+  ]
+ },
+ {
+  "id": "s-shaped-growth",
+  "name": "S-shaped growth",
+  "kind": "mode",
+  "horizon": 60,
+  "disturbance": {
+   "factorId": "population",
+   "time": 1,
+   "delta": 2,
+   "why": "Growth from rest needs a first push, and a logistic starts small against its limit (Sterman, ch. 9): the population has 50 points of room, so a push of 10 already starts it at a fifth of the way to its plateau and the speeding-up half of the S is too short to show."
+  },
+  "carriers": [
+   "population"
+  ],
+  "code_a": "ZZJNa8MwDIb_StDZGUpoV9hxOxcGYyeTQ5qIRpDaxnY7utL_PiVrPksust9Hrz4cnakbcA1vENLQlI7q9OjtT2xAQeTYkihfDyUZlZpC5dlFtkb0Hj3Rt-Eop701sQly11jPvx3wipIhEr5kd6U1OOvObdknK_icHVC-LapcbXJUO1RZoTQc2P_7vT-CkdoJlYs5dlglvdVsjgvLxFMXXCiJNqlK769CSODKiuN1VXCzHaxGHT6ec6ClC3kYMrOxCUnVMuliuqH5rC8lC8iFwul-Qa-hhdM03xqbtTZB6RM17WcoPmPkJ2j51L1f9Ge6yyy3_qkOZaCWDXXrH0MUUQhUuij-AA",
+  "atRest": {
+   "pass": true,
+   "value": "0.00 points"
+  },
+  "code_b": "ZZJNa8MwDIb_StDZGUpoV9hxOxcGYyeTQ5qIRpDaxnY7utL_PiVrPksust9Hrz4cnakbcA1vENLQlI7q9OjtT2xAQeTYkihfDyUZlZpC5dlFtkb0Hj3Rt-Eop701sQly11jPvx3wipIhEr5kd6U1OOvObdknK_icHVC-LapcbXJUO1RZoTQc2P_7vT-CkdoJlYs5dlglvdVsjgvLxFMXXCiJNqlK769CSODKiuN1VXCzHaxGHT6ec6ClC3kYMrOxCUnVMuliuqH5rC8lC8iFwul-Qa-hhdM03xqbtTZB6RM17WcoPmPkJ2j51L1f9Ge6yyy3_qkOZaCWDXXrH0MUUQhUuij-AA",
+  "criteria": [
+   {
+    "id": "population.moves",
+    "pass": true,
+    "value": "range 36.5"
+   },
+   {
+    "id": "population.monotone",
+    "pass": true,
+    "value": "0 turns"
+   },
+   {
+    "id": "population.inflection",
+    "pass": true,
+    "value": "at 0.23"
+   },
+   {
+    "id": "population.plateau",
+    "pass": true,
+    "value": "levels off"
+   }
+  ],
+  "variables": [
+   {
+    "id": "population",
+    "label": "Population",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 88.5,
+    "atMax": 60,
+    "min": 50,
+    "atMin": 0,
+    "end": 88.5,
+    "held": []
+   },
+   {
+    "id": "births",
+    "label": "Births",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 78,
+    "atMax": 60,
+    "min": 50,
+    "atMin": 0,
+    "end": 78,
+    "held": []
+   },
+   {
+    "id": "crowding",
+    "label": "Population relative to carrying capacity",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 60,
+    "min": 50,
+    "atMin": 0,
+    "end": 100,
+    "held": [
+     {
+      "at": 100,
+      "from": 33.2
+     }
+    ]
+   },
+   {
+    "id": "capacity",
+    "label": "Carrying capacity",
+    "kind": "level",
+    "role": "lever",
+    "max": 50,
+    "atMax": 0,
+    "min": 50,
+    "atMin": 0,
+    "end": 50,
+    "held": []
+   }
+  ],
+  "links": [
+   {
+    "from": "population",
+    "to": "births",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "births",
+    "to": "population",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "population",
+    "to": "crowding",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "capacity",
+    "to": "crowding",
+    "sign": "opposite",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "crowding",
+    "to": "births",
+    "sign": "opposite",
+    "delay": "instant",
+    "strength": "normal",
+    "limit": true
+   }
+  ]
+ },
+ {
+  "id": "overshoot-and-collapse",
+  "name": "Overshoot and collapse",
+  "kind": "mode",
+  "horizon": 120,
+  "disturbance": {
+   "factorId": "population",
+   "time": 1,
+   "delta": 10,
+   "why": "Growth from rest needs a first push."
+  },
+  "carriers": [
+   "population",
+   "resource"
+  ],
+  "code_a": "bZLNboMwEIRfBfm8VDaFRu2xPfdHlXqyOBCwihVjI9v00Cjv3rUDxCQVFy98M-yMzBkciezIEzE_wrreGJ83ustbo1QzOkGAeOmVQOB9ATIEsgTohGutHL00GrGoGMSXlh6nV6N97_Bdb6z8DQArKErwG71jJ-CcjGacVBPVQD6SgeJTUSigRMmOQlj1IHVY1nnTHsipBk720p7_8CZ8tgyrdEcrKCgDGlArnJlsG3b-XI8rWj0-QMlKYAFtjXbTMM5bvaTTKijKMgqi9-REl_hmYc6mMcHZ_bzKbQw04NjKpoklCosOWFaBFL2839DX0MZpkyWQRBn9TRJ8m_Yc5dpyDnjpMP_XKuk4TXDDzXbpovnll1iRkkO4Qd5OIhR0jHdl3zihpA7uz-sRCw0EBV7Xfw",
+  "atRest": {
+   "pass": true,
+   "value": "0.00 points"
+  },
+  "code_b": "bZLNboMwEIRfBfm8VDaFRu2xPfdHlXqyOBCwihVjI9v00Cjv3rUDxCQVFy98M-yMzBkciezIEzE_wrreGJ83ustbo1QzOkGAeOmVQOB9ATIEsgTohGutHL00GrGoGMSXlh6nV6N97_Bdb6z8DQArKErwG71jJ-CcjGacVBPVQD6SgeJTUSigRMmOQlj1IHVY1nnTHsipBk720p7_8CZ8tgyrdEcrKCgDGlArnJlsG3b-XI8rWj0-QMlKYAFtjXbTMM5bvaTTKijKMgqi9-REl_hmYc6mMcHZ_bzKbQw04NjKpoklCosOWFaBFL2839DX0MZpkyWQRBn9TRJ8m_Yc5dpyDnjpMP_XKuk4TXDDzXbpovnll1iRkkO4Qd5OIhR0jHdl3zihpA7uz-sRCw0EBV7Xfw",
+  "criteria": [
+   {
+    "id": "population.riseThenFall",
+    "pass": true,
+    "value": "peak at 0.22, falls back 484%"
+   },
+   {
+    "id": "resource.monotone",
+    "pass": true,
+    "value": "0 turns"
+   },
+   {
+    "id": "resource.trend",
+    "pass": true,
+    "value": "-100%"
+   }
+  ],
+  "variables": [
+   {
+    "id": "population",
+    "label": "Population",
+    "kind": "stock",
+    "role": "dynamic",
+    "max": 75.6,
+    "atMax": 26.8,
+    "min": 0,
+    "atMin": 47,
+    "end": 0,
+    "held": [
+     {
+      "at": 0,
+      "from": 46.8
+     }
+    ]
+   },
+   {
+    "id": "births",
+    "label": "Net births",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 72.6,
+    "atMax": 13.9,
+    "min": 0,
+    "atMin": 35.9,
+    "end": 0,
+    "held": [
+     {
+      "at": 0,
+      "from": 35.8
+     }
+    ]
+   },
+   {
+    "id": "resource",
+    "label": "Resource",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 50,
+    "atMax": 0,
+    "min": 0,
+    "atMin": 29.7,
+    "end": 0,
+    "held": [
+     {
+      "at": 0,
+      "from": 29.3
+     }
+    ]
+   },
+   {
+    "id": "consumption",
+    "label": "Consumption",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 81.5,
+    "atMax": 29.5,
+    "min": 0,
+    "atMin": 52.2,
+    "end": 0,
+    "held": [
+     {
+      "at": 0,
+      "from": 51.8
+     }
+    ]
+   },
+   {
+    "id": "used",
+    "label": "Resource used up",
+    "kind": "stock",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 27.7,
+    "min": 50,
+    "atMin": 0,
+    "end": 100,
+    "held": [
+     {
+      "at": 100,
+      "from": 27.4
+     }
+    ]
+   }
+  ],
+  "links": [
+   {
+    "from": "population",
+    "to": "births",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "births",
+    "to": "population",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "population",
+    "to": "consumption",
+    "sign": "same",
+    "delay": "long",
+    "strength": "normal"
+   },
+   {
+    "from": "consumption",
+    "to": "used",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "used",
+    "to": "resource",
+    "sign": "opposite",
+    "delay": "long",
+    "strength": "normal"
+   },
+   {
+    "from": "resource",
+    "to": "births",
+    "sign": "same",
+    "delay": "long",
+    "strength": "normal"
+   },
+   {
+    "from": "used",
+    "to": "population",
+    "sign": "opposite",
+    "delay": "instant",
+    "strength": "normal",
+    "limit": true
+   }
+  ]
+ },
+ {
+  "id": "oscillation",
+  "name": "Oscillation",
+  "kind": "mode",
+  "horizon": 90,
+  "disturbance": {
+   "factorId": "goal",
+   "time": 1,
+   "delta": 30,
+   "why": "The goal is raised from 50 to 80: a step, the standard test input."
+  },
+  "carriers": [
+   "state"
+  ],
+  "code_a": "XZCxbgMhDIZfpfLsVOaUNGrGduhUdag6IQZ6sRIkAhGgDIn67jUcd0q7HGd_n80vtMIbuD3sIObReW-LiwEQiiuepfvxp7vnPCZ3btUOmnbir-CKVO8xlGOW3jEmd63CM8mEIHpUP6g1HKL1wt-mw_OFEyDhhnDA9UC4JVQGxbPnqtUvzXwrfHiSsgp27HleY0osxYUf5h7db1xv-kQutrAMfE7nIqm-VhmxtOTtGVsE1TxJPwgUNi9pcPWfTqnnGJVClqcocOcswfuqZvkYDl0yeGsv9W0zexfqZS_LLwkUg1Ab8ws",
+  "atRest": {
+   "pass": true,
+   "value": "0.00 points"
+  },
+  "code_b": "XZCxbgMhDIZfpfLsVOaUNGrGduhUdag6IQZ6sRIkAhGgDIn67jUcd0q7HGd_n80vtMIbuD3sIObReW-LiwEQiiuepfvxp7vnPCZ3btUOmnbir-CKVO8xlGOW3jEmd63CM8mEIHpUP6g1HKL1wt-mw_OFEyDhhnDA9UC4JVQGxbPnqtUvzXwrfHiSsgp27HleY0osxYUf5h7db1xv-kQutrAMfE7nIqm-VhmxtOTtGVsE1TxJPwgUNi9pcPWfTqnnGJVClqcocOcswfuqZvkYDl0yeGsv9W0zexfqZS_LLwkUg1Ab8ws",
+  "criteria": [
+   {
+    "id": "state.moves",
+    "pass": true,
+    "value": "range 50.0"
+   },
+   {
+    "id": "state.turningPoints",
+    "pass": true,
+    "value": "6"
+   },
+   {
+    "id": "state.overshoot",
+    "pass": true,
+    "value": "66.7%"
+   }
+  ],
+  "variables": [
+   {
+    "id": "goal",
+    "label": "Goal",
+    "kind": "level",
+    "role": "lever",
+    "max": 80,
+    "atMax": 1,
+    "min": 50,
+    "atMin": 0,
+    "end": 80,
+    "held": []
+   },
+   {
+    "id": "gap",
+    "label": "Gap",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 89,
+    "atMax": 1,
+    "min": 24,
+    "atMin": 12.4,
+    "end": 26.3,
+    "held": []
+   },
+   {
+    "id": "action",
+    "label": "Corrective action",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 85.2,
+    "atMax": 5.7,
+    "min": 21.3,
+    "atMin": 18.1,
+    "end": 40.4,
+    "held": []
+   },
+   {
+    "id": "state",
+    "label": "State",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 12.4,
+    "min": 50,
+    "atMin": 0,
+    "end": 98.2,
+    "held": [
+     {
+      "at": 100,
+      "from": 12.2
+     },
+     {
+      "at": 100,
+      "from": 39
+     },
+     {
+      "at": 100,
+      "from": 64.7
+     }
+    ]
+   }
+  ],
+  "links": [
+   {
+    "from": "goal",
+    "to": "gap",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "state",
+    "to": "gap",
+    "sign": "opposite",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "gap",
+    "to": "action",
+    "sign": "same",
+    "delay": "short",
+    "strength": "normal"
+   },
+   {
+    "from": "action",
+    "to": "state",
+    "sign": "same",
+    "delay": "long",
+    "strength": "normal"
+   }
+  ]
+ },
+ {
+  "id": "limits-to-growth",
+  "name": "Limits to growth",
+  "kind": "archetype",
+  "horizon": 60,
+  "disturbance": {
+   "factorId": "effort",
+   "time": 1,
+   "delta": 10,
+   "why": "The growing action gets a first push."
+  },
+  "carriers": [
+   "performance"
+  ],
+  "code_a": "fZExa8MwFIT_itEsF9mkCWTs0iWFQulkPLi2Ej-QpSC9ttCQ_96Tkspxh6BF0n13eoeaSp4EDWIrDE3EoWRXHrz75lFIwcRGQ9olqWBXZGnQofd0ZHIWQGIn_W6JcXpxlseAu9F5-onAWsEBST1UZ9k0Qu_3zjOIZ-SRPRRdn5KkwnpUsparWsmNklUrG3HUHvjU2V7D8np7yvwGfL2-GoJJqYDfzJ38FXYq8r2zgX1HNo6UykYPbge62ITRX9qLP3N1fUy1cDfolvssRq3Sc-hcA1P_xOy5T-UqERNhTJYZnpsubOUciu9NPyu27D_1-WJbFM4ZNy4UO6Wf-uiCNmTjKE95qyCCULJp218",
+  "atRest": {
+   "pass": true,
+   "value": "0.00 points"
+  },
+  "code_b": "fZExa8MwFIT_itEsF9mkCWTs0iWFQulkPLi2Ej-QpSC9ttCQ_96Tkspxh6BF0n13eoeaSp4EDWIrDE3EoWRXHrz75lFIwcRGQ9olqWBXZGnQofd0ZHIWQGIn_W6JcXpxlseAu9F5-onAWsEBST1UZ9k0Qu_3zjOIZ-SRPRRdn5KkwnpUsparWsmNklUrG3HUHvjU2V7D8np7yvwGfL2-GoJJqYDfzJ38FXYq8r2zgX1HNo6UykYPbge62ITRX9qLP3N1fUy1cDfolvssRq3Sc-hcA1P_xOy5T-UqERNhTJYZnpsubOUciu9NPyu27D_1-WJbFM4ZNy4UO6Wf-uiCNmTjKE95qyCCULJp218",
+  "criteria": [
+   {
+    "id": "performance.moves",
+    "pass": true,
+    "value": "range 42.2"
+   },
+   {
+    "id": "performance.monotone",
+    "pass": true,
+    "value": "0 turns"
+   },
+   {
+    "id": "performance.inflection",
+    "pass": true,
+    "value": "at 0.13"
+   },
+   {
+    "id": "performance.plateau",
+    "pass": true,
+    "value": "levels off"
+   }
+  ],
+  "variables": [
+   {
+    "id": "effort",
+    "label": "Growing action",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 10.3,
+    "min": 50,
+    "atMin": 0,
+    "end": 100,
+    "held": [
+     {
+      "at": 100,
+      "from": 10.1
+     }
+    ]
+   },
+   {
+    "id": "performance",
+    "label": "Performance",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 92.2,
+    "atMax": 17.2,
+    "min": 50,
+    "atMin": 0,
+    "end": 92.2,
+    "held": []
+   },
+   {
+    "id": "slowing",
+    "label": "Slowing action",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 17.2,
+    "min": 50,
+    "atMin": 0,
+    "end": 100,
+    "held": [
+     {
+      "at": 100,
+      "from": 16.6
+     }
+    ]
+   },
+   {
+    "id": "constraint",
+    "label": "Limiting condition",
+    "kind": "level",
+    "role": "lever",
+    "max": 50,
+    "atMax": 0,
+    "min": 50,
+    "atMin": 0,
+    "end": 50,
+    "held": []
+   }
+  ],
+  "links": [
+   {
+    "from": "effort",
+    "to": "performance",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "performance",
+    "to": "effort",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "performance",
+    "to": "slowing",
+    "sign": "same",
+    "delay": "short",
+    "strength": "normal"
+   },
+   {
+    "from": "slowing",
+    "to": "performance",
+    "sign": "opposite",
+    "delay": "instant",
+    "strength": "normal",
+    "limit": true
+   },
+   {
+    "from": "constraint",
+    "to": "slowing",
+    "sign": "opposite",
+    "delay": "instant",
+    "strength": "normal"
+   }
+  ]
+ },
+ {
+  "id": "shifting-the-burden",
+  "name": "Shifting the burden",
+  "kind": "archetype",
+  "horizon": 60,
+  "disturbance": {
+   "factorId": "symptom",
+   "time": 1,
+   "delta": 20,
+   "why": "The problem flares up."
+  },
+  "carriers": [
+   "symptom",
+   "side",
+   "fundamental"
+  ],
+  "code_a": "dZHNboMwEIRfBflsKhsljdRjD7lFqhT1ZHHgZwmrGjvFi9Q26rt3IRGGtBUHsOebnR1htLwIrMWTCC02hO6UUgtpOfQ1OCEFIVlg9XhTE1aTWa0hVD2eCb1jZsI7eHVIfDp4R23gu9b3-DUCj4odLKkH_S2NEeGzO5PvGHnpfWmhS-Ybxc9WyUxuMiV3SupcGvE-YPW2xw82HK9gQVglwdth2iC6duzKOE6NtmZwddGBo8Kycx9PfznHvM32FhiwhjGMXwk0DVS0IPUtQ-eMGq4W68RF9cRz4YwhtVQint5DcdBq9Xts3Ws9TljvTuKf4KnVr9Br19XQ5Wa5vEw_rSwCWHQj-zx_KhaZUNLk-Q8",
+  "atRest": {
+   "pass": true,
+   "value": "0.00 points"
+  },
+  "code_b": "dZHNboMwEIRfBflsKhsljdRjD7lFqhT1ZHHgZwmrGjvFi9Q26rt3IRGGtBUHsOebnR1htLwIrMWTCC02hO6UUgtpOfQ1OCEFIVlg9XhTE1aTWa0hVD2eCb1jZsI7eHVIfDp4R23gu9b3-DUCj4odLKkH_S2NEeGzO5PvGHnpfWmhS-Ybxc9WyUxuMiV3SupcGvE-YPW2xw82HK9gQVglwdth2iC6duzKOE6NtmZwddGBo8Kycx9PfznHvM32FhiwhjGMXwk0DVS0IPUtQ-eMGq4W68RF9cRz4YwhtVQint5DcdBq9Xts3Ws9TljvTuKf4KnVr9Br19XQ5Wa5vEw_rSwCWHQj-zx_KhaZUNLk-Q8",
+  "criteria": [
+   {
+    "id": "symptom.dip",
+    "pass": true,
+    "value": "dip 24% at 0.08, back 100%"
+   },
+   {
+    "id": "side.trend",
+    "pass": true,
+    "value": "50%"
+   },
+   {
+    "id": "fundamental.trend",
+    "pass": true,
+    "value": "-92%"
+   }
+  ],
+  "variables": [
+   {
+    "id": "symptom",
+    "label": "Problem symptom",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 70,
+    "atMax": 1,
+    "min": 50,
+    "atMin": 0,
+    "end": 70,
+    "held": []
+   },
+   {
+    "id": "quickFix",
+    "label": "Symptomatic solution",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 20.2,
+    "min": 50,
+    "atMin": 0,
+    "end": 100,
+    "held": [
+     {
+      "at": 100,
+      "from": 19.8
+     }
+    ]
+   },
+   {
+    "id": "fundamental",
+    "label": "Fundamental solution",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 54.6,
+    "atMax": 2.6,
+    "min": 0,
+    "atMin": 13.7,
+    "end": 0,
+    "held": [
+     {
+      "at": 0,
+      "from": 13.6
+     }
+    ]
+   },
+   {
+    "id": "side",
+    "label": "Side effect",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 16.4,
+    "min": 50,
+    "atMin": 0,
+    "end": 100,
+    "held": [
+     {
+      "at": 100,
+      "from": 16.2
+     }
+    ]
+   }
+  ],
+  "links": [
+   {
+    "from": "symptom",
+    "to": "quickFix",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "quickFix",
+    "to": "symptom",
+    "sign": "opposite",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "symptom",
+    "to": "fundamental",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "fundamental",
+    "to": "symptom",
+    "sign": "opposite",
+    "delay": "long",
+    "strength": "normal"
+   },
+   {
+    "from": "quickFix",
+    "to": "side",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "side",
+    "to": "fundamental",
+    "sign": "opposite",
+    "delay": "instant",
+    "strength": "normal"
+   }
+  ]
+ },
+ {
+  "id": "eroding-goals",
+  "name": "Eroding goals",
+  "kind": "archetype",
+  "horizon": 60,
+  "disturbance": {
+   "factorId": "drag",
+   "time": 1,
+   "delta": 10,
+   "why": "Something starts dragging performance down and keeps doing so."
+  },
+  "carriers": [
+   "goal",
+   "state"
+  ],
+  "code_a": "ZVJLT4QwEP4rTc9dU3BB402N8WTixRPhUGGEZtmWtF01bva_O1MeAoYEpvM9ZvqFIhFnrmt-x8HZWptm11jVeS540KED7D8NfTb1a_CV033Q1iAaiUd4Mzrg6cWa0BKptU7_ECGXqEBIXiUXURScXBB_jh-JTyZFKvapFDdSJKVAhuqJQO8Zz28RzDMhiaCqOFvwR-sc4OET2NRbKa6zUeGDCoCC-yqcVMd6cB_WHZWpYLPDHisK5KANReKDrQ78Qha9A-9Pjlxex5IFyzr7BY6FFlizvlGSL-bXTjVLoTXrHTh8B3BmMJjldOGkRH2BGY65xXCSOAYTTRFEbLpeBHdbdMhzCmiLzmGOJoTzzhrcd2vxF8HWZBHOsOe_JcYExiFLuBTn-GO8Kw-dNuTxMJcSQWRIUZTlLw",
+  "atRest": {
+   "pass": true,
+   "value": "0.00 points"
+  },
+  "code_b": "ZVJLT4QwEP4rTc9dU3BB402N8WTixRPhUGGEZtmWtF01bva_O1MeAoYEpvM9ZvqFIhFnrmt-x8HZWptm11jVeS540KED7D8NfTb1a_CV033Q1iAaiUd4Mzrg6cWa0BKptU7_ECGXqEBIXiUXURScXBB_jh-JTyZFKvapFDdSJKVAhuqJQO8Zz28RzDMhiaCqOFvwR-sc4OET2NRbKa6zUeGDCoCC-yqcVMd6cB_WHZWpYLPDHisK5KANReKDrQ78Qha9A-9Pjlxex5IFyzr7BY6FFlizvlGSL-bXTjVLoTXrHTh8B3BmMJjldOGkRH2BGY65xXCSOAYTTRFEbLpeBHdbdMhzCmiLzmGOJoTzzhrcd2vxF8HWZBHOsOe_JcYExiFLuBTn-GO8Kw-dNuTxMJcSQWRIUZTlLw",
+  "criteria": [
+   {
+    "id": "goal.trend",
+    "pass": true,
+    "value": "-90%"
+   },
+   {
+    "id": "goal.monotone",
+    "pass": true,
+    "value": "0 turns"
+   },
+   {
+    "id": "state.endsBelow",
+    "pass": true,
+    "value": "3.5 vs 50.0"
+   }
+  ],
+  "variables": [
+   {
+    "id": "goal",
+    "label": "Goal",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 50,
+    "atMax": 0,
+    "min": 4.9,
+    "atMin": 60,
+    "end": 4.9,
+    "held": []
+   },
+   {
+    "id": "gap",
+    "label": "Gap",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 52,
+    "atMax": 6.7,
+    "min": 50,
+    "atMin": 0,
+    "end": 51.8,
+    "held": []
+   },
+   {
+    "id": "action",
+    "label": "Corrective action",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 52.7,
+    "atMax": 6.7,
+    "min": 50,
+    "atMin": 0,
+    "end": 52.4,
+    "held": []
+   },
+   {
+    "id": "state",
+    "label": "Actual performance",
+    "kind": "stock",
+    "role": "dynamic",
+    "max": 50,
+    "atMax": 0,
+    "min": 3.5,
+    "atMin": 60,
+    "end": 3.5,
+    "held": []
+   },
+   {
+    "id": "pressure",
+    "label": "Pressure to lower the goal",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 84.7,
+    "atMax": 60,
+    "min": 50,
+    "atMin": 0,
+    "end": 84.7,
+    "held": []
+   },
+   {
+    "id": "drag",
+    "label": "Pressure on performance",
+    "kind": "level",
+    "role": "external",
+    "max": 60,
+    "atMax": 1,
+    "min": 50,
+    "atMin": 0,
+    "end": 60,
+    "held": []
+   }
+  ],
+  "links": [
+   {
+    "from": "goal",
+    "to": "gap",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "state",
+    "to": "gap",
+    "sign": "opposite",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "gap",
+    "to": "action",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "action",
+    "to": "state",
+    "sign": "same",
+    "delay": "long",
+    "strength": "normal"
+   },
+   {
+    "from": "gap",
+    "to": "pressure",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "pressure",
+    "to": "goal",
+    "sign": "opposite",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "drag",
+    "to": "state",
+    "sign": "opposite",
+    "delay": "instant",
+    "strength": "normal"
+   }
+  ]
+ },
+ {
+  "id": "escalation",
+  "name": "Escalation",
+  "kind": "archetype",
+  "horizon": 36,
+  "disturbance": {
+   "factorId": "aheadA",
+   "time": 1,
+   "delta": 10,
+   "why": "A decides it wants to be ahead, not level."
+  },
+  "carriers": [
+   "actA",
+   "actB"
+  ],
+  "code_a": "hZLBboMwDIZfBeWyizeFQOnWG5F23GXaTohDSlMRlcFEsk5b1XefEwaEFTpxSezP-f3bZCGciNqRDZG6EJUwqqkJEKNMJTH46Ad3iLTq3d02xFFv8rVWBm9PTW1KjbGyadW3BaIEKzBF78IzZBkRhUkxn97oAI_qqMwXAYrfigKDmFFYU7DdHFRt-9GmKQ7knENGWqlt6bPUH5XRQbMPUq80iRiELAFqUVO2UjihF3cKTDOB16jDEtrBopRi1zf1qXRp6a0MXBzDlTzKlvg60UMMoSstDEeCL7uJV1fs8Kkd7tUyeu9kPDt8YseHwws7fVf_2rE63diwNqPQL6gbdug0cHcMs2NyGO_tX-DX1ABcPNDPepEYV9eJzbTASS-0kBzmNddf6gOz_fFrxLiLTszL53By__hWaFmpWtodDEeKSSQoZHn-Aw",
+  "atRest": {
+   "pass": true,
+   "value": "0.00 points"
+  },
+  "code_b": "hZLBboMwDIZfBeWyizeFQOnWG5F23GXaTohDSlMRlcFEsk5b1XefEwaEFTpxSezP-f3bZCGciNqRDZG6EJUwqqkJEKNMJTH46Ad3iLTq3d02xFFv8rVWBm9PTW1KjbGyadW3BaIEKzBF78IzZBkRhUkxn97oAI_qqMwXAYrfigKDmFFYU7DdHFRt-9GmKQ7knENGWqlt6bPUH5XRQbMPUq80iRiELAFqUVO2UjihF3cKTDOB16jDEtrBopRi1zf1qXRp6a0MXBzDlTzKlvg60UMMoSstDEeCL7uJV1fs8Kkd7tUyeu9kPDt8YseHwws7fVf_2rE63diwNqPQL6gbdug0cHcMs2NyGO_tX-DX1ABcPNDPepEYV9eJzbTASS-0kBzmNddf6gOz_fFrxLiLTszL53By__hWaFmpWtodDEeKSSQoZHn-Aw",
+  "criteria": [
+   {
+    "id": "actA.trend",
+    "pass": true,
+    "value": "49%"
+   },
+   {
+    "id": "actB.trend",
+    "pass": true,
+    "value": "46%"
+   },
+   {
+    "id": "actB.monotone",
+    "pass": true,
+    "value": "0 turns"
+   },
+   {
+    "id": "actB.accelerating",
+    "pass": true,
+    "value": "2.61×"
+   }
+  ],
+  "variables": [
+   {
+    "id": "actA",
+    "label": "A's activity",
+    "kind": "stock",
+    "role": "dynamic",
+    "max": 98.8,
+    "atMax": 36,
+    "min": 50,
+    "atMin": 0,
+    "end": 98.8,
+    "held": []
+   },
+   {
+    "id": "resA",
+    "label": "Results of A",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 30.7,
+    "min": 50,
+    "atMin": 0,
+    "end": 100,
+    "held": [
+     {
+      "at": 100,
+      "from": 30.3
+     }
+    ]
+   },
+   {
+    "id": "threatA",
+    "label": "Threat to A",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 71.3,
+    "atMax": 32.4,
+    "min": 50,
+    "atMin": 0,
+    "end": 64.6,
+    "held": []
+   },
+   {
+    "id": "aheadA",
+    "label": "A's wish to be ahead",
+    "kind": "level",
+    "role": "lever",
+    "max": 60,
+    "atMax": 1,
+    "min": 50,
+    "atMin": 0,
+    "end": 60,
+    "held": []
+   },
+   {
+    "id": "actB",
+    "label": "B's activity",
+    "kind": "stock",
+    "role": "dynamic",
+    "max": 92.1,
+    "atMax": 36,
+    "min": 50,
+    "atMin": 0,
+    "end": 92.1,
+    "held": []
+   },
+   {
+    "id": "resB",
+    "label": "Results of B",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 33.2,
+    "min": 50,
+    "atMin": 0,
+    "end": 100,
+    "held": [
+     {
+      "at": 100,
+      "from": 32.7
+     }
+    ]
+   },
+   {
+    "id": "threatB",
+    "label": "Threat to B",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 70.6,
+    "atMax": 30.6,
+    "min": 50,
+    "atMin": 0,
+    "end": 60.3,
+    "held": []
+   },
+   {
+    "id": "aheadB",
+    "label": "B's wish to be ahead",
+    "kind": "level",
+    "role": "lever",
+    "max": 50,
+    "atMax": 0,
+    "min": 50,
+    "atMin": 0,
+    "end": 50,
+    "held": []
+   }
+  ],
+  "links": [
+   {
+    "from": "actA",
+    "to": "resA",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "actA",
+    "to": "threatA",
+    "sign": "opposite",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "resB",
+    "to": "threatA",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "aheadA",
+    "to": "threatA",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "threatA",
+    "to": "actA",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "actB",
+    "to": "resB",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "actB",
+    "to": "threatB",
+    "sign": "opposite",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "resA",
+    "to": "threatB",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "aheadB",
+    "to": "threatB",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "threatB",
+    "to": "actB",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   }
+  ]
+ },
+ {
+  "id": "success-to-the-successful",
+  "name": "Success to the successful",
+  "kind": "archetype",
+  "horizon": 36,
+  "disturbance": {
+   "factorId": "succA",
+   "time": 1,
+   "delta": 10,
+   "why": "A gets an early lead."
+  },
+  "carriers": [
+   "succA",
+   "succB"
+  ],
+  "code_a": "bZFNb4QgEIb_CuE8NsDibtqb3Htp0xPhYJWNJFYawUs3_e8d_CprNh50Zp55fFHN4UZdS19omJrGhlBEX8TOFmt5nXoKNLrYW2TelyaJniBD7pjWhmZ039H5Acl56ct-DC5i9eqH2AXsdX50Pwk4nXEDR-yJ_4LWtO573yBQpXudJOklFXFDiLZuib8SRYHhVTIQIAWDC1YGNB1tqHDzzQY_jZhnXszYCytBML7AKXKit5OgN2fL5zNILoGvYnUU5yGElDO8i9W9OGf5aQnBDcKawX7gJT2fSfwYAsds625pj9PtEKvjOM7UGKF44FarWz12q393vm3gNv-rzzrY3g0WKbU_MhwiwUAb8wc",
+  "atRest": {
+   "pass": true,
+   "value": "0.00 points"
+  },
+  "code_b": "bZFNb4QgEIb_CuE8NsDibtqb3Htp0xPhYJWNJFYawUs3_e8d_CprNh50Zp55fFHN4UZdS19omJrGhlBEX8TOFmt5nXoKNLrYW2TelyaJniBD7pjWhmZ039H5Acl56ct-DC5i9eqH2AXsdX50Pwk4nXEDR-yJ_4LWtO573yBQpXudJOklFXFDiLZuib8SRYHhVTIQIAWDC1YGNB1tqHDzzQY_jZhnXszYCytBML7AKXKit5OgN2fL5zNILoGvYnUU5yGElDO8i9W9OGf5aQnBDcKawX7gJT2fSfwYAsds625pj9PtEKvjOM7UGKF44FarWz12q393vm3gNv-rzzrY3g0WKbU_MhwiwUAb8wc",
+  "criteria": [
+   {
+    "id": "succA.trend",
+    "pass": true,
+    "value": "40%"
+   },
+   {
+    "id": "succB.trend",
+    "pass": true,
+    "value": "-100%"
+   },
+   {
+    "id": "succA.monotone",
+    "pass": true,
+    "value": "0 turns"
+   },
+   {
+    "id": "succB.monotone",
+    "pass": true,
+    "value": "0 turns"
+   }
+  ],
+  "variables": [
+   {
+    "id": "alloc",
+    "label": "Allocation to A instead of B",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 3.9,
+    "min": 50,
+    "atMin": 0,
+    "end": 100,
+    "held": [
+     {
+      "at": 100,
+      "from": 3.8
+     }
+    ]
+   },
+   {
+    "id": "resA",
+    "label": "Resources to A",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 3.5,
+    "min": 50,
+    "atMin": 0,
+    "end": 100,
+    "held": [
+     {
+      "at": 100,
+      "from": 3.5
+     }
+    ]
+   },
+   {
+    "id": "succA",
+    "label": "Success of A",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 3.1,
+    "min": 50,
+    "atMin": 0,
+    "end": 100,
+    "held": [
+     {
+      "at": 100,
+      "from": 3
+     }
+    ]
+   },
+   {
+    "id": "resB",
+    "label": "Resources to B",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 50,
+    "atMax": 0,
+    "min": 0,
+    "atMin": 3.5,
+    "end": 0,
+    "held": [
+     {
+      "at": 0,
+      "from": 3.5
+     }
+    ]
+   },
+   {
+    "id": "succB",
+    "label": "Success of B",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 50,
+    "atMax": 0,
+    "min": 0,
+    "atMin": 3.2,
+    "end": 0,
+    "held": [
+     {
+      "at": 0,
+      "from": 3.2
+     }
+    ]
+   }
+  ],
+  "links": [
+   {
+    "from": "alloc",
+    "to": "resA",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "resA",
+    "to": "succA",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "succA",
+    "to": "alloc",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "alloc",
+    "to": "resB",
+    "sign": "opposite",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "resB",
+    "to": "succB",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "succB",
+    "to": "alloc",
+    "sign": "opposite",
+    "delay": "instant",
+    "strength": "normal"
+   }
+  ]
+ },
+ {
+  "id": "tragedy-of-the-commons",
+  "name": "Tragedy of the commons",
+  "kind": "archetype",
+  "horizon": 60,
+  "disturbance": {
+   "factorId": "perUnit",
+   "time": 1,
+   "delta": 5,
+   "why": "A good season: the resource pays a little more per activity, for both parties."
+  },
+  "carriers": [
+   "total",
+   "perUnit",
+   "gainA"
+  ],
+  "code_a": "fZNBb4MgGIb_CuGyCy5oO7v1Vi87bYelOxkPTmlLqtAANuma_vd9IFrndPEg8D3vC3yvpiG5Yl7iNTYq37PyEshdYA4sKGRdS6ExwYabigGwbQEkdwgAdAdKpgvFT4ZLAZhT1OxTcAOzNynMwUIHqfi3BWIKCijRx_BG0hTnhdlAffOgEQz5mZsLJhSeJ0oisowoWcEsIyne51xY9J0ZZMca7aRCmwEdLyISRjEJLQ5uCdDJtPEKjKN44Jz8cU5GzouXZYsbafIK8K19z516CSN3jhNTrhkEv4I1giniogRJ2UyrI_rs9nLqitdO-8G0bFTBULdQsTNTuNOEw-s0mpVDiZ2j5jTawjaKQvpHOA0kpY0sjviWgUEKEflYfM9DJ4XIIijTftlT46rvvO_qlDbBHTWhtca-xTPOM9Uul_b-46rvSh9HYAFcSbHHA6prb4-Nbe5xzvTmNzBxRX-Q9qbBvQpZtLuvjWrYbQwn_8IZubrf6SvXrOKC2S-_H0LMlqAkzbIf",
+  "atRest": {
+   "pass": true,
+   "value": "0.00 points"
+  },
+  "code_b": "fZNBb4MgGIb_CuGyCy5oO7v1Vi87bYelOxkPTmlLqtAANuma_vd9IFrndPEg8D3vC3yvpiG5Yl7iNTYq37PyEshdYA4sKGRdS6ExwYabigGwbQEkdwgAdAdKpgvFT4ZLAZhT1OxTcAOzNynMwUIHqfi3BWIKCijRx_BG0hTnhdlAffOgEQz5mZsLJhSeJ0oisowoWcEsIyne51xY9J0ZZMca7aRCmwEdLyISRjEJLQ5uCdDJtPEKjKN44Jz8cU5GzouXZYsbafIK8K19z516CSN3jhNTrhkEv4I1giniogRJ2UyrI_rs9nLqitdO-8G0bFTBULdQsTNTuNOEw-s0mpVDiZ2j5jTawjaKQvpHOA0kpY0sjviWgUEKEflYfM9DJ4XIIijTftlT46rvvO_qlDbBHTWhtca-xTPOM9Uul_b-46rvSh9HYAFcSbHHA6prb4-Nbe5xzvTmNzBxRX-Q9qbBvQpZtLuvjWrYbQwn_8IZubrf6SvXrOKC2S-_H0LMlqAkzbIf",
+  "criteria": [
+   {
+    "id": "total.riseThenFall",
+    "pass": true,
+    "value": "peak at 0.17, falls back 200%"
+   },
+   {
+    "id": "gainA.riseThenFall",
+    "pass": true,
+    "value": "peak at 0.14, falls back 530%"
+   },
+   {
+    "id": "perUnit.trend",
+    "pass": true,
+    "value": "-100%"
+   }
+  ],
+  "variables": [
+   {
+    "id": "actA",
+    "label": "A's activity",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 72.1,
+    "atMax": 14.9,
+    "min": 0,
+    "atMin": 21.6,
+    "end": 0,
+    "held": [
+     {
+      "at": 0,
+      "from": 21.5
+     }
+    ]
+   },
+   {
+    "id": "gainA",
+    "label": "Net gains for A",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 69.6,
+    "atMax": 9.2,
+    "min": 0,
+    "atMin": 18.5,
+    "end": 0,
+    "held": [
+     {
+      "at": 0,
+      "from": 18.4
+     }
+    ]
+   },
+   {
+    "id": "actB",
+    "label": "B's activity",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 72.1,
+    "atMax": 14.9,
+    "min": 0,
+    "atMin": 21.6,
+    "end": 0,
+    "held": [
+     {
+      "at": 0,
+      "from": 21.5
+     }
+    ]
+   },
+   {
+    "id": "gainB",
+    "label": "Net gains for B",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 69.6,
+    "atMax": 9.2,
+    "min": 0,
+    "atMin": 18.5,
+    "end": 0,
+    "held": [
+     {
+      "at": 0,
+      "from": 18.4
+     }
+    ]
+   },
+   {
+    "id": "total",
+    "label": "Total activity",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 10.8,
+    "min": 0,
+    "atMin": 19.6,
+    "end": 0,
+    "held": [
+     {
+      "at": 100,
+      "from": 10.6
+     },
+     {
+      "at": 0,
+      "from": 19.6
+     }
+    ]
+   },
+   {
+    "id": "perUnit",
+    "label": "Gain per individual activity",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 55,
+    "atMax": 1,
+    "min": 0,
+    "atMin": 23.1,
+    "end": 0,
+    "held": [
+     {
+      "at": 0,
+      "from": 22.5
+     }
+    ]
+   },
+   {
+    "id": "limit",
+    "label": "Resource limit",
+    "kind": "level",
+    "role": "lever",
+    "max": 50,
+    "atMax": 0,
+    "min": 50,
+    "atMin": 0,
+    "end": 50,
+    "held": []
+   },
+   {
+    "id": "used",
+    "label": "Resource used up",
+    "kind": "stock",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 16.4,
+    "min": 50,
+    "atMin": 0,
+    "end": 100,
+    "held": [
+     {
+      "at": 100,
+      "from": 16.1
+     }
+    ]
+   }
+  ],
+  "links": [
+   {
+    "from": "actA",
+    "to": "gainA",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "gainA",
+    "to": "actA",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "actB",
+    "to": "gainB",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "gainB",
+    "to": "actB",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "actA",
+    "to": "total",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "actB",
+    "to": "total",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "total",
+    "to": "used",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "used",
+    "to": "perUnit",
+    "sign": "opposite",
+    "delay": "long",
+    "strength": "normal"
+   },
+   {
+    "from": "limit",
+    "to": "perUnit",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "perUnit",
+    "to": "gainA",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "perUnit",
+    "to": "gainB",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "used",
+    "to": "actA",
+    "sign": "opposite",
+    "delay": "instant",
+    "strength": "normal",
+    "limit": true
+   },
+   {
+    "from": "used",
+    "to": "actB",
+    "sign": "opposite",
+    "delay": "instant",
+    "strength": "normal",
+    "limit": true
+   }
+  ]
+ },
+ {
+  "id": "fixes-that-fail",
+  "name": "Fixes that fail",
+  "kind": "archetype",
+  "horizon": 60,
+  "disturbance": {
+   "factorId": "symptom",
+   "time": 1,
+   "delta": 20,
+   "why": "The problem flares up."
+  },
+  "carriers": [
+   "symptom"
+  ],
+  "code_a": "bZBBa8MwDIX_SvBZGU66ZGPHHnob9LKTySFN1MXUkbvYg22l_31SCG7DhsHY-t6Tnm0KuCjbqxd1tF8Y8ji0MT-21ilQ0UaHTHZCMiHZQnoM3WTP0XpiPktHfCMb-fbqKQ6Ba4Of7I8Ias0ORvqhuIIxKnyP5-hHluwnf3A4ZqmieVUaSngsNTxpkHQnS5IvRN-d1LUBI1HZvJM9GepnDZuqAi2CzlPAj0-kDlnIwSgi9dhnK5C8Rb14_07jbobj3yLPs4vZy-8pmeuleBPl__PVcJEo5-ld3enWuVO_u3YNXOY_PLQBnSWRbdOR80tiDaZpfgE",
+  "atRest": {
+   "pass": true,
+   "value": "0.00 points"
+  },
+  "code_b": "bZBBa8MwDIX_SvBZGU66ZGPHHnob9LKTySFN1MXUkbvYg22l_31SCG7DhsHY-t6Tnm0KuCjbqxd1tF8Y8ji0MT-21ilQ0UaHTHZCMiHZQnoM3WTP0XpiPktHfCMb-fbqKQ6Ba4Of7I8Ias0ORvqhuIIxKnyP5-hHluwnf3A4ZqmieVUaSngsNTxpkHQnS5IvRN-d1LUBI1HZvJM9GepnDZuqAi2CzlPAj0-kDlnIwSgi9dhnK5C8Rb14_07jbobj3yLPs4vZy-8pmeuleBPl__PVcJEo5-ld3enWuVO_u3YNXOY_PLQBnSWRbdOR80tiDaZpfgE",
+  "criteria": [
+   {
+    "id": "symptom.dip",
+    "pass": true,
+    "value": "dip 17% at 0.19, back 249%"
+   },
+   {
+    "id": "symptom.turningPoints",
+    "pass": true,
+    "value": "1"
+   }
+  ],
+  "variables": [
+   {
+    "id": "symptom",
+    "label": "Problem symptom",
+    "kind": "stock",
+    "role": "dynamic",
+    "max": 87.8,
+    "atMax": 60,
+    "min": 50,
+    "atMin": 0,
+    "end": 87.8,
+    "held": []
+   },
+   {
+    "id": "fix",
+    "label": "Fix",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 99.2,
+    "atMax": 60,
+    "min": 50,
+    "atMin": 0,
+    "end": 99.2,
+    "held": [
+     {
+      "at": 100,
+      "from": 58.4
+     }
+    ]
+   },
+   {
+    "id": "consequence",
+    "label": "Unintended consequence",
+    "kind": "stock",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 37.8,
+    "min": 50,
+    "atMin": 0,
+    "end": 100,
+    "held": [
+     {
+      "at": 100,
+      "from": 37.4
+     }
+    ]
+   }
+  ],
+  "links": [
+   {
+    "from": "symptom",
+    "to": "fix",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "fix",
+    "to": "symptom",
+    "sign": "opposite",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "fix",
+    "to": "consequence",
+    "sign": "same",
+    "delay": "long",
+    "strength": "normal"
+   },
+   {
+    "from": "consequence",
+    "to": "symptom",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   }
+  ]
+ },
+ {
+  "id": "growth-and-underinvestment",
+  "name": "Growth and underinvestment",
+  "kind": "archetype",
+  "horizon": 90,
+  "disturbance": {
+   "factorId": "growth",
+   "time": 1,
+   "delta": 10,
+   "why": "The growing action gets a first push."
+  },
+  "carriers": [
+   "demand",
+   "performance",
+   "capacity"
+  ],
+  "code_a": "dZJNT8MwDIb_SpSzh5JsZRtHQEIckLhwqnoorekidcmUhiGY-O-4H6TJpqlSlDjPG9uvm0s4cV3zO944--V3i9LUi09To9PmiJ3fo_EcuNe-RYKeBogRxC6hGrvK6YPX1hA6qPb4ZrSn04s1ftdRbGed_umBrSAFXYkb-Qt5PuUnos-hTcPKangJBH2ZAAUrJWAtQBaQU649FUH047QJ1G2WgVypETug-7COiAqJfY1PQbCWCpZiEhjEeiQr1EesWR9g3rKx00iW0bpaShC9LPHhORxIxaryUFbaf0dStY2k8z1_uESl2szFdZ5aLV2dtsKicItHdDyIN6MVoiB1Tn4Hj__tk0MmGoEiQszxQF4FEmcX51jq-7VsKTVaf_FU1N1InAPTyOIRnCPJeGbDe4y31jQ8YqN5JPVFbxZwGn7Z97LDVpu--PuwFXRJhIC8KP4A",
+  "atRest": {
+   "pass": true,
+   "value": "0.00 points"
+  },
+  "code_b": "dZJNT8MwDIb_SpSzh5JsZRtHQEIckLhwqnoorekidcmUhiGY-O-4H6TJpqlSlDjPG9uvm0s4cV3zO944--V3i9LUi09To9PmiJ3fo_EcuNe-RYKeBogRxC6hGrvK6YPX1hA6qPb4ZrSn04s1ftdRbGed_umBrSAFXYkb-Qt5PuUnos-hTcPKangJBH2ZAAUrJWAtQBaQU649FUH047QJ1G2WgVypETug-7COiAqJfY1PQbCWCpZiEhjEeiQr1EesWR9g3rKx00iW0bpaShC9LPHhORxIxaryUFbaf0dStY2k8z1_uESl2szFdZ5aLV2dtsKicItHdDyIN6MVoiB1Tn4Hj__tk0MmGoEiQszxQF4FEmcX51jq-7VsKTVaf_FU1N1InAPTyOIRnCPJeGbDe4y31jQ8YqN5JPVFbxZwGn7Z97LDVpu--PuwFXRJhIC8KP4A",
+  "criteria": [
+   {
+    "id": "demand.trend",
+    "pass": true,
+    "value": "50%"
+   },
+   {
+    "id": "demand.stalls",
+    "pass": true,
+    "value": "0.00"
+   },
+   {
+    "id": "performance.trend",
+    "pass": true,
+    "value": "-100%"
+   },
+   {
+    "id": "capacity.trend",
+    "pass": true,
+    "value": "50%"
+   }
+  ],
+  "variables": [
+   {
+    "id": "growth",
+    "label": "Growing action",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 5.5,
+    "min": 50,
+    "atMin": 0,
+    "end": 100,
+    "held": [
+     {
+      "at": 100,
+      "from": 5.4
+     }
+    ]
+   },
+   {
+    "id": "demand",
+    "label": "Demand",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 8.1,
+    "min": 50,
+    "atMin": 0,
+    "end": 100,
+    "held": [
+     {
+      "at": 100,
+      "from": 7.8
+     }
+    ]
+   },
+   {
+    "id": "performance",
+    "label": "Performance",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 50,
+    "atMax": 0,
+    "min": 0,
+    "atMin": 9.8,
+    "end": 0,
+    "held": [
+     {
+      "at": 0,
+      "from": 9.6
+     }
+    ]
+   },
+   {
+    "id": "need",
+    "label": "Perceived need to invest",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 8.1,
+    "min": 50,
+    "atMin": 0,
+    "end": 100,
+    "held": [
+     {
+      "at": 100,
+      "from": 8
+     }
+    ]
+   },
+   {
+    "id": "investment",
+    "label": "Investment in capacity",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 7.1,
+    "min": 50,
+    "atMin": 0,
+    "end": 100,
+    "held": [
+     {
+      "at": 100,
+      "from": 7
+     }
+    ]
+   },
+   {
+    "id": "capacity",
+    "label": "Capacity",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 14.1,
+    "min": 50,
+    "atMin": 0,
+    "end": 100,
+    "held": [
+     {
+      "at": 100,
+      "from": 13.7
+     }
+    ]
+   },
+   {
+    "id": "standard",
+    "label": "Performance standard",
+    "kind": "level",
+    "role": "lever",
+    "max": 50,
+    "atMax": 0,
+    "min": 50,
+    "atMin": 0,
+    "end": 50,
+    "held": []
+   }
+  ],
+  "links": [
+   {
+    "from": "growth",
+    "to": "demand",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "demand",
+    "to": "growth",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "demand",
+    "to": "performance",
+    "sign": "opposite",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "performance",
+    "to": "demand",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "performance",
+    "to": "need",
+    "sign": "opposite",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "standard",
+    "to": "need",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "need",
+    "to": "investment",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "investment",
+    "to": "capacity",
+    "sign": "same",
+    "delay": "long",
+    "strength": "normal"
+   },
+   {
+    "from": "capacity",
+    "to": "performance",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   }
+  ]
+ },
+ {
+  "id": "accidental-adversaries",
+  "name": "Accidental adversaries",
+  "kind": "archetype",
+  "horizon": 60,
+  "disturbance": {
+   "factorId": "actA",
+   "time": 1,
+   "delta": 10,
+   "why": "A starts helping B."
+  },
+  "carriers": [
+   "succA",
+   "succB"
+  ],
+  "code_a": "hVNLc4IwEP4rTC69RCeJr9Yb3nvsieEQIWpGDB0Sra3jf-8GSEBAGS7J7PfYzbdEFN-QTNEa8SSRqVCGZxOeXkSheSGFRhgZaTIBgNADgkdAKnRSyG8jcwWwknESX0oauH3myhws6JAX8s8ClgQYUCJTesdRBL4mhHr4pgM4yos0v8EuL4INwgS-BcEMzxnBK4JpjCOkz0kCNbQBgj0LrVvI5YxhypbYjnWUyg6mTZ4c0d1ywcBRH7zClsIKvBg0SZyZ627YbPYxf2K2k1dHzX9UANfORPOFvd7QiV_RWp2zzNFcj30aI--lY5_GT1tpE_BvWd9bZOom67aLn2j5t-pr2UbsO7_WArEI4q4jrpOjcDJFrval3JQyQBFfrTOipVVTrZOr83ghESLn15Vw1SqXSbdcx9U47GHXYfEHm6xCGtLYPAw6pNEyqjT8LEjDX2LQsGA4hvXTN5vw5J3au1J1M5ZJsxAjks3j9IExvpV__JZrkUkl7Hb5IyyS3ReCozj-Bw",
+  "atRest": {
+   "pass": true,
+   "value": "0.00 points"
+  },
+  "code_b": "hVNLc4IwEP4rTC69RCeJr9Yb3nvsieEQIWpGDB0Sra3jf-8GSEBAGS7J7PfYzbdEFN-QTNEa8SSRqVCGZxOeXkSheSGFRhgZaTIBgNADgkdAKnRSyG8jcwWwknESX0oauH3myhws6JAX8s8ClgQYUCJTesdRBL4mhHr4pgM4yos0v8EuL4INwgS-BcEMzxnBK4JpjCOkz0kCNbQBgj0LrVvI5YxhypbYjnWUyg6mTZ4c0d1ywcBRH7zClsIKvBg0SZyZ627YbPYxf2K2k1dHzX9UANfORPOFvd7QiV_RWp2zzNFcj30aI--lY5_GT1tpE_BvWd9bZOom67aLn2j5t-pr2UbsO7_WArEI4q4jrpOjcDJFrval3JQyQBFfrTOipVVTrZOr83ghESLn15Vw1SqXSbdcx9U47GHXYfEHm6xCGtLYPAw6pNEyqjT8LEjDX2LQsGA4hvXTN5vw5J3au1J1M5ZJsxAjks3j9IExvpV__JZrkUkl7Hb5IyyS3ReCozj-Bw",
+  "criteria": [
+   {
+    "id": "succA.riseThenFall",
+    "pass": true,
+    "value": "peak at 0.17, falls back 200%"
+   },
+   {
+    "id": "succB.riseThenFall",
+    "pass": true,
+    "value": "peak at 0.16, falls back 200%"
+   }
+  ],
+  "variables": [
+   {
+    "id": "actA",
+    "label": "A's activity for B",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 9.3,
+    "min": 0,
+    "atMin": 27,
+    "end": 0,
+    "held": [
+     {
+      "at": 100,
+      "from": 9.3
+     },
+     {
+      "at": 0,
+      "from": 27
+     }
+    ]
+   },
+   {
+    "id": "succB",
+    "label": "B's success",
+    "kind": "stock",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 10.5,
+    "min": 0,
+    "atMin": 27.5,
+    "end": 0,
+    "held": [
+     {
+      "at": 100,
+      "from": 10.4
+     },
+     {
+      "at": 0,
+      "from": 27.4
+     }
+    ]
+   },
+   {
+    "id": "actB",
+    "label": "B's activity for A",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 9.5,
+    "min": 0,
+    "atMin": 27.1,
+    "end": 0,
+    "held": [
+     {
+      "at": 100,
+      "from": 9.4
+     },
+     {
+      "at": 0,
+      "from": 27.1
+     }
+    ]
+   },
+   {
+    "id": "succA",
+    "label": "A's success",
+    "kind": "stock",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 11.1,
+    "min": 0,
+    "atMin": 27.1,
+    "end": 0,
+    "held": [
+     {
+      "at": 100,
+      "from": 11
+     },
+     {
+      "at": 0,
+      "from": 27
+     }
+    ]
+   },
+   {
+    "id": "fixA",
+    "label": "A's own fix",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 347.1,
+    "atMax": 27,
+    "min": 30,
+    "atMin": 10.7,
+    "end": 35,
+    "held": []
+   },
+   {
+    "id": "fixB",
+    "label": "B's own fix",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 375.6,
+    "atMax": 27.4,
+    "min": 34.3,
+    "atMin": 10.2,
+    "end": 35,
+    "held": []
+   },
+   {
+    "id": "ambitionA",
+    "label": "A's ambition",
+    "kind": "stock",
+    "role": "dynamic",
+    "max": 202.9,
+    "atMax": 25.4,
+    "min": 0,
+    "atMin": 46.6,
+    "end": 0,
+    "held": [
+     {
+      "at": 0,
+      "from": 46.5
+     }
+    ]
+   },
+   {
+    "id": "ambitionB",
+    "label": "B's ambition",
+    "kind": "stock",
+    "role": "dynamic",
+    "max": 220,
+    "atMax": 25.9,
+    "min": 0,
+    "atMin": 48.8,
+    "end": 0,
+    "held": [
+     {
+      "at": 0,
+      "from": 48.6
+     }
+    ]
+   }
+  ],
+  "links": [
+   {
+    "from": "actA",
+    "to": "succB",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "strong"
+   },
+   {
+    "from": "succB",
+    "to": "actB",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "actB",
+    "to": "succA",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "strong"
+   },
+   {
+    "from": "succA",
+    "to": "actA",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "succA",
+    "to": "fixA",
+    "sign": "opposite",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "fixA",
+    "to": "succA",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "gentle"
+   },
+   {
+    "from": "succB",
+    "to": "fixB",
+    "sign": "opposite",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "fixB",
+    "to": "succB",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "gentle"
+   },
+   {
+    "from": "fixA",
+    "to": "succB",
+    "sign": "opposite",
+    "delay": "short",
+    "strength": "strong"
+   },
+   {
+    "from": "fixB",
+    "to": "succA",
+    "sign": "opposite",
+    "delay": "short",
+    "strength": "strong"
+   },
+   {
+    "from": "succA",
+    "to": "ambitionA",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "strong"
+   },
+   {
+    "from": "ambitionA",
+    "to": "fixA",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "strong"
+   },
+   {
+    "from": "succB",
+    "to": "ambitionB",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "strong"
+   },
+   {
+    "from": "ambitionB",
+    "to": "fixB",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "strong"
+   }
+  ]
+ },
+ {
+  "id": "balancing-loop-with-delay",
+  "name": "Balancing loop with delay",
+  "kind": "archetype",
+  "horizon": 60,
+  "disturbance": {
+   "factorId": "goal",
+   "time": 1,
+   "delta": 30,
+   "why": "The goal is raised from 50 to 80: a step, the standard test input."
+  },
+  "carriers": [
+   "state"
+  ],
+  "code_a": "XZCxbsMgEIZfxbr5XB1W0kgd0yFTp6oTYiA2spEoWBilaqO-ew9srCqLMXzf_fxCCryDHeAFrtpp31s_ti6Euf2yaWoH4_Q3ICSbnGHnXJ0mO012muoMZumjnZMNns0y9Gk-vE28ews-TQufTSHanyw8E08woifxi1LCGLRjflkXZ24mAhIeCTs8dIQnQqGQPT1nLX-p8hPzjgMpC7ovDRBeQ4yGNzfT1DP6n3g4bhNL0snwwPu67pLYYoViS3LfrWOpIIrH7TuGzGpIge0jXVvXGo90r7yFZA4u-BFWSeG9vNFVL8ZZn68577_EkA1CqdQf",
+  "atRest": {
+   "pass": true,
+   "value": "0.00 points"
+  },
+  "code_b": "XZCxbsMgEIZfxbr5XB1W0kgd0yFTp6oTYiA2spEoWBilaqO-ew9srCqLMXzf_fxCCryDHeAFrtpp31s_ti6Euf2yaWoH4_Q3ICSbnGHnXJ0mO012muoMZumjnZMNns0y9Gk-vE28ews-TQufTSHanyw8E08woifxi1LCGLRjflkXZ24mAhIeCTs8dIQnQqGQPT1nLX-p8hPzjgMpC7ovDRBeQ4yGNzfT1DP6n3g4bhNL0snwwPu67pLYYoViS3LfrWOpIIrH7TuGzGpIge0jXVvXGo90r7yFZA4u-BFWSeG9vNFVL8ZZn68577_EkA1CqdQf",
+  "criteria": [
+   {
+    "id": "state.moves",
+    "pass": true,
+    "value": "range 42.2"
+   },
+   {
+    "id": "state.overshoot",
+    "pass": true,
+    "value": "40.6%"
+   },
+   {
+    "id": "state.turningPoints",
+    "pass": true,
+    "value": "3"
+   },
+   {
+    "id": "state.finalNearGoal",
+    "pass": true,
+    "value": "0.3% (80.1 of 80.0)"
+   }
+  ],
+  "variables": [
+   {
+    "id": "goal",
+    "label": "Goal",
+    "kind": "level",
+    "role": "lever",
+    "max": 80,
+    "atMax": 1,
+    "min": 50,
+    "atMin": 0,
+    "end": 80,
+    "held": []
+   },
+   {
+    "id": "gap",
+    "label": "Gap",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 89,
+    "atMax": 1,
+    "min": 34.1,
+    "atMin": 11.8,
+    "end": 49.9,
+    "held": []
+   },
+   {
+    "id": "action",
+    "label": "Corrective action",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 100,
+    "atMax": 1,
+    "min": 29.4,
+    "atMin": 11.8,
+    "end": 49.8,
+    "held": [
+     {
+      "at": 100,
+      "from": 1
+     }
+    ]
+   },
+   {
+    "id": "state",
+    "label": "State",
+    "kind": "level",
+    "role": "dynamic",
+    "max": 92.2,
+    "atMax": 11.8,
+    "min": 50,
+    "atMin": 0,
+    "end": 80.1,
+    "held": []
+   }
+  ],
+  "links": [
+   {
+    "from": "goal",
+    "to": "gap",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "state",
+    "to": "gap",
+    "sign": "opposite",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "gap",
+    "to": "action",
+    "sign": "same",
+    "delay": "instant",
+    "strength": "normal"
+   },
+   {
+    "from": "action",
+    "to": "state",
+    "sign": "same",
+    "delay": "long",
+    "strength": "normal"
+   }
+  ]
+ }
+]

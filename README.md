@@ -41,7 +41,9 @@ Everything in this guide works in both editions unless a page says it is for the
 1. [Getting started and the screen layout](en/guide/01-getting-started.md)
 2. [Projects](en/guide/02-projects.md)
 3. [Models: framing, variables, causal links and comments](en/guide/03-models.md)
-4. [Simulate](en/guide/04-simulate.md)
+4. [Simulate](en/guide/04-simulate.md), with
+   [Reading a simulation](en/guide/reading-a-simulation.md): the five basic modes and the ten archetypes as the
+   studio draws them, equilibrium, the disturbance test, delays and the limit marker
 5. [Feedback loops and system archetypes](en/guide/05-feedback-loops.md)
 6. [Scenarios](en/guide/06-scenarios.md)
 7. [Wind tunnel](en/guide/07-wind-tunnel.md)

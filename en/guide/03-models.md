@@ -62,9 +62,10 @@ Only for endogenous variables. The panel offers two choices, and which two depen
 exact values behind ƒx.
 
 - A **level** is a plain variable: no unit and no formula. It is how a causal loop diagram reads, and a new
-  variable is a level. It sits between 0 and 100, with 50 in the middle, and moves gradually towards where its
-  causes push it. While a simulation runs its card fills and drains. A reinforcing loop of levels fills up, a
-  balancing loop of levels settles.
+  variable is a level. It sits between 0 and 100, with 50 in the middle, and follows where its causes push it at
+  once. Only stocks and delays (//) take time, so in a loop without a stock one level accumulates instead: it fills
+  and drains like a stock. While a simulation runs its card fills and drains. A reinforcing loop of levels grows
+  until it reaches 100, a balancing loop of levels settles.
 - A **stock** accumulates: its causes make something flow in or out per time unit, and what is in it stays, even
   when the causes fall back. Clients, cash, knowledge and inventory are stocks. Mark a variable as a stock when
   something really piles up.
@@ -213,13 +214,14 @@ The fields show the default they stand for when empty. The simple choices corres
 | Strong | 160 % | 200 % | 20 % |
 
 The percentages into a level are above 100 % on purpose. Around a reinforcing loop each link passes on a little
-more than it got, so the loop grows until it fills up (or empties): an S-curve. Around a balancing loop the same
-links pull back, so the loop settles, overshooting a little, and swings for longer when it holds a delay. A level
-moves towards where its causes push it with a lag: it closes about two thirds of the gap in 2 time units.
+more than it got, so the loop grows faster and faster until it fills up (or empties). Around a balancing loop the
+same links pull back, so the loop closes the whole gap to its goal without overshoot; only a delay in it makes it
+overshoot and swing. A level follows its causes at once; in a loop without a stock, the level that accumulates
+moves by a quarter of its push per time unit.
 
 | Delay | None | Short | Long |
 |---|---|---|---|
-| Time units | 0 | 2 | 6 |
+| Time units | 0 | 3 | 6 |
 
 ### Formulas
 
