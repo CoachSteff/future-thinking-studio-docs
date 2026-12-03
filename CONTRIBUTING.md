@@ -47,6 +47,12 @@ To retake only some, pass part of their name, for example `node scripts/screensh
 from a clean browser in English, with the light theme and default text size, and opens the
 `agency-growth-burnout` starter. Set `CHROME`, `STUDIO_URL` or `HOSTED_URL` to override the defaults.
 
+The shots of [Reading a simulation](en/guide/reading-a-simulation.md) (`node scripts/screenshots.mjs reading-`) open
+the studio's reference diagrams from share codes in `scripts/reading-cases.json`, which also holds the numbers the
+chapter quotes. After a change to the studio's engine, regenerate that file with `scripts/reading-probe.ts` (the
+command is at its top; it needs the studio repository next to this one), compare the numbers with the chapter, and
+retake the shots.
+
 ## Checking links
 
 ```bash

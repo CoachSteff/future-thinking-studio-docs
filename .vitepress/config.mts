@@ -34,6 +34,7 @@ export default defineConfig({
           guide('02-projects', 'Projects'),
           guide('03-models', 'Models'),
           guide('04-simulate', 'Simulate'),
+          guide('reading-a-simulation', 'Reading a simulation'),
           guide('05-feedback-loops', 'Feedback loops and archetypes'),
           guide('06-scenarios', 'Scenarios'),
           guide('07-wind-tunnel', 'Wind tunnel'),

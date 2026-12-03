@@ -5,7 +5,7 @@
 //
 // Needs the community edition on http://localhost:4110 (npm run dev in future-thinking-studio) and, for the
 // member screens, the hosted mock on http://localhost:4120 (npm run dev:mock in future-thinking-studio-hosted).
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { launch } from './cdp.mjs';
@@ -57,6 +57,66 @@ async function clickLink(b, id) {
     return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
   })()`);
   await b.clickAt(r.x, r.y);
+}
+
+
+/** The reference cases of "Reading a simulation", as share codes (scripts/reading-probe.ts writes them). */
+const READING = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'reading-cases.json'), 'utf8'));
+const reading = (id) => READING.find((c) => c.id === id);
+
+async function viewport(b, width, height) {
+  await b.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1.5, mobile: false });
+  await b.sleep(200);
+}
+
+/** Opens a reference case, follows its first carrier, and opens the simulation with the disturbance test filled in. */
+async function disturbanceTest(b, c) {
+  await open(b, STUDIO, `/?m=${c.code_b}#/map`);
+  const w = await card(b, c.variables.find((v) => v.id === c.carriers[0]).label);
+  await b.clickAt(w.x, w.y);
+  await b.click('text=Simulate');
+  await b.sleep(300);
+  await b.click('text=Pause');
+  await b.click('text=Test a disturbance');
+  await b.sleep(300);
+  const d = c.disturbance;
+  await b.evaluate(`(() => {
+    const f = document.querySelector('[data-disturbance]');
+    const set = (el, v) => {
+      Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), 'value').set.call(el, v);
+      el.dispatchEvent(new Event(el.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true }));
+    };
+    set(f.querySelector('select'), ${JSON.stringify(d.factorId)});
+    const [step, at] = f.querySelectorAll('input');
+    set(step, ${JSON.stringify(String(d.delta))});
+    set(at, ${JSON.stringify(String(d.time))});
+  })()`);
+  await b.sleep(200);
+}
+
+/** Runs the filled-in test to the end of the horizon at double speed, on the Full range. */
+async function runTest(b, c) {
+  await b.click('text=Run the test');
+  await b.click('text=1×');
+  await b.click('text=Full');
+  for (let i = 0; i < 120; i++) {
+    await b.sleep(500);
+    const done = await b.evaluate(`[...document.querySelectorAll('span, div')].some((e) => e.textContent.trim() === 'Month ${c.horizon} of ${c.horizon}')`);
+    if (done) break;
+  }
+  await b.sleep(300);
+}
+
+/** The curve of one reference case, on the full-screen chart. */
+async function curve(b, id) {
+  const c = reading(id);
+  await disturbanceTest(b, c);
+  await runTest(b, c);
+  await b.click('[aria-label="Show the chart full screen"]');
+  await viewport(b, 1100, 620);
+  await b.sleep(500);
+  await b.shot(join(OUT, `reading-${id}.png`));
+  await viewport(b, 1280, 800);
 }
 
 const shots = {
@@ -202,6 +262,45 @@ const shots = {
     await b.sleep(400);
     await b.shot(join(OUT, 'simulate-chart-full.png'));
   },
+  // Reading a simulation
+  async 'reading-at-rest'(b) {
+    await open(b, STUDIO, `/?m=${reading('exponential-growth').code_a}#/map`);
+    await b.click('text=Simulate');
+    await b.sleep(2500);
+    await b.click('[aria-label="Fit to screen"]');
+    await b.sleep(400);
+    await b.shot(join(OUT, 'reading-at-rest.png'));
+  },
+  async 'reading-disturbance'(b) {
+    await disturbanceTest(b, reading('exponential-growth'));
+    await b.click('[aria-label="Fit to screen"]');
+    await b.sleep(400);
+    await b.shot(join(OUT, 'reading-disturbance.png'));
+  },
+  async 'reading-limit-marker'(b) {
+    const c = reading('exponential-growth');
+    await disturbanceTest(b, c);
+    await runTest(b, c);
+    await b.click('[aria-label="Show the chart full screen"]');
+    await viewport(b, 1100, 620);
+    await b.sleep(500);
+    await b.click('[role=dialog] [data-held="population"] button');
+    await b.sleep(300);
+    await b.shot(join(OUT, 'reading-limit-marker.png'));
+    await viewport(b, 1280, 800);
+  },
+  async 'reading-expected'(b) {
+    await viewport(b, 1280, 900);
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    await b.click('text=Simulate');
+    await b.click('text=1×');
+    await b.sleep(9000);
+    await b.evaluate(`document.querySelector('[data-expected-note]')?.scrollIntoView({ block: 'end' })`);
+    await b.sleep(300);
+    await b.shot(join(OUT, 'reading-expected.png'));
+    await viewport(b, 1280, 800);
+  },
+  ...Object.fromEntries(READING.map((c) => [`reading-${c.id}`, (b) => curve(b, c.id)])),
   // Feedback loops
   async 'loops-loop'(b) {
     await open(b, STUDIO, `/?starter=${STARTER}#/map`);

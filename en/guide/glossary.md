@@ -100,7 +100,7 @@ and o. They describe the direction of change, never whether an effect is good or
 
 **Initial value**: The starting value assigned to a variable or stock at the beginning of a simulation (t = 0).
 
-**Level**: In the studio, a plain variable without a unit or formula: an index from 0 to 100 that moves gradually towards where its causes push it, away from the middle (50). A reinforcing loop of levels fills up in an S-curve; a balancing loop of levels settles. In classical system dynamics "level" is an older word for a stock; the studio uses it for this plain kind instead.
+**Level**: In the studio, a plain variable without a unit or formula: an index from 0 to 100 that follows at once where its causes push it, away from the middle (50). Only stocks and delays take time, so in a loop without a stock one level accumulates, filling and draining like a stock. A reinforcing loop of levels grows faster and faster until it reaches 100; a balancing loop of levels closes the gap to its goal, and overshoots only when it holds a delay. In classical system dynamics "level" is an older word for a stock; the studio uses it for this plain kind instead.
 
 **Loop dominance**: The condition in which one feedback loop exerts the strongest influence over a system's behaviour during a given period; shifts in dominance explain major turning points such as growth giving way to saturation or collapse.
 

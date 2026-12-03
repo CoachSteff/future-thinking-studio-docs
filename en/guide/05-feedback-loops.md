@@ -90,4 +90,4 @@ models you can open and study; see [Projects](02-projects.md#archetypes-hosted-e
 
 ---
 
-Previous: [Simulate](04-simulate.md) · Next: [Scenarios](06-scenarios.md)
+Previous: [Reading a simulation](reading-a-simulation.md) · Next: [Scenarios](06-scenarios.md)

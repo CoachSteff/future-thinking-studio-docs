@@ -7,17 +7,20 @@ The simulation shows what your assumptions imply over the time horizon; it does 
 rule, in two forms:
 
 - **Plain variables are levels** from 0 to 100. Each cause pushes a level away from the middle (50), as far as
-  the cause sits from its own middle, times the link's strength, and the level moves there with a lag of about
-  2 time units. So a setting of 80 pushes its effects from the first month, a reinforcing loop fills up in an
-  S-curve and then levels off near 100, a balancing loop settles (and swings for longer when it holds a delay),
-  and a model with everything at 50 stays at rest until a pulse or a setting moves it.
+  the cause sits from its own middle, times the link's strength, and the level follows at once. Only stocks and
+  delays (//) take time: in a loop without a stock, one level accumulates instead, by a quarter of its push per
+  time unit. So a setting of 80 pushes its effects from the first month, a reinforcing loop grows faster and
+  faster until it reaches 100, a balancing loop closes the gap to its goal without overshoot (and overshoots and
+  swings when it holds a delay), and a model with everything at 50 stays at rest until a pulse, a disturbance
+  test or a setting moves it.
 - **Variables with a unit or formula** follow the exact stock-and-flow rule of system dynamics, as an auxiliary
   or a stock.
 
 An index stops at 100 unless you tick **Can exceed 100%** for it, under the start slider in the variable's panel.
 Beyond that the engine adds no limits of its own: a stock with a unit, or an index allowed above 100, keeps
 growing in a reinforcing loop until something in your model stops it. To see where a model would go without any
-limits, use [No limits](#no-limits). See [Kind: level, stock or auxiliary](03-models.md#kind-level-stock-or-auxiliary).
+limits, use [No limits](#no-limits). See [Kind: level, stock or auxiliary](03-models.md#kind-level-stock-or-auxiliary),
+and [Reading a simulation](reading-a-simulation.md) for the shapes a run can take and how to read them.
 
 ## Run the simulation
 
@@ -60,9 +63,10 @@ reached the end of the time horizon: press **Start over** first.
 
 ![The simulation paused at month 5 with Marketing push selected: the panel shows Marketing push with Decrease and Increase buttons.](../../images/simulate-pulse.png)
 
-A pulse pushes a variable by 15 % of its scale. What happens next depends on its kind: a stock keeps the pulse,
-a level carries on from there towards where its causes push it, and an auxiliary stays shifted for good. A pulse
-is also the only way a policy variable or a constant exogenous variable changes during a run.
+A pulse pushes a variable by 15 % of its scale. A stock and the level that accumulates in a loop keep the pulse
+and carry on from there; any other level, and an auxiliary, stay shifted by it for good. A pulse is also the only
+way a policy variable or a constant exogenous variable changes during a run. To give a diagram one clean step
+from the start instead, use the [disturbance test](reading-a-simulation.md#the-disturbance-test).
 
 ## Predict first
 
@@ -126,4 +130,4 @@ method. See [Feedback loops](05-feedback-loops.md) for how to read the loops the
 
 ---
 
-Previous: [Models](03-models.md) · Next: [Feedback loops](05-feedback-loops.md)
+Previous: [Models](03-models.md) · Next: [Reading a simulation](reading-a-simulation.md)
