@@ -4,3 +4,6 @@ HANDOVER.md
 handover/
 .vitepress/dist/
 .vitepress/cache/
+
+# Source documents: copyrighted, never in the repo or on the site
+KnowledgeBase/

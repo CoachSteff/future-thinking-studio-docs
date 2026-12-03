@@ -14,7 +14,7 @@ export default defineConfig({
   lastUpdated: true,
   rewrites: { 'README.md': 'index.md' },
   ignoreDeadLinks: 'localhostLinks',
-  srcExclude: ['HANDOVER.md', 'handover/**', 'node_modules/**'],
+  srcExclude: ['HANDOVER.md', 'handover/**', 'KnowledgeBase/**', 'node_modules/**'],
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/docs/logo.svg' }]],
   themeConfig: {
     logo: '/logo.svg',
