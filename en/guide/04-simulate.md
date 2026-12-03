@@ -112,7 +112,7 @@ session, so the model itself behaves as before.
 The coloured strip under the chart shows **which feedback loop dominates when**: at any moment one loop usually
 drives the behaviour most strongly, and when dominance shifts, the behaviour changes too. Growth turning into
 slowing down is often a reinforcing loop handing over to a balancing one. Hover over a segment to read the loop
-and the period, such as *R1 Word of mouth: Month 0 to 10*.
+and the period, such as *R1 Word of mouth: Month 0 to 12*.
 
 The strip keeps the story readable:
 
