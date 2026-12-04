@@ -27,7 +27,7 @@ model:
 - Why does this strategy come out fragile in the wind tunnel?
 - How could I tell this loop's story in the presentation?
 
-The assistant also knows how the studio calculates, so it can explain why a simulation behaves as it does.
+The assistant also knows how the studio works: every step and screen, where each button is, how the studio calculates, and which actions it can take itself. So it can tell you where to find something, explain why a simulation behaves as it does, and say plainly when something is out of its reach, such as uploading a file or looking something up on the web.
 
 ## Ask it to do something
 
@@ -69,7 +69,7 @@ make them yourself. Ask for those only when you mean them.
 - The conversation stays while you move between steps.
 - **New conversation** (the icon at the top of the panel) starts afresh.
 - Every model keeps its own conversation. Open another model and you see its conversation (or an empty one);
-  come back and the earlier conversation is there again, also after a reload. The newest 60 messages per model are
+  come back and the earlier conversation is there again, also after a reload. The newest 200 messages per model are
   kept, in this browser only; a conversation never goes into the model, a file or a share link.
 - Deleting a model also deletes its conversation.
 - Signing out forgets every stored conversation.
