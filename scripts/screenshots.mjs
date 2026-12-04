@@ -16,6 +16,7 @@ const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'images');
 mkdirSync(OUT, { recursive: true });
 
 const STARTER = 'agency-growth-burnout';
+const PDF_DIR = process.env.PDF_DIR ?? '/tmp/fts-guide-pdf';
 
 /** Fresh storage, then the studio's own preference keys: English, light, default text size. */
 async function open(b, base, path, prefs = {}) {
@@ -185,6 +186,19 @@ const shots = {
     await b.sleep(300);
     await b.shot(join(OUT, 'models-variable-fx.png'));
   },
+  async 'models-formula-lookup'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    const c = await card(b, 'Service quality');
+    await b.clickAt(c.x, c.y);
+    await b.evaluate(`(() => { const t = document.querySelector('button[title="Exact values"]'); if (t.getAttribute('aria-pressed') !== 'true') t.click(); })()`);
+    await b.sleep(300);
+    await b.click('[data-help="factor.formula"] textarea');
+    await b.evaluate(`document.execCommand('selectAll')`);
+    await b.type('lookup([Team workload]; 0,90; 50,80; 75,45; 100,20)');
+    await b.click('[data-formula-open]');
+    await b.sleep(600);
+    await b.shot(join(OUT, 'models-formula-lookup.png'));
+  },
   async 'models-link'(b) {
     await open(b, STUDIO, `/?starter=${STARTER}#/map`);
     await clickLink(b, 'l10');
@@ -338,6 +352,15 @@ const shots = {
     await b.key('ArrowRight');
     await b.sleep(500);
     await b.shot(join(OUT, 'presentation.png'));
+  },
+  async 'presentation-pdf'(b) {
+    // The PDF lands in PDF_DIR. Its third page becomes images/presentation-pdf.png:
+    //   pdf-tool to-image $PDF_DIR/agency-growth-burnout.pdf --dpi 165 --pages 3 -o $PDF_DIR/img
+    //   sips -Z 1920 $PDF_DIR/img/page_3.png --out images/presentation-pdf.png
+    await open(b, STUDIO, `/?starter=${STARTER}#/present`);
+    await b.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: PDF_DIR });
+    await b.click('[data-present-pdf]');
+    await b.sleep(4000);
   },
   async 'presentation-full'(b) {
     await open(b, STUDIO, `/?starter=${STARTER}#/present`);

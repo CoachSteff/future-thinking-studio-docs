@@ -306,11 +306,34 @@ to insert one.
 | `weigh(w1, x1, w2, x2, …)` | `weigh(0.5, 80, 0.3, 60, 0.2, 20)` = 62 | weighted average | gewogen gemiddelde | moyenne pondérée |
 | `score(x, worst, best)` | `score([Cost], 1000, 0)` | rescaled to 0–100, from `worst` (0) to `best` (100) | herschaald naar 0–100, van `worst` (0) tot `best` (100) | ramené à 0–100, de `worst` (0) à `best` (100) |
 | `threshold(x, limit)` | `threshold([Score], 65)` | 1 from `limit` on, else 0 | 1 vanaf `limit`, anders 0 | 1 à partir de `limit`, sinon 0 |
+| `lookup(x; x1,y1; x2,y2; …)` | `lookup([Workload]; 0,90; 50,80; 100,20)` | a curve through points | een curve door punten | une courbe par des points |
 
 `step`, `ramp` and `pulse` are **test inputs**, the classic way to see how a system answers a change at a moment:
 a new policy from month 5, a budget that climbs from month 3 to month 8, a shock that lasts three months. Put one
 in an endogenous variable with an arrow into the variable it should push; it needs no arrows of its own. Under
 the formula field the panel names every variable, function and constant the formula uses, in plain words.
+
+#### Curves: lookup
+
+`lookup` draws an effect that is not a straight line, such as quality that holds up while workload is moderate
+and then drops fast. Its first value is the input, usually a variable; after it come the points of the curve,
+each an x and a y.
+
+- Write a comma inside a point and `; ` between points: `lookup([Team workload]; 0,90; 50,80; 75,45; 100,20)`.
+  This reads: at a workload of 0 quality is 90, at 50 it is 80, at 75 it is 45 and at 100 it is 20.
+- Give at least two points, as plain numbers (no names or sums), with x rising from each point to the next.
+- Between two points the value follows the straight line between them. Below the first point and above the last
+  it stays flat at that point's y.
+
+The panel names a mistake while you type: points that are not in pairs, fewer than two points, an x that does
+not rise, or a point that is not a plain number.
+
+In the large formula window (the button beside **Formula**), every `lookup` gets its own **Curve** under the
+field. Drag a point to move it, click beside the line to add one, and remove the chosen point with **Remove
+point** or `Delete`; the arrow keys move the chosen point too. A point always stays between its neighbours in x.
+Every change is written back into the formula.
+
+![The formula window for Service quality with the formula lookup([Team workload]; 0,90; 50,80; 75,45; 100,20), and under it the Curve of lookup with four points falling from 90 to 20, the hint Drag a point to move it, click beside the line to add a point, and the Remove point button.](../../images/models-formula-lookup.png)
 
 #### Decisions: weigh, score and threshold
 
