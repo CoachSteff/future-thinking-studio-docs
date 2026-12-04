@@ -70,7 +70,7 @@ horizon of 24 months. Double-click anywhere on the canvas to add your first vari
 
 ## Starter models
 
-Click the **Starter models** folder to see the six starters. Each tells a familiar story and opens on the canvas
+Click the **Starter models** folder to see the seven starters. Each tells a familiar story and opens on the canvas
 right away.
 
 ![The Starter models folder with six cards, each with a diagram preview, its system archetype, a one-line story and its number of variables and feedback loops.](../../images/projects-starters.png)
@@ -83,6 +83,7 @@ right away.
 | AI adoption & team trust | Shifting the burden, with a side effect |
 | Shop cash & supply delay | Balancing process with delay |
 | Consultancy futures | Limits to growth (a reinvestment moat until copycats catch up), with scenarios and wind tunnelling for two strategies |
+| Your first model | A guided first model: one reinforcing loop, a push, then a limit that levels it off. See [Your first model](01-getting-started.md#your-first-model) |
 
 Each starter is tuned so its story shows when you press **Simulate**, and the studio recognises in each the
 archetype it teaches:
