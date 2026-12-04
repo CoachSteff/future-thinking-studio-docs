@@ -25,10 +25,18 @@ relevant.
 | Title | A short name. It appears in the top bar, in the Recent list, in share links and in the file name when you save. |
 | Research question | The question the model helps to answer, for example *why does our quality drop every time we grow faster?* A sharp question decides which variables belong in the model. |
 | Time horizon | How far ahead the simulation looks, from 4 to 120, in weeks, months, quarters or years. Pick a horizon long enough for delays to play out: often two to three times the longest delay. |
+| Pace | How fast time runs in this model. It reads **Normal** until you [slow time down](reading-a-simulation.md#when-a-loop-hits-the-top-early), and then, for example, **6.5× slower**, with a **Normal speed** button to go back. See below for the exact value behind ƒx. |
 | System boundary | What lies inside the system and what you deliberately leave out. What lies outside but still has influence goes in as an exogenous variable. |
 | Description | A short summary for whoever opens the model later. It also appears in the top bar. |
 
 Text fields are saved when you click outside them (or press `Enter` in the title).
+
+Behind the **ƒx** button on the **Pace** row sits the exact value: **Pace set for a run of**, a length in the
+model's time unit. At that run length the simple time choices (delays, and how a level or a stock fills) run as
+written; at a longer run they run proportionally slower. A model of 36 months with its pace set for a run of 6
+months runs 6 times slower. Empty, showing *default* and the time horizon, is normal pace. Because the pace is tied to a
+run length, lengthening the time horizon afterwards slows the model further; **Normal speed** clears it. A delay
+typed behind ƒx on a link is exact and never stretches.
 
 ## Variables
 
