@@ -73,7 +73,7 @@ horizon of 24 months. Double-click anywhere on the canvas to add your first vari
 Click the **Starter models** folder to see the seven starters. Each tells a familiar story and opens on the canvas
 right away.
 
-![The Starter models folder with six cards, each with a diagram preview, its system archetype, a one-line story and its number of variables and feedback loops.](../../images/projects-starters.png)
+![The Starter models folder showing the first six of its seven cards, each with a diagram preview, its system archetype, a one-line story and its number of variables and feedback loops.](../../images/projects-starters.png)
 
 | Starter | What it shows |
 |---|---|
