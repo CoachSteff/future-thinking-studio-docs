@@ -4,7 +4,10 @@
 
 ## My models
 
-![The Projects screen with a folder called Workshop March, the open model under No folder with its folder list and delete button, and the Starter models folder below.](../../images/projects-my-models.png)
+![The Projects screen with the Starter models folder at the top, and below it My models with a folder called Workshop March and the open model under No folder, with its folder list and delete button.](../../images/projects-my-models.png)
+
+The **Starter models** folder sits at the top of Projects, above **My models**, so a starting point is always
+the first thing you see. Your own folders and models follow under My models.
 
 In the community edition, everything you make is **kept automatically in this browser**. You never need to press
 save. Each model shows a small preview of its diagram, its title and either *Open now* or its number of variables.
