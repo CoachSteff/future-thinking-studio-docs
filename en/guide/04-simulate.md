@@ -6,8 +6,8 @@ produces: growth, decline, equilibrium, overshoot, oscillation. You simulate on 
 The simulation shows what your assumptions imply over the time horizon; it does not forecast. It follows one
 rule, in two forms:
 
-- **Plain variables are levels** from 0 to 100. Each cause pushes a level away from the middle (50), as far as
-  the cause sits from its own middle, times the link's strength, and the level follows at once. Only stocks and
+- **Plain variables are levels** from 0 to 100. Each cause pushes a level away from 50, as today, as far as
+  the cause sits from its own value of today, times the link's strength, and the level follows at once. Only stocks and
   delays (//) take time: in a loop without a stock, one level accumulates instead, by a quarter of its push per
   time unit. So a setting of 80 pushes its effects from the first month, a reinforcing loop grows faster and
   faster until it reaches 100, a balancing loop closes the gap to its goal without overshoot (and overshoots and

@@ -31,19 +31,19 @@ own models will differ in timing and height, but a diagram with the same structu
 
 ## Equilibrium: why a new diagram stays flat
 
-A new variable starts at **50**, the middle of its scale. An arrow pushes its effect by how far its cause sits from
-that middle, so a cause at 50 pushes nothing. A diagram in which every variable sits at 50 is therefore in
+A new variable starts at **50**, *as today*: the current situation. An arrow pushes its effect by how far its cause
+sits from 50, so a cause at 50 pushes nothing. A diagram in which every variable sits at 50 is therefore in
 **equilibrium**: nothing pushes anything, and every line stays flat, however many loops it has. That is not a fault
 of the model. A real system at rest also stays at rest until something disturbs it.
 
-![A fresh diagram, Population and Births in one reinforcing loop R1, both at Medium. The simulation runs, but every line stays flat on the middle, and a notice over the chart reads Nothing moves. Everything is in balance; change a starting value or a lever, or test a disturbance. A new variable starts at 50, the middle of its scale, where it pushes nothing. Until something leaves that balance, every line stays flat. A Test a disturbance button sits beside the notice.](../../images/reading-at-rest.png)
+![A fresh diagram, Population and Births in one reinforcing loop R1, both at As today. The simulation runs, but every line stays flat at 50, and a notice over the chart reads Nothing moves. Everything is in balance; change a starting value or a lever, or test a disturbance. A new variable starts at 50, as today, where it pushes nothing. Until something leaves that balance, every line stays flat. A Test a disturbance button sits beside the notice.](../../images/reading-at-rest.png)
 
 When no variable moves more than half a point during a run, the studio says so over the chart, with the
 **Nothing moves** notice. All fifteen reference diagrams in this chapter stay exactly at 50 when nothing disturbs
 them. There are three ways to set a diagram going:
 
 - **Change a starting value.** A variable that starts above or below 50 pushes its effects from the first moment.
-- **Set a lever.** A policy variable at 80 sits 30 above the middle and pushes every effect from the start. A plain
+- **Set a lever.** A policy variable at 80 sits 30 above 50 and pushes every effect from the start. A plain
   variable fed by it through one arrow of normal strength sits at 89 straight away: 50 plus 130 % of 30.
 - **Test a disturbance**, below. This changes the run only, never the model, which makes it the cleanest way to
   see what the structure does.
@@ -129,7 +129,7 @@ When you see one, ask whether the limit is real:
 ## When a loop hits the top early
 
 A reinforcing loop of plain variables grows fast. Every arrow passes on a little more than it got, so each round
-adds more than the last, and on an index there are only 50 points between the middle and the top. A small push
+adds more than the last, and on an index there are only 50 points between 50, as today, and the top. A small push
 fills that room in a few months. The studio's clock does not know how long your chart is: a loop that takes five
 months to reach 100 takes five months on a chart of 24 months and on one of 120. On a long chart the climb is then
 a short wall at the start, followed by a flat line held at the limit, and the curve the loop is about never shows.

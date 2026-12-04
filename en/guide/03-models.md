@@ -70,7 +70,7 @@ Only for endogenous variables. The panel offers two choices, and which two depen
 exact values behind ƒx.
 
 - A **level** is a plain variable: no unit and no formula. It is how a causal loop diagram reads, and a new
-  variable is a level. It sits between 0 and 100, with 50 in the middle, and follows where its causes push it at
+  variable is a level. It sits between 0 and 100, with 50 as today, and follows where its causes push it at
   once. Only stocks and delays (//) take time, so in a loop without a stock one level accumulates instead: it fills
   and drains like a stock. While a simulation runs its card fills and drains. A reinforcing loop of levels grows
   until it reaches 100, a balancing loop of levels settles.
@@ -92,7 +92,7 @@ leave it during a simulation. A colour changes nothing in how the model behaves.
 ### Initial value
 
 The variable's value when the simulation starts, on a slider from *Very low* to *Very high*. Without a unit it
-is an index from 0 to 100: 50 is the middle (*Medium*), 100 is high. Above or below the middle a variable pushes
+is an index from 0 to 100: 50 is the current situation (*As today*), 100 is high. Above or below 50 a variable pushes
 its effects from the very start: a policy variable at 80 pushes them up from the first month, one at 20 pushes
 them down. A model with everything at 50 stays at rest until something moves it. The card shows the value as a
 bar and a word; beyond the scale it shows how many times, for example *Very high ×3.2*. With ƒx you give an exact
@@ -196,17 +196,17 @@ every time unit, for as long as the cause stays where it is. How much depends on
 
 | The cause is | It pours in | Example, at moderate strength (10 % per time unit) |
 |---|---|---|
-| An index (no unit) | its distance from the middle, 50 | at 70 it adds 2 every time unit, at 30 it drains 2, at 50 nothing |
-| An index with **Can exceed 100%** ticked | its distance from its own starting value, since it has no middle | started at 60 and now at 70, it adds 1 every time unit |
+| An index (no unit) | its distance from 50, as today | at 70 it adds 2 every time unit, at 30 it drains 2, at 50 nothing |
+| An index with **Can exceed 100%** ticked | its distance from its own starting value, since it has no fixed 50 | started at 60 and now at 70, it adds 1 every time unit |
 | A quantity with a unit | its full value | 70 clients a month add 7 clients every time unit |
 
 Weak pours 5 % per time unit and strong 20 %, so an index at 70 adds 1 or 4. A stock fed only by causes at rest
 stays at rest.
 
 One exception: a stock that a limit link leaves is a resource that gets **used up**, such as *Resource used up*.
-An index cause pours into it only while it sits above the middle; below the middle it pours nothing, so the
+An index cause pours into it only while it sits above 50; below 50 it pours nothing, so the
 resource never comes back by itself. To let a resource renew, draw the regrowth as a link of its own: an opposite
-link from a *Regrowth* variable still drains the stock while regrowth sits above the middle. A cause with a unit
+link from a *Regrowth* variable still drains the stock while regrowth sits above 50. A cause with a unit
 keeps the plain rule.
 
 ### Shape and docking
@@ -233,7 +233,7 @@ Click **ƒx** next to *Initial value*:
 
 | Field | Meaning |
 |---|---|
-| Unit | For example *clients* or *EUR*. With a unit the card shows the number and the unit, and the variable becomes an auxiliary instead of a level. Without one, the value is an index from 0 to 100 with 50 in the middle. |
+| Unit | For example *clients* or *EUR*. With a unit the card shows the number and the unit, and the variable becomes an auxiliary instead of a level. Without one, the value is an index from 0 to 100 with 50 as today, the current situation. |
 | Starting value | The exact value at the start. |
 | Minimum / Maximum | Limits. By default a variable cannot go below zero. An index (no unit) stops at 100 unless **Can exceed 100%** is ticked under the slider; a variable with a unit has no upper limit. If you want a ceiling, set it here, or better, draw it as a balancing loop in the model. |
 | May go below zero | Allows negative values, for something like a cash balance. |
@@ -247,7 +247,7 @@ Click **ƒx** next to *Exact values* in the link's panel:
 
 | Field | Meaning |
 |---|---|
-| Effect in % | Into a **level**: how far the effect is pushed from its middle, as a share of how far the cause sits from its own middle. At 130 %, a cause 10 above the middle pushes the effect 13 above it. Into a **stock**: the share of the cause that flows in per time unit (out, for an opposite link). Into an **auxiliary**: how much the effect moves with every change of the cause; 100 % is one to one. Empty means the strength you chose above. |
+| Effect in % | Into a **level**: how far the effect is pushed from where it is today, as a share of how far the cause sits from where it is today (50 for an index). At 130 %, a cause 10 above 50 pushes the effect 13 above it. Into a **stock**: the share of the cause that flows in per time unit (out, for an opposite link). Into an **auxiliary**: how much the effect moves with every change of the cause; 100 % is one to one. Empty means the strength you chose above. |
 | Delay in time units | How long the effect takes to follow, in the model's time unit. After the delay about two thirds of the change has come through. Empty means the delay you chose above. |
 
 The fields show the default they stand for when empty. The simple choices correspond to these exact values:

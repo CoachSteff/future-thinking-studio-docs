@@ -71,11 +71,11 @@ variable is meant to be set from outside the system, so a loop through one usual
 *Endogenous*.
 
 **Nothing moves when I press Simulate.**
-A model with every variable at 50, the middle, is at rest: no cause pushes anything. Set a policy variable above or
+A model with every variable at 50, as today, is at rest: no cause pushes anything. Set a policy variable above or
 below 50, or give a variable a pulse during the run, and the loops start to work.
 
 **My reinforcing loop does not grow.**
-A loop of plain variables (levels) grows as soon as something pushes it away from the middle; see the question
+A loop of plain variables (levels) grows as soon as something pushes it away from 50, as today; see the question
 above. A loop in which every variable has a unit or a formula has no memory: it moves only through a pulse or a
 change from outside. If something in the loop accumulates, such as clients, cash or knowledge, make that variable
 a stock. The loop panel warns about this.
