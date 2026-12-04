@@ -315,6 +315,8 @@ to insert one.
 | `score(x, worst, best)` | `score([Cost], 1000, 0)` | rescaled to 0–100, from `worst` (0) to `best` (100) | herschaald naar 0–100, van `worst` (0) tot `best` (100) | ramené à 0–100, de `worst` (0) à `best` (100) |
 | `threshold(x, limit)` | `threshold([Score], 65)` | 1 from `limit` on, else 0 | 1 vanaf `limit`, anders 0 | 1 à partir de `limit`, sinon 0 |
 | `lookup(x; x1,y1; x2,y2; …)` | `lookup([Workload]; 0,90; 50,80; 100,20)` | a curve through points | een curve door punten | une courbe par des points |
+| `random(min, max)` | `random(40, 60)` | a random number between two limits, new every time unit | een toevalsgetal tussen twee grenzen, nieuw elke tijdseenheid | un nombre aléatoire entre deux bornes, nouveau à chaque unité de temps |
+| `normal(mean, sd)` | `normal(50, 10)` | a random number around a mean, with a spread, new every time unit | een toevalsgetal rond een gemiddelde, met een spreiding, nieuw elke tijdseenheid | un nombre aléatoire autour d’une moyenne, avec un écart, nouveau à chaque unité de temps |
 
 `step`, `ramp` and `pulse` are **test inputs**, the classic way to see how a system answers a change at a moment:
 a new policy from month 5, a budget that climbs from month 3 to month 8, a shock that lasts three months. Put one
@@ -342,6 +344,25 @@ point** or `Delete`; the arrow keys move the chosen point too. A point always st
 Every change is written back into the formula.
 
 ![The formula window for Service quality with the formula lookup([Team workload]; 0,90; 50,80; 75,45; 100,20), and under it the Curve of lookup with four points falling from 90 to 20, the hint Drag a point to move it, click beside the line to add a point, and the Remove point button.](../../images/models-formula-lookup.png)
+
+#### Chance: random and normal
+
+`random` and `normal` bring chance into a model, such as demand that varies from month to month. Both take
+exactly two values.
+
+- `random(min, max)` gives a number anywhere between `min` and `max`, every value equally likely:
+  `random(40, 60)`.
+- `normal(mean, sd)` gives a number around `mean`, with `sd` as its spread (the standard deviation): about two
+  draws in three fall within one `sd` of the mean. It has no limits of its own, so wrap it when a negative value
+  makes no sense: `max(0, normal(50, 10))`.
+
+A draw holds for a whole time unit and changes at the next one, whatever the calculation step. Each variable, and
+each `random` or `normal` within one formula, draws its own numbers, so `random(0, 1) - random(0, 1)` is not 0.
+
+The draws are not new each time you simulate: the same model replays the same run, also after a reload, from a
+file or from a share link. When a formula uses `random` or `normal`, the run controls under the chart get a
+**New draw** button. It picks new random numbers and the model keeps them, so the same link or file shows the same
+run again.
 
 #### Decisions: weigh, score and threshold
 
