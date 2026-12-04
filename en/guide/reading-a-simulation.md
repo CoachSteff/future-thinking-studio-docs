@@ -3,7 +3,7 @@
 A behaviour-over-time chart tells a story, once you know the common shapes. This chapter shows the shapes the
 studio draws for the five basic modes of behaviour and the ten system archetypes, and explains the four things you
 need to read them: why a fresh diagram stays flat, how to disturb it, what a delay does, and what the limit marker
-on a line means.
+on a line means. It also explains what to do when a loop hits the top of the chart early.
 
 Every picture in this chapter is a screenshot of the studio itself. Each comes from a small reference diagram, the
 same diagrams the studio is tested against in its
@@ -123,6 +123,47 @@ When you see one, ask whether the limit is real:
   can see on the canvas, and the marker disappears.
 - If the variable can grow past "very high", tick **Can exceed 100%** under its start slider.
 - To see where the whole model would go if nothing stopped it, switch on [No limits](04-simulate.md#no-limits).
+- If the line hits the limit so early that the chart is mostly a flat line, see
+  [When a loop hits the top early](#when-a-loop-hits-the-top-early).
+
+## When a loop hits the top early
+
+A reinforcing loop of plain variables grows fast. Every arrow passes on a little more than it got, so each round
+adds more than the last, and on an index there are only 50 points between the middle and the top. A small push
+fills that room in a few months. The studio's clock does not know how long your chart is: a loop that takes five
+months to reach 100 takes five months on a chart of 24 months and on one of 120. On a long chart the climb is then
+a short wall at the start, followed by a flat line held at the limit, and the curve the loop is about never shows.
+
+When the first variable reaches the top or bottom of its scale within the first 40 % of the run, the studio says
+so under the chart, at the moment it happens: *Births reaches the top of its scale in month 4. This loop grows
+faster than the chart can show.*
+
+![The exponential growth diagram after its disturbance test, on a chart of 36 months. Population jumps to 60 at month 1, climbs steeply and is held at High from about month 5, with a limit marker; the rest of the line is flat. Under the chart the notice reads: Births reaches the top of its scale in month 4. This loop grows faster than the chart can show. Two buttons follow: Slow down time and Show without limits.](../../images/reading-pace-notice.png)
+
+The notice offers two ways to see the curve:
+
+- **Slow down time** lets time run slower in this model, so the loop reaches the edge only around 60 % of the run.
+  Every simple time choice stretches by the same factor: the short and long delays, the way a level accumulates in a
+  loop, and what flows into a stock per time unit. The arrows, their strength and their direction stay as they are,
+  so the loop keeps its shape; it only has room to show it. A delay or a rate you typed behind **ƒx** on a link is
+  exact and does not stretch.
+- **Show without limits** switches on [No limits](04-simulate.md#no-limits): the model keeps its own pace and the
+  lines run past 100 or below 0, so you see where the loop would go if the scale did not stop it.
+
+After **Slow down time** the run starts over with the same disturbance, and the line now curves upwards across
+most of the chart. The exponential growth diagram runs 6.5 times slower: Births reaches 100 around month 22 instead
+of month 4, and Population around month 26.
+
+![The same diagram after Slow down time, on the full-screen chart. Population jumps from 50 to 60 at month 1 and then curves upwards, slowly at first and ever more steeply, until it reaches High around month 26, where a limit marker sits. R1 dominates until then.](../../images/reading-pace-slowed.png)
+
+Under the chart a line then says how much slower time runs, *Time runs 6.5× slower in this model, so the loop has
+room to show its curve.*, with **Normal speed** beside it to go back. The pace is part of the model: it is saved,
+shared and shown in the model's side panel, under **Pace**, where you can also set it yourself (see
+[Frame the model](03-models.md#frame-the-model)). A new model, the starters and the reference diagrams in this
+chapter all run at normal speed.
+
+Slowing time down changes how the run looks, not what the loop does: it still runs into the limit, only later. If
+something real should stop the growth, draw it, as above.
 
 ## The five basic modes of behaviour
 
@@ -138,7 +179,8 @@ sequence of them.
 Each round of the loop adds more than the last, so the line bends **upwards**: in the last part of the climb it
 rises almost three times as fast as in the first. It reaches 100 at month 4.9, where the limit marker shows that
 only the top of the scale stops it. A reinforcing loop on its own never levels off; it runs until something stops
-it.
+it. On this chart of 36 months the studio also notes that the loop grows faster than the chart can show;
+see [When a loop hits the top early](#when-a-loop-hits-the-top-early) for the same loop at a slower pace.
 
 ### Goal seeking
 

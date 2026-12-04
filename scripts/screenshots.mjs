@@ -289,6 +289,29 @@ const shots = {
     await b.shot(join(OUT, 'reading-limit-marker.png'));
     await viewport(b, 1280, 800);
   },
+  async 'reading-pace'(b) {
+    const c = reading('exponential-growth');
+    await viewport(b, 1280, 900);
+    await disturbanceTest(b, c);
+    await runTest(b, c);
+    await b.evaluate(`document.querySelector('[data-pace-note]')?.scrollIntoView({ block: 'end' })`);
+    await b.sleep(300);
+    await b.shot(join(OUT, 'reading-pace-notice.png'));
+    await b.click('text=Slow down time');
+    await b.sleep(300);
+    await b.click('text=Full');
+    for (let i = 0; i < 120; i++) {
+      await b.sleep(500);
+      const done = await b.evaluate(`[...document.querySelectorAll('span, div')].some((e) => e.textContent.trim() === 'Month ${c.horizon} of ${c.horizon}')`);
+      if (done) break;
+    }
+    await b.sleep(300);
+    await b.click('[aria-label="Show the chart full screen"]');
+    await viewport(b, 1100, 620);
+    await b.sleep(500);
+    await b.shot(join(OUT, 'reading-pace-slowed.png'));
+    await viewport(b, 1280, 800);
+  },
   async 'reading-expected'(b) {
     await viewport(b, 1280, 900);
     await open(b, STUDIO, `/?starter=${STARTER}#/map`);
