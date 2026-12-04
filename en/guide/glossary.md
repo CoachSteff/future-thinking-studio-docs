@@ -42,6 +42,7 @@ and o. They describe the direction of change, never whether an effect is good or
 
 | English | Dutch (NL) | French (FR) |
 |---|---|---|
+| As today | Zoals vandaag | Comme aujourd’hui |
 | Auxiliary variable | Hulpvariabele | Variable auxiliaire |
 | Balancing loop (B) | Balancerende lus | Boucle d’équilibrage |
 | Behaviour over time (BOTG) | Gedrag over tijd | Comportement dans le temps |
@@ -72,6 +73,8 @@ and o. They describe the direction of change, never whether an effect is good or
 | Time horizon | Tijdshorizon | Horizon temporel |
 | Variable | Variabele | Variable |
 
+**As today**: In the studio, the value 50 on the index of a variable without a unit: the current situation. A model with every variable as today is in equilibrium and nothing changes until something changes, through a starting value, a lever or a push.
+
 **Auxiliary variable**: An intermediate algebraic variable computed instantaneously from stocks, constants or other auxiliaries to clarify flow equations without introducing accumulation. In the studio a variable becomes an auxiliary when it has a unit or a formula behind ƒx.
 
 **Balancing loop** (B): A feedback loop containing an odd number of opposite links that counteracts change and steers the system towards a goal, constraint or equilibrium.
@@ -100,7 +103,7 @@ and o. They describe the direction of change, never whether an effect is good or
 
 **Initial value**: The starting value assigned to a variable or stock at the beginning of a simulation (t = 0).
 
-**Level**: In the studio, a plain variable without a unit or formula: an index from 0 to 100 that follows at once where its causes push it, away from the middle (50). Only stocks and delays take time, so in a loop without a stock one level accumulates, filling and draining like a stock. A reinforcing loop of levels grows faster and faster until it reaches 100; a balancing loop of levels closes the gap to its goal, and overshoots only when it holds a delay. In classical system dynamics "level" is an older word for a stock; the studio uses it for this plain kind instead.
+**Level**: In the studio, a plain variable without a unit or formula: an index from 0 to 100 that follows at once where its causes push it, away from 50, as today. Only stocks and delays take time, so in a loop without a stock one level accumulates, filling and draining like a stock. A reinforcing loop of levels grows faster and faster until it reaches 100; a balancing loop of levels closes the gap to its goal, and overshoots only when it holds a delay. In classical system dynamics "level" is an older word for a stock; the studio uses it for this plain kind instead.
 
 **Loop dominance**: The condition in which one feedback loop exerts the strongest influence over a system's behaviour during a given period; shifts in dominance explain major turning points such as growth giving way to saturation or collapse.
 

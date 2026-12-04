@@ -104,7 +104,7 @@ On a small screen the side panel only appears when something is selected.
 1. **Two variables, one loop.** *Customers* and *Word of mouth*, each with an arrow to the other. More customers
    bring more word of mouth, which brings more customers: a reinforcing loop, **R1**. To draw your own, double-click
    the canvas to add a variable and drag from its bullet to another variable.
-2. **Give it a push.** Press **Simulate**. Both variables start at 50, where nothing pushes, so the lines stay flat
+2. **Give it a push.** Press **Simulate**. Both variables start at 50, as today, where nothing pushes, so the lines stay flat
    and the studio offers **Give it a push**. Push *Customers* **Up**.
 3. **Read the curve.** Each month adds more than the month before: exponential growth, the signature of a
    reinforcing loop. Word of mouth reaches the top of its scale a little after month 12, Customers a little later.
