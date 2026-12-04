@@ -122,6 +122,24 @@ async function curve(b, id) {
 
 const shots = {
   // Getting started
+  async 'first-model'(b) {
+    // Your first model (B-093): its fourth walkthrough step, then the pushed reinforcing loop on the chart.
+    await open(b, STUDIO, `/?starter=first-model#/present`);
+    for (let i = 0; i < 3; i++) await b.key('ArrowRight');
+    await b.sleep(500);
+    await b.shot(join(OUT, 'first-model-walkthrough.png'));
+    await open(b, STUDIO, `/?starter=first-model#/map`);
+    await b.click('text=Simulate');
+    for (let i = 0; i < 60 && !(await b.evaluate(`!!document.querySelector('[data-push-up]')`)); i++) await b.sleep(500);
+    await b.click('[data-push-up]');
+    for (let i = 0; i < 120; i++) {
+      await b.sleep(500);
+      const done = await b.evaluate(`[...document.querySelectorAll('span, div')].some((e) => e.textContent.trim() === 'Month 24 of 24')`);
+      if (done) break;
+    }
+    await b.sleep(300);
+    await b.shot(join(OUT, 'first-model-push.png'));
+  },
   async 'layout-overview'(b) {
     await open(b, STUDIO, `/?starter=${STARTER}#/map`);
     await b.shot(join(OUT, 'layout-overview.png'));

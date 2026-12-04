@@ -14,6 +14,9 @@ unfold, and which strategy holds up in all of them.
 The easiest way to explore is a starter model. Go to **Projects > Starter models** and click
 **Agency growth & burnout**. It opens on the canvas straight away.
 
+New to causal loop diagrams? Start with **Your first model** in the same folder: a short walkthrough that builds
+one reinforcing loop, sets it going and then brakes it. See [Your first model](#your-first-model) below.
+
 ## The screen
 
 ![The studio with the Agency growth & burnout starter open on the Models step: the sidebar on the left, the top bar, the canvas with variables and causal links in the middle, and the side panel on the right.](../../images/layout-overview.png)
@@ -90,6 +93,29 @@ On a small screen the side panel only appears when something is selected.
 3. Click the orange **R1** marker on the canvas to read about that feedback loop.
 4. Press **Simulate** under the canvas and watch the behaviour-over-time chart.
 5. Open **Scenarios** and **Windtunnel** to see four futures and three strategies tested in them.
+
+## Your first model
+
+**Projects > Starter models > Your first model** is a guided first model in four steps. Open it, then go to
+**Presentation**: the Steps panel tells you what to do at each step, while you do it on **Models**.
+
+![The fourth step of Your first model on the Presentation step: Customers and Word of mouth in a reinforcing loop R1, Market saturation below them, and the step's text, Add a brake.](../../images/first-model-walkthrough.png)
+
+1. **Two variables, one loop.** *Customers* and *Word of mouth*, each with an arrow to the other. More customers
+   bring more word of mouth, which brings more customers: a reinforcing loop, **R1**. To draw your own, double-click
+   the canvas to add a variable and drag from its bullet to another variable.
+2. **Give it a push.** Press **Simulate**. Both variables start at 50, where nothing pushes, so the lines stay flat
+   and the studio offers **Give it a push**. Push *Customers* **Up**.
+3. **Read the curve.** Each month adds more than the month before: exponential growth, the signature of a
+   reinforcing loop. Word of mouth reaches the top of its scale a little after month 12, Customers a little later.
+4. **Add a brake.** Draw an arrow from *Market saturation* to *Customers* and set its **Effect** to **Limits** (⊣).
+   A balancing loop, **B1**, appears. Push again: growth slows and levels off near 70, the market's edge.
+
+![Your first model after a push: the reinforcing loop R1 on the canvas and, below it, Customers and Word of mouth climbing ever faster until they reach the top of the scale after month 12.](../../images/first-model-push.png)
+
+The model runs four times slower than a new model would (its **Pace** is set for a run of 6 months), so the loop
+has room to show its curve on a 24-month chart. The note under the chart says so, with **Normal speed** to undo it.
+See [When a loop hits the top early](reading-a-simulation.md#when-a-loop-hits-the-top-early).
 
 ---
 
