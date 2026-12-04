@@ -34,6 +34,22 @@ You can also delete straight from the sidebar's **Recent** list: right-click a m
 appears when you point at it (on a touch screen it is always there), and choose **Delete**. The same confirmation
 follows. In a collapsed sidebar the Recent list is hidden; use Projects instead.
 
+### Deleting several models at once
+
+Every model in My models has a **checkbox** at its left edge. Tick it to select the model. A bar appears above
+your models with the number selected, for example *3 selected*, and the buttons **Delete** and **Cancel**.
+
+- While models are selected, clicking a model selects or clears it instead of opening it.
+- **Shift-click** a second checkbox (or model) to take every model in between as well, in the order you see them
+  on the screen: folder by folder, then the models under *No folder*. Shift-click clears a range the same way.
+- **Select all** beside **New folder** selects every model in My models. It shows once you have two or more
+  models.
+- **Cancel**, or the `Esc` key, clears the selection without deleting anything.
+
+**Delete** asks *Delete 3 models? This cannot be undone.* and removes them all once you confirm. If the open
+model is among them, the canvas becomes an empty, untitled model. In the hosted edition a notice then says how
+many were deleted, for example *3 models are deleted.*
+
 ### Where your models are kept
 
 In the community edition, models are stored in your browser on this computer. Another browser, another computer
