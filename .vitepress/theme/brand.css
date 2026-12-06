@@ -1,20 +1,101 @@
-/* The studio's signature blue (tokens.css in future-thinking-studio). Text links use the stronger shade for contrast. */
+/* The studio's own look, mapped onto VitePress. Values mirror tokens.css in future-thinking-studio
+   (itself mirrored from coachsteff.live). Every colour VitePress reads is set for light AND dark:
+   a light value left without a dark twin is what made dark mode only half dark.
+   `:root.dark` outranks `:root`, so the dark block always wins, whatever the load order. */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/fraunces';
+
 :root {
+  --fts-paper: #fbf9f6;
+  --fts-paper-alt: #f0ebe2;
+  --fts-surface: #ffffff;
+  --fts-border: #e6dfd4;
+  --fts-border-strong: #cfc6b8;
+  --fts-ink: #1b1a17;
+  --fts-ink-soft: #524c42;
+  --fts-ink-faint: #8a8378;
+  --fts-signature-soft: #e3f4fb;
+  /* Text links take the stronger shade in light mode: #00bfff on paper is only 2:1. */
   --vp-c-brand-1: #0a7fae;
   --vp-c-brand-2: #0a9bd4;
   --vp-c-brand-3: #00bfff;
-  --vp-c-brand-soft: rgba(0, 191, 255, 0.14);
-  --vp-c-bg: #fbf9f6;
-  --vp-c-bg-alt: #f3efe9;
-  --vp-c-text-1: #1b1a17;
-  --vp-c-text-2: #524c42;
 }
-.dark {
-  --vp-c-brand-1: #5fd3ff;
-  --vp-c-brand-2: #00bfff;
+
+:root.dark {
+  --fts-paper: #393939;
+  --fts-paper-alt: #2b2b2b;
+  --fts-surface: #474747;
+  --fts-border: #575757;
+  --fts-border-strong: #6e6e6e;
+  --fts-ink: #fbf9f6;
+  --fts-ink-soft: #c2bdb6;
+  --fts-ink-faint: #9e978d;
+  --fts-signature-soft: #1e4250;
+  --vp-c-brand-1: #00bfff;
+  --vp-c-brand-2: #0a9bd4;
   --vp-c-brand-3: #0a9bd4;
-  --vp-c-brand-soft: rgba(0, 191, 255, 0.18);
 }
+
+:root,
+:root.dark {
+  --vp-c-bg: var(--fts-paper);
+  --vp-c-bg-alt: var(--fts-paper-alt);
+  --vp-c-bg-elv: var(--fts-surface);
+  --vp-c-bg-soft: var(--fts-paper-alt);
+
+  --vp-c-text-1: var(--fts-ink);
+  --vp-c-text-2: var(--fts-ink-soft);
+  --vp-c-text-3: var(--fts-ink-faint);
+
+  --vp-c-border: var(--fts-border-strong);
+  --vp-c-divider: var(--fts-border);
+  --vp-c-gutter: var(--fts-border);
+
+  --vp-c-default-1: var(--fts-border-strong);
+  --vp-c-default-2: var(--fts-border);
+  --vp-c-default-3: var(--fts-border);
+  --vp-c-default-soft: var(--fts-paper-alt);
+
+  --vp-c-brand-soft: var(--fts-signature-soft);
+  --vp-c-tip-1: var(--vp-c-brand-1);
+  --vp-c-tip-2: var(--vp-c-brand-2);
+  --vp-c-tip-3: var(--vp-c-brand-3);
+  --vp-c-tip-soft: var(--fts-signature-soft);
+
+  --vp-nav-bg-color: var(--fts-paper);
+  --vp-sidebar-bg-color: var(--fts-paper-alt);
+  --vp-code-block-bg: var(--fts-paper-alt);
+  --vp-code-bg: var(--fts-paper-alt);
+  --vp-local-search-bg: var(--fts-paper);
+  --vp-local-search-result-bg: var(--fts-surface);
+  --vp-local-search-result-border: var(--fts-border);
+
+  --vp-button-brand-bg: #00bfff;
+  --vp-button-brand-hover-bg: #0a9bd4;
+  --vp-button-brand-active-bg: #0a9bd4;
+  --vp-button-brand-text: #ffffff;
+  --vp-button-brand-hover-text: #ffffff;
+  --vp-button-brand-active-text: #ffffff;
+
+  --vp-font-family-base: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+}
+
+.VPNavBarTitle .title,
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3 {
+  font-family: 'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif;
+}
+
+::selection {
+  background: var(--fts-signature-soft);
+}
+
 .vp-doc img {
   border: 1px solid var(--vp-c-divider);
   border-radius: 8px;
