@@ -1,11 +1,11 @@
 # Future Thinking Studio documentation
 
 The user guide and installation guide for [Future Thinking Studio](https://github.com/CoachSteff/future-thinking-studio),
-a web app for learning systems thinking and scenario thinking. You build a causal loop diagram, with stocks and
+a web app for learning systems thinking and scenario thinking. You collect the driving forces around your question, build a causal loop diagram, with stocks and
 flows where something piles up, simulate it, find the feedback loops and system archetypes that drive it, and test strategies across a
 scenario matrix. A presentation mode lets a trainer build the diagram up for a group.
 
-This guide describes **studio version 0.13.0**.
+This guide describes **studio version 0.21.0**.
 
 ## Who this guide is for
 
@@ -39,7 +39,8 @@ Everything in this guide works in both editions unless a page says it is for the
 **User guide**, in the order a workshop uses the studio:
 
 1. [Getting started and the screen layout](en/guide/01-getting-started.md)
-2. [Projects](en/guide/02-projects.md)
+2. [Projects](en/guide/02-projects.md), followed by [Driving forces](en/guide/driving-forces.md): the forces from
+   outside the system, on a STEEP radar
 3. [Models: framing, variables, causal links and comments](en/guide/03-models.md)
 4. [Simulate](en/guide/04-simulate.md), with
    [Reading a simulation](en/guide/reading-a-simulation.md): the five basic modes and the ten archetypes as the

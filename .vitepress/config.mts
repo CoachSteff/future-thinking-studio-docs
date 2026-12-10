@@ -32,6 +32,7 @@ export default defineConfig({
         items: [
           guide('01-getting-started', 'Getting started'),
           guide('02-projects', 'Projects'),
+          guide('driving-forces', 'Driving forces'),
           guide('03-models', 'Models'),
           guide('04-simulate', 'Simulate'),
           guide('reading-a-simulation', 'Reading a simulation'),

@@ -31,6 +31,9 @@ relevant.
 
 Text fields are saved when you click outside them (or press `Enter` in the title).
 
+Under the system boundary, one line counts the model's [driving forces](driving-forces.md), for example *8 driving
+forces*, or reads *No driving forces yet*; its **Open** button takes you to the Driving forces step.
+
 Behind the **ƒx** button on the **Pace** row sits the exact value: **Pace set for a run of**, a length in the
 model's time unit. At that run length the simple time choices (delays, and how a level or a stock fills) run as
 written; at a longer run they run proportionally slower. A model of 36 months with its pace set for a run of 6
@@ -94,8 +97,9 @@ leave it during a simulation. A colour changes nothing in how the model behaves.
 The variable's value when the simulation starts, on a slider from *Very low* to *Very high*. Without a unit it
 is an index from 0 to 100: 50 is the current situation (*As today*), 100 is high. Above or below 50 a variable pushes
 its effects from the very start: a policy variable at 80 pushes them up from the first month, one at 20 pushes
-them down. A model with everything at 50 stays at rest until something moves it. The card shows the value as a
-bar and a word; beyond the scale it shows how many times, for example *Very high ×3.2*. With ƒx you give an exact
+them down. A model with everything at 50 stays at rest until something moves it. While you drag, the label above the
+slider shows the exact number beside the word, for example *72 · Very high*, with the unit if the variable has one.
+The card shows the value as a bar and a word; beyond the scale it shows how many times, for example *Very high ×3.2*. With ƒx you give an exact
 number and a unit; see [Exact values](#exact-values-and-formulas).
 
 For an index (a variable without a unit), the box **Can exceed 100%** sits under the slider. It is off by default,
@@ -113,6 +117,20 @@ themselves.
 
 Ticked variables appear as a line in the chart under the canvas. Pick a few that tell the story. A new variable
 is ticked.
+
+### Data series (hosted edition)
+
+In the hosted edition, when you are signed in, the variable's panel has a **Data series** section. **Load a
+table** reads a CSV, XLSX or JSON file of up to 5,000 rows, 20 columns and 2 MB; your browser reads it and the file
+never leaves your device. Choose the **Time column** and the **Value column**, then how the variable uses the data:
+
+- **Follow the data**: the variable takes its value from the series at every time unit, on straight lines between
+  the rows. Arrows into it no longer count.
+- **Compare with the model**: the variable runs as the model says, and the chart shows the data beside it.
+
+Press **Use this data**. **Show the data on the chart** draws the points on the behaviour-over-time chart;
+**Another table** and **Remove the data** change or drop it. The series is kept only in My models: share links and
+exported files leave it out, and a data variable without its series runs at its starting value.
 
 ### Definition
 
@@ -459,8 +477,10 @@ finger can hit, and the map's hint names the touch gestures.
 | Zoom | Pinch with two fingers, also when a finger starts on a card |
 | Edit a comment | Double-tap it |
 
-On a narrow screen, such as an iPad held upright, the side panel floats over the canvas; the **Your model** button
-opens the framing, and the panel's close button hides it again. While the on-screen keyboard is up, the studio keeps
+On a narrow screen, such as an iPad held upright, the **Your model** button opens the framing, which floats over the
+canvas, and the panel's close button hides it again. A selected variable, link, loop or comment opens its panel as a
+bottom sheet over the lower part of the canvas instead; the canvas moves so the selected card and the cards it links
+to stay in view, and a swipe down on the sheet's top edge, a tap on an empty spot or its close button closes it. While the on-screen keyboard is up, the studio keeps
 the field you are typing in, and what it says about it, in view. Sideways, the space above the keyboard is small,
 so part of the feedback under a formula can sit under the keyboard.
 
@@ -483,4 +503,4 @@ Keyboard shortcuts do nothing while you are typing in a text field.
 
 ---
 
-Previous: [Projects](02-projects.md) · Next: [Simulate](04-simulate.md)
+Previous: [Driving forces](driving-forces.md) · Next: [Simulate](04-simulate.md)

@@ -1,7 +1,7 @@
 # 1. Getting started and the screen layout
 
-Future Thinking Studio follows the steps of a systems thinking workshop. You frame a question, draw a causal loop
-diagram, simulate it, look for the feedback loops that drive it, and then look ahead: which scenarios could
+Future Thinking Studio follows the steps of a systems thinking workshop. You frame a question, collect the driving
+forces around it, draw a causal loop diagram, simulate it, look for the feedback loops that drive it, and then look ahead: which scenarios could
 unfold, and which strategy holds up in all of them.
 
 ## Open the studio
@@ -31,14 +31,17 @@ From top to bottom:
   which leaves more room for the canvas.
 - **New model** opens an empty canvas.
 - **Projects** holds your own models and the starter models. See [Projects](02-projects.md).
-- The four **steps** that work on the open model:
+- The five **steps** that work on the open model:
+  - **Driving forces**: the forces from outside the system, on a STEEP radar. See [Driving forces](driving-forces.md).
   - **Models**: the causal loop diagram and the simulation. See [Models](03-models.md) and [Simulate](04-simulate.md).
   - **Scenarios**: a scenario matrix of four futures. See [Scenarios](06-scenarios.md).
   - **Windtunnel**: test strategies in every scenario. See [Wind tunnel](07-wind-tunnel.md).
-  - **Presentation**: build the diagram up step by step for a group. See [Presentation](08-presentation.md).
+  - **Presentation**: tell the model's whole story to a group, from driving forces to a conclusion. See
+    [Presentation](08-presentation.md).
 - **Recent** lists the models you opened or changed last, up to eight. A dot marks the model that is open now.
   Click one to open it.
-- **Settings** at the bottom. See [Settings](10-settings.md).
+- **Documentation** at the bottom opens this guide in a new tab.
+- **Settings** under it. See [Settings](10-settings.md).
 
 ![The sidebar folded into a narrow rail of icons, leaving more room for the canvas.](../../images/layout-sidebar-collapsed.png)
 
@@ -84,7 +87,10 @@ studio remembers your choice in the browser.
 
 ![The side panel folded into a narrow strip on the right, with the vertical label Variable, leaving more room for the canvas.](../../images/layout-panel-folded.png)
 
-On a small screen the side panel only appears when something is selected.
+On a small screen the side panel only appears when something is selected. On a phone, and on an iPad held upright,
+the panel of a selected variable, link, loop or comment opens as a **bottom sheet** over the lower part of the
+canvas, and the canvas moves so the selected card and the cards it links to stay in view above the sheet. Close the
+sheet with its close button, by swiping down on its top edge, by tapping an empty spot on the canvas, or with `Esc`.
 
 ## A first tour in five minutes
 

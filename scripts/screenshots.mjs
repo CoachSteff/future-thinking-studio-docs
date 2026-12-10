@@ -3,7 +3,7 @@
 //   node scripts/screenshots.mjs                 every shot
 //   node scripts/screenshots.mjs map-overview    only the shots whose name contains this text
 //
-// Needs the community edition on http://localhost:4110 (npm run dev in future-thinking-studio) and, for the
+// Needs the community edition on http://localhost:4110 (or STUDIO_URL) (npm run dev in future-thinking-studio) and, for the
 // member screens, the hosted mock on http://localhost:4120 (npm run dev:mock in future-thinking-studio-hosted).
 import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -108,17 +108,64 @@ async function runTest(b, c) {
   await b.sleep(300);
 }
 
-/** The curve of one reference case, on the full-screen chart. */
+/** The curve of one reference case, on the enlarged chart. */
 async function curve(b, id) {
   const c = reading(id);
   await disturbanceTest(b, c);
   await runTest(b, c);
-  await b.click('[aria-label="Show the chart full screen"]');
+  await b.click('[data-enlarge]');
   await viewport(b, 1100, 620);
   await b.sleep(500);
   await b.shot(join(OUT, `reading-${id}.png`));
   await viewport(b, 1280, 800);
 }
+
+/** Runs code against the studio's own store, imported by the exact module URL the page loaded. */
+async function store(b, body) {
+  return b.evaluate(`(async () => {
+    const url = performance.getEntriesByType('resource').map((e) => e.name).find((n) => n.includes('/src/store/useStudio.ts'));
+    const st = (await import(url)).useStudio;
+    ${body}
+  })()`);
+}
+
+/** Eight driving forces for the agency starter, over all five STEEP sectors (B-117, B-126). */
+const FORCES = [
+  ['AI adoption in the market', 'technological', 'uncertainty', 5],
+  ['Client budgets', 'economic', 'uncertainty', 5],
+  ['Shortage of senior creatives', 'social', 'predetermined', 4],
+  ['Remote work as the norm', 'social', 'predetermined', 2],
+  ['EU AI Act obligations', 'political', 'predetermined', 3],
+  ['Clients ask for low-carbon campaigns', 'environmental', 'uncertainty', 3],
+  ['Open-source AI tools', 'technological', 'predetermined', 3],
+  ['Interest rates', 'economic', 'uncertainty', 2],
+];
+const addForces = (b) =>
+  store(b, `for (const [name, category, kind, impact] of ${JSON.stringify(FORCES)}) st.getState().addForce({ name, category, kind, impact });`);
+
+/** Signposts on the four scenarios of the agency starter, some tied to a variable (B-116). */
+const SIGNPOSTS = {
+  q1: [{ text: 'Clients pay extra for work labelled as made by people' }, { text: 'AI adoption stalls', factorId: 'ai-market', direction: 'below', threshold: 35 }],
+  q2: [{ text: 'Briefs ask for AI-made variants as standard' }, { text: 'Client budgets keep rising', factorId: 'budgets', direction: 'above', threshold: 70 }, { text: 'Three competitors launch AI-first offers' }],
+  q3: [{ text: 'Clients postpone campaign decisions to the next quarter' }],
+  q4: [{ text: 'Prices for standard campaigns halve within a year' }, { text: '', factorId: 'ai-market', direction: 'above', threshold: 75 }],
+};
+const addSignposts = (b) =>
+  store(b, `const m = st.getState().model.scenarioMatrix; const S = ${JSON.stringify(SIGNPOSTS)};
+    st.getState().patchModel({ scenarioMatrix: { ...m, scenarios: Object.fromEntries(Object.entries(m.scenarios).map(([k, v]) => [k, { ...v, signposts: S[k] }])) } });`);
+
+/** Waits until the run's time reading says this, for example "Month 24 of 24". */
+async function until(b, reading) {
+  for (let i = 0; i < 120; i++) {
+    if (await b.evaluate(`[...document.querySelectorAll('[data-time-reading]')].some((e) => e.textContent.trim() === ${JSON.stringify(reading)})`)) break;
+    await b.sleep(500);
+  }
+  await b.sleep(300);
+}
+
+/** Clicks a step in the Presentation's Steps panel by its title. */
+const presentStep = (b, title) =>
+  b.evaluate(`[...document.querySelectorAll('aside button')].find((e) => e.textContent.trim().endsWith(${JSON.stringify(title)})).click()`);
 
 const shots = {
   // Getting started
@@ -179,6 +226,23 @@ const shots = {
     await b.click('text=New model');
     await b.sleep(600);
     await b.shot(join(OUT, 'models-blank.png'));
+  },
+  // Driving forces
+  async 'forces-radar'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    await addForces(b);
+    await b.click('text=Driving forces');
+    await b.sleep(600);
+    await b.shot(join(OUT, 'forces-radar.png'));
+  },
+  async 'forces-edit'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    await addForces(b);
+    await b.click('text=Driving forces');
+    await b.sleep(400);
+    await b.click('text=Shortage of senior creatives');
+    await b.sleep(500);
+    await b.shot(join(OUT, 'forces-edit.png'));
   },
   // Models step
   async 'models-framing'(b) {
@@ -294,6 +358,44 @@ const shots = {
     await b.sleep(400);
     await b.shot(join(OUT, 'simulate-chart-full.png'));
   },
+  async 'simulate-controls'(b) {
+    // The run header (B-131) and the time reading in the panel (B-111), then the enlarged chart with its time axis.
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    await b.click('text=Simulate');
+    await until(b, 'Month 27 of 36');
+    await b.click('text=Pause');
+    await b.sleep(300);
+    await b.shot(join(OUT, 'simulate-controls.png'));
+    await b.click('[data-enlarge]');
+    await b.sleep(700);
+    await b.shot(join(OUT, 'simulate-enlarged.png'));
+  },
+  async 'simulate-resting'(b) {
+    // A loop of two new variables at As today, which stays at rest while the rest of the agency moves (B-108).
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    await store(b, `const s = st.getState();
+      const a = s.addFactor({ x: 370, y: 580 }, 'Team morale');
+      const c = s.addFactor({ x: 660, y: 580 }, 'Peer support');
+      s.addLink(a, c); s.addLink(c, a); s.select(null);`);
+    await b.sleep(300);
+    await b.click('text=Simulate');
+    await until(b, 'Month 27 of 36');
+    await b.click('text=Pause');
+    await b.click('text=Fit to screen');
+    await b.sleep(600);
+    await b.shot(join(OUT, 'simulate-resting.png'));
+  },
+  async 'simulate-limit-cues'(b) {
+    // Your first model pushed up with No limits on: the cards and the chart say how far past 100 it runs (B-112).
+    await open(b, STUDIO, `/?starter=first-model#/map`);
+    await b.click('text=Simulate');
+    for (let i = 0; i < 60 && !(await b.evaluate(`!!document.querySelector('[data-push-up]')`)); i++) await b.sleep(500);
+    await b.click('text=No limits');
+    await b.click('text=Full');
+    await b.click('[data-push-up]');
+    await until(b, 'Month 24 of 24');
+    await b.shot(join(OUT, 'simulate-limit-cues.png'));
+  },
   // Reading a simulation
   async 'reading-at-rest'(b) {
     await open(b, STUDIO, `/?m=${reading('exponential-growth').code_a}#/map`);
@@ -313,7 +415,7 @@ const shots = {
     const c = reading('exponential-growth');
     await disturbanceTest(b, c);
     await runTest(b, c);
-    await b.click('[aria-label="Show the chart full screen"]');
+    await b.click('[data-enlarge]');
     await viewport(b, 1100, 620);
     await b.sleep(500);
     await b.click('[role=dialog] [data-held="population"] button');
@@ -338,7 +440,7 @@ const shots = {
       if (done) break;
     }
     await b.sleep(300);
-    await b.click('[aria-label="Show the chart full screen"]');
+    await b.click('[data-enlarge]');
     await viewport(b, 1100, 620);
     await b.sleep(500);
     await b.shot(join(OUT, 'reading-pace-slowed.png'));
@@ -383,28 +485,47 @@ const shots = {
     await b.sleep(500);
     await b.shot(join(OUT, 'scenarios-setup.png'));
   },
+  async 'scenarios-signposts'(b) {
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    await addSignposts(b);
+    await b.click('text=Scenarios');
+    await b.sleep(700);
+    await b.shot(join(OUT, 'scenarios-signposts.png'));
+  },
   async 'windtunnel'(b) {
     await open(b, STUDIO, `/?starter=${STARTER}#/stress`);
     await b.shot(join(OUT, 'windtunnel.png'));
   },
   async 'presentation'(b) {
-    await open(b, STUDIO, `/?starter=${STARTER}#/present`);
-    await b.key('ArrowRight');
-    await b.key('ArrowRight');
-    await b.sleep(500);
-    await b.shot(join(OUT, 'presentation.png'));
+    // The whole story (B-129): driving forces and signposts added, so every kind of slide is in the list.
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    await addForces(b);
+    await addSignposts(b);
+    await b.click('text=Presentation');
+    await b.sleep(800);
+    for (const [title, file] of [['R1 Word of mouth', 'presentation'], ['Signposts', 'presentation-signposts'], ['Conclusion', 'presentation-conclusion']]) {
+      await presentStep(b, title);
+      await b.sleep(800);
+      await b.shot(join(OUT, `${file}.png`));
+    }
   },
   async 'presentation-pdf'(b) {
-    // The PDF lands in PDF_DIR. Its third page becomes images/presentation-pdf.png:
-    //   pdf-tool to-image $PDF_DIR/agency-growth-burnout.pdf --dpi 165 --pages 3 -o $PDF_DIR/img
-    //   sips -Z 1920 $PDF_DIR/img/page_3.png --out images/presentation-pdf.png
-    await open(b, STUDIO, `/?starter=${STARTER}#/present`);
+    // The PDF lands in PDF_DIR. Its 14th page, the signposts, becomes images/presentation-pdf.png:
+    //   pdf-tool to-image $PDF_DIR/agency-growth-burnout.pdf --dpi 165 --pages 14 -o $PDF_DIR/img
+    //   sips -Z 1920 $PDF_DIR/img/page_14.png --out images/presentation-pdf.png
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    await addForces(b);
+    await addSignposts(b);
+    await b.click('text=Presentation');
+    await b.sleep(800);
     await b.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: PDF_DIR });
     await b.click('[data-present-pdf]');
-    await b.sleep(4000);
+    await b.sleep(8000);
   },
   async 'presentation-full'(b) {
-    await open(b, STUDIO, `/?starter=${STARTER}#/present`);
+    await open(b, STUDIO, `/?starter=${STARTER}#/map`);
+    await b.click('text=Presentation');
+    await b.sleep(800);
     await b.click('[aria-label="Present full screen"]');
     await b.sleep(700);
     await b.key('ArrowRight');
