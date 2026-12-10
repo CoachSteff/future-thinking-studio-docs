@@ -53,6 +53,11 @@ Everything in this guide works in both editions unless a page says it is for the
 10. [Settings](en/guide/10-settings.md)
 11. [The assistant (hosted edition, members)](en/guide/11-assistant.md)
 
+**The method**
+
+- [Scenario thinking](en/guide/scenario-thinking.md): the method behind the studio, from driving forces to
+  signposts, with its sources
+
 **Reference**
 
 - [Glossary](en/guide/glossary.md): the systems thinking terms of the studio, in English, Dutch and French

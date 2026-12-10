@@ -92,4 +92,4 @@ do something". -->
 
 ---
 
-Previous: [Settings](10-settings.md) · Next: [Glossary](glossary.md)
+Previous: [Settings](10-settings.md) · Next: [Scenario thinking](scenario-thinking.md)

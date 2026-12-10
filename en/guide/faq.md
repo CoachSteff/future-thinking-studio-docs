@@ -71,8 +71,9 @@ variable is meant to be set from outside the system, so a loop through one usual
 *Endogenous*.
 
 **Nothing moves when I press Simulate.**
-A model with every variable at 50, as today, is at rest: no cause pushes anything. Set a policy variable above or
-below 50, or give a variable a pulse during the run, and the loops start to work.
+A model with every variable at 50, as today, is at rest: no cause pushes anything. **Push** in the run controls
+lights up: press its **Up** or **Down** arrow, set a policy variable above or below 50, or give a variable a pulse
+during the run, and the loops start to work. See [Give it a push](04-simulate.md#give-it-a-push).
 
 **My reinforcing loop does not grow.**
 A loop of plain variables (levels) grows as soon as something pushes it away from 50, as today; see the question
