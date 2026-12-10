@@ -43,8 +43,11 @@ typed behind ƒx on a link is exact and never stretches.
 
 ## Variables
 
-A **variable** is a quantity that can rise or fall: *workload*, *customer trust*, *cash cushion*. Avoid actions or
-events such as *sell more*; name what changes instead.
+A **variable** is a quantity that can go up or down: *workload*, *customer trust*, *cash cushion*. Test a name by
+putting "an increase in" in front of it. *An increase in client budgets* makes sense, so client budgets is a
+variable. *An increase in the merger* does not: a merger is an event. Events belong in a scenario's story or in its
+[signposts](06-scenarios.md#signposts), not on the canvas; name what the event changes instead. The side panel
+shows this test whenever a variable is selected.
 
 **Add a variable** by double-clicking an empty spot on the canvas, or with **Variable** in the toolbar. It
 appears as *New variable* and is selected straight away, so you can type its name in the side panel.
