@@ -19,7 +19,10 @@ the variable type of the right variables to *Exogenous* there (see [Models](03-m
 ![Choose two critical uncertainties: a horizontal and a vertical axis, each a list of the model's exogenous variables, and the button Create the scenario matrix.](../../images/scenarios-setup.png)
 
 1. Choose the exogenous variable for the **horizontal axis** and the one for the **vertical axis**. Pick two that
-   strongly affect your system and are independent of each other.
+   strongly affect your system and are independent of each other. If you placed
+   [driving forces](driving-forces.md#place-a-force-on-the-map) on the map, the variables that came from critical
+   uncertainties are listed first, under **From critical uncertainties**, with the highest impact on top; the other
+   exogenous variables follow under **Other exogenous variables**.
 2. Press **Create the scenario matrix**.
 
 ## The matrix
@@ -31,6 +34,7 @@ The four quadrants **Q1 to Q4** are the four scenarios, each a combination of on
 - the poles it combines, for example *Client budgets: Growing · AI adoption in the market: Slow*;
 - its **name**: click to type a short, memorable name, such as *Artisanal premium*;
 - its **story**: click to write what this future looks like;
+- its **signposts**: the early signs that this future is arriving; see [Signposts](#signposts);
 - at the bottom, once the model has performance indicators and at least one strategy: a small chart and a mark
   for how the performance indicators fare in this scenario under the **first strategy** of the wind tunnel
   (`++` very favourable, `+` favourable, `0` neutral, `−` unfavourable, `−−` very unfavourable). The full comparison
@@ -52,6 +56,26 @@ poles.
 **Delete the scenario matrix** at the bottom of the panel removes the matrix and its names and stories, and brings
 you back to the setup. **Undo** on the Models step brings it back.
 
+### Signposts
+
+How will you know which future is arriving? Each scenario card has a **Signposts** section for the signs to watch
+for: observable events that would tell you this scenario is unfolding, such as *Clients postpone campaign decisions
+to the next quarter*. A card holds up to five.
+
+![The scenario matrix with signposts. Q1 Artisanal premium has two: Clients pay extra for work labelled as made by people, with No variable, and AI adoption stalls, tied to AI adoption in the market falling below 35. Q2 AI-powered growth has three, one of them, Client budgets keep rising, tied to Client budgets rising above 70. Each card ends with Add a signpost.](../../images/scenarios-signposts.png)
+
+1. Press **Add a signpost** on a card and type the event.
+2. Optionally, tie it to a variable of the model: choose it in the list that reads **No variable**. Two more fields
+   appear: the **Direction**, **rising above** or **falling below**, and the threshold, a number on the variable's
+   index from 0 to 100 or in its unit. The studio fills in three quarters of the scale to start with. A tied signpost
+   reads as a sentence, such as *Client budgets rising above 70*; a signpost with only a variable shows that
+   sentence as its text.
+3. The **×** beside a signpost removes it.
+
+Once a card has five, the button reads *At most 5 signposts per scenario*. Signposts show on the card, in the
+enlarged view of the scenario, and on the **Signposts** slide of the [Presentation](08-presentation.md#the-slides) and
+its PDF.
+
 ### Help at the foot of the panel
 
 At the foot of the side panel sits a help box. It explains the axis or the scenario you last clicked or focused,
@@ -62,6 +86,8 @@ and the step itself when you have clicked neither.
 - Write the stories before you look at the wind tunnel. A scenario is a coherent story about the outside world,
   not a convenient backdrop for your favourite strategy.
 - Choose names that people will remember and use in conversation.
+- Give every scenario at least one signpost that someone could actually notice next month. Signposts turn four
+  stories into a watch list the group can keep using after the workshop.
 - The two uncertainties should be independent: if one more or less determines the other, the four quadrants
   collapse into two.
 

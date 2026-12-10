@@ -35,24 +35,73 @@ While it runs:
   scale, so you can read the state of the whole system on the canvas at a glance. The cards update their values as
   the ring and the bars grow and shrink.
 - The **behaviour-over-time chart** draws a line for every variable ticked *Show in the behaviour-over-time
-  graph*, with its current value at the end of the line. The **full screen** button beside its title opens the
-  same chart over the whole screen, with the same lines, legend and hover values; `Esc` or the close button
-  brings you back exactly where you were.
-- The clock at the top right counts the time steps, for example *Month 29 of 36*.
+  graph*, with its current value at the end of the line.
+- The **time reading** in the run controls says where the run is, in the model's own time unit, for example
+  *Month 27 of 36*, or *Week 8 of 26* in a model that counts in weeks.
 
-The controls in the panel:
+## The run controls
+
+![The simulation panel paused at month 27 of 36. Its top row holds the close button, the title Behaviour over time, the range buttons Automatic, Zoomed and Full, the No limits and Expected curve boxes, and at the top right the Run button with two icons beside it, Enlarge the chart and Start over. The row below holds the pulse hint, Push with a variable list and up and down arrows, Test a disturbance, the time reading Month 27 of 36 and the speed 1×.](../../images/simulate-controls.png)
+
+The top row of the panel holds the title and the switches for the chart; at its **top right** sit **Run**, and the
+two icons **Enlarge the chart** and **Start over**. The row below holds what you do to the run.
 
 | Control | What it does |
 |---|---|
-| **Run / Pause** | Plays or pauses the run. The space bar does the same while the panel is open. |
-| **1× / 2×** | The speed. |
-| ↺ **Start over** | Back to the start of the time horizon. |
-| **Automatic / Zoomed / Full** | The range of the vertical axis; see [Chart ranges](#chart-ranges). |
-| **No limits** | A switch beside the chart; see [No limits](#no-limits). |
 | ⌄ **Close the simulation** | Folds the panel away. |
+| **Automatic / Zoomed / Full** | The range of the vertical axis; see [Chart ranges](#chart-ranges). |
+| **No limits** | Lets every variable run past its limits; see [No limits](#no-limits). |
+| **Expected curve** | Draws the textbook curve of the recognised archetype as a dotted line; see [Reading a simulation](reading-a-simulation.md). |
+| **Run / Pause** | Plays or pauses the run. The space bar does the same while the panel is open. |
+| ⤢ **Enlarge the chart** | Opens the chart large; see [The enlarged chart](#the-enlarged-chart). |
+| ↺ **Start over** | Back to the start of the time horizon. |
+| **Push** | Pushes one variable up or down now; see [Give it a push](#give-it-a-push). |
+| **Test a disturbance** | Gives one variable a clean step at a moment you choose; see [the disturbance test](reading-a-simulation.md#the-disturbance-test). |
+| **1× / 2×** | The speed. |
+
+On a narrow screen the top row wraps, but Run and the two icons stay together at its right.
 
 You can keep editing while the panel is open: change a link or a starting value and the run follows your
 model as it is now.
+
+## The enlarged chart
+
+**Enlarge the chart**, the first icon beside **Run**, opens the same chart over the whole window, with the same
+lines, legend and hover values. Its header shows the same time reading as the panel, such as *Month 27 of 36*, and
+the time axis is labelled with its unit, such as *Time (months)*. **Back**, or `Esc`, brings you back exactly where
+you were.
+
+![The enlarged chart: Behaviour over time with Month 27 of 36 and a Back button in its header, the lines for Team workload, Active clients and Service quality, the dotted expected curve, a time axis from 0 to 36 labelled Time (months), and the loop dominance strip under it.](../../images/simulate-enlarged.png)
+
+## Give it a push
+
+**Push** is always in the run controls: a list with **Which variable** and two arrows, **Up** and **Down**. One click
+pushes that variable by 10 points on its index (or a tenth of its scale) at the current moment, and the run plays on
+from there, so you see what the loops do with the push. Your model itself stays as it is, and **Start over** clears
+the push.
+
+When every variable sits at 50, as today, nothing pushes anything and the lines stay flat. Push then lights up and
+one line under the controls says *Nothing moves. Push a variable up or down to set a loop going.* Its **×** hides
+that tip for this model.
+
+### A loop at rest
+
+Sometimes the run moves, but one feedback loop does not: its variables stay where they started while the rest of
+the model changes. The studio points at it:
+
+- one line under the run controls says, for example, *Loop R2 does not move in this run. Give one of its variables a
+  push to see it act.*, with the loop's code in a dashed chip in front;
+- the loop's marker on the canvas gets a **dashed ring**;
+- **Push** is outlined and already set to one of the loop's variables.
+
+Click the chip (**Show loop R2 on the map**) to select the loop and read about it in the side panel; **×** (**Hide
+this tip**) hides the line. Press an arrow on **Push** to set the loop going; the list keeps that variable once
+the loop moves.
+
+A loop at rest is not an error. A balancing loop that already sits at its goal has nothing to correct, and a loop
+that nothing outside it touches only moves once something pushes it.
+
+![The agency starter with a new loop R2 of Team morale and Peer support, both As today, at the bottom of the canvas. Its marker has a dashed ring. Under the run controls a line reads Loop R2 does not move in this run. Give one of its variables a push to see it act, and Push is outlined, set to Team morale.](../../images/simulate-resting.png)
 
 ## Apply a pulse
 
@@ -110,6 +159,17 @@ would go if nothing stopped it. Choose **Full** as well, so the lines can show i
 
 The switch only changes the run you are watching. It is not saved in the model and it is off again in a new
 session, so the model itself behaves as before.
+
+While No limits is on, the studio says in words where a reading goes past a limit:
+
+- **On the card**, the bar makes way for the real value with an arrow and a short phrase, such as *155* and *over
+  100 max*. Hover over it for the full sentence.
+- **In the chart**, a line at its top left names each variable beyond its limit, such as *Customers: 155 · above
+  100 maximum*, or *below* and *minimum* for a value under its floor.
+
+A value that comes back within its limits loses its cue, and so does every variable when you switch No limits off.
+
+![Your first model pushed up with No limits and Full on, at month 24 of 24: the Customers card reads 155, over 100 max, and Word of mouth 187, over 100 max; at the top of the chart two lines read Word of mouth: 187 · above 100 maximum and Customers: 155 · above 100 maximum.](../../images/simulate-limit-cues.png)
 
 ## The loop dominance strip
 

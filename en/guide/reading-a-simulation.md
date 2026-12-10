@@ -36,22 +36,25 @@ sits from 50, so a cause at 50 pushes nothing. A diagram in which every variable
 **equilibrium**: nothing pushes anything, and every line stays flat, however many loops it has. That is not a fault
 of the model. A real system at rest also stays at rest until something disturbs it.
 
-![A fresh diagram, Population and Births in one reinforcing loop R1, both at As today. The simulation runs, but every line stays flat at 50, and a notice over the chart reads Nothing moves. Everything is in balance; change a starting value or a lever, or test a disturbance. A new variable starts at 50, as today, where it pushes nothing. Until something leaves that balance, every line stays flat. A Test a disturbance button sits beside the notice.](../../images/reading-at-rest.png)
+![A fresh diagram, Population and Births in one reinforcing loop R1, both at As today. The simulation runs, but the line stays flat at 50. Push is lit up in the run controls, set to Population, and one line under them reads Nothing moves. Push a variable up or down to set a loop going.](../../images/reading-at-rest.png)
 
-When no variable moves more than half a point during a run, the studio says so over the chart, with the
-**Nothing moves** notice. All fifteen reference diagrams in this chapter stay exactly at 50 when nothing disturbs
-them. There are three ways to set a diagram going:
+When no variable moves more than half a point during a run, the studio lights up **Push** in the run controls and
+says so in one line under them: *Nothing moves. Push a variable up or down to set a loop going.* All fifteen
+reference diagrams in this chapter stay exactly at 50 when nothing disturbs them. There are four ways to set a
+diagram going:
 
 - **Change a starting value.** A variable that starts above or below 50 pushes its effects from the first moment.
 - **Set a lever.** A policy variable at 80 sits 30 above 50 and pushes every effect from the start. A plain
   variable fed by it through one arrow of normal strength sits at 89 straight away: 50 plus 130 % of 30.
+- **Push** a variable **Up** or **Down** in the run controls: it moves 10 points at once and the run plays on from
+  there. See [Give it a push](04-simulate.md#give-it-a-push).
 - **Test a disturbance**, below. This changes the run only, never the model, which makes it the cleanest way to
   see what the structure does.
 
 ## The disturbance test
 
 **Test a disturbance** gives one variable a sudden step at a moment you choose, then plays the run from the start.
-It sits in the simulation panel, and in the **Nothing moves** notice.
+It sits in the run controls of the simulation panel.
 
 ![Population selected, its side panel showing Kind: Level, which follows where its causes push it at once. The disturbance test is open under the chart: Give one variable a sudden step and watch how the loops respond. Your model itself does not change. The fields read Variable: Population, Step: 10, At month: 1, with a Run the test button.](../../images/reading-disturbance.png)
 
@@ -110,7 +113,7 @@ flat. That flat stretch is not the system finding a balance: it is the edge of t
 **limit marker**: a circle with an arrow up or down where the line reaches the limit, and a dotted line along it.
 Hover over the marker, or tap it, to read what it means.
 
-![Exponential growth on the full-screen chart: Population jumps from 50 to 60 at month 1, then grows faster and faster until it reaches High just before month 5. A limit marker sits there, and its note reads Population: held at its limit of 100 from month 4.9. The line flattens here because of that limit, not because of a balancing loop. The dominance strip shows R1 until the line is held.](../../images/reading-limit-marker.png)
+![Exponential growth on the enlarged chart: Population jumps from 50 to 60 at month 1, then grows faster and faster until it reaches High just before month 5. A limit marker sits there, and its note reads Population: held at its limit of 100 from month 4.9. The line flattens here because of that limit, not because of a balancing loop. The dominance strip shows R1 until the line is held.](../../images/reading-limit-marker.png)
 
 The marker appears when a variable sits at its minimum or maximum, or closes in on it to within 1 % of its range
 until the run ends. It applies to every variable with causes, also to a variable with a unit and a maximum or
@@ -154,7 +157,7 @@ After **Slow down time** the run starts over with the same disturbance, and the 
 most of the chart. The exponential growth diagram runs 6.5 times slower: Births reaches 100 around month 22 instead
 of month 4, and Population around month 26.
 
-![The same diagram after Slow down time, on the full-screen chart. Population jumps from 50 to 60 at month 1 and then curves upwards, slowly at first and ever more steeply, until it reaches High around month 26, where a limit marker sits. R1 dominates until then.](../../images/reading-pace-slowed.png)
+![The same diagram after Slow down time, on the enlarged chart. Population jumps from 50 to 60 at month 1 and then curves upwards, slowly at first and ever more steeply, until it reaches High around month 26, where a limit marker sits. R1 dominates until then.](../../images/reading-pace-slowed.png)
 
 Under the chart a line then says how much slower time runs, *Time runs 6.5× slower in this model, so the loop has
 room to show its curve.*, with **Normal speed** beside it to go back. The pace is part of the model: it is saved,

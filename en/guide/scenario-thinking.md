@@ -64,8 +64,8 @@ you cannot steer. What you can steer is your strategy, and that comes later, in 
 **In the studio:** the **Driving forces** step, before Models in the sidebar, is where you collect these forces.
 You give each one a STEEP sector, a kind (see the next section) and an impact on your question from 1 to 5, and
 the radar shows where they cluster and which weigh most. **Place on map** turns a force into an
-[exogenous variable](03-models.md#variable-type) on the Models step. Open the step in the studio at
-[futurethinkingstudio.coachsteff.live/#/forces](https://futurethinkingstudio.coachsteff.live/#/forces).
+[exogenous variable](03-models.md#variable-type) on the Models step. See [Driving forces](driving-forces.md) for how
+the step works.
 
 ## Predetermined elements and critical uncertainties
 
@@ -187,8 +187,8 @@ These are the traps the sources above warn about most, with the place in the stu
 | Pitfall | Why it hurts | Where to catch it |
 |---|---|---|
 | Treating a scenario as a forecast | A scenario prepares you; it does not predict (Wilkinson & Kupers, 2013). | [Scenarios](06-scenarios.md): write the stories as *could*, not *will*. |
-| Clinging to the official future | The business-as-usual view of the future tends to be optimistic and blind to the unexpected (Wilkinson & Kupers, 2013). | [Driving forces](https://futurethinkingstudio.coachsteff.live/#/forces): look for the forces that would break it. |
-| A trend on an axis | A predetermined element belongs in every scenario, so as an axis it gives four versions of one future (Schoemaker, 1995). | [Driving forces](https://futurethinkingstudio.coachsteff.live/#/forces): mark it *Predetermined element*. |
+| Clinging to the official future | The business-as-usual view of the future tends to be optimistic and blind to the unexpected (Wilkinson & Kupers, 2013). | [Driving forces](driving-forces.md): look for the forces that would break it. |
+| A trend on an axis | A predetermined element belongs in every scenario, so as an axis it gives four versions of one future (Schoemaker, 1995). | [Driving forces](driving-forces.md#add-a-force): mark it *Predetermined element*. |
 | Your own decision on an axis | Axes belong to the contextual environment you cannot steer; your choices are strategy (van der Heijden, 1996). | [Wind tunnel](07-wind-tunnel.md): make it a policy variable and a strategy instead. |
 | Two axes that depend on each other | If one more or less decides the other, the four quadrants collapse into two. | [Scenarios](06-scenarios.md): pick independent critical uncertainties. |
 | A middle, favourite, good or bad scenario | People pick it as the expected future, and the set turns back into a forecast (Wilkinson & Kupers, 2013; van der Heijden, 1997). | [Scenarios](06-scenarios.md): four equally plausible quadrants, each with its own opportunities and threats. |
@@ -199,7 +199,7 @@ These are the traps the sources above warn about most, with the place in the stu
 
 | Part of the method | Studio step | In this guide |
 |---|---|---|
-| Driving forces, predetermined elements, critical uncertainties | Driving forces | [Open the step](https://futurethinkingstudio.coachsteff.live/#/forces) |
+| Driving forces, predetermined elements, critical uncertainties | Driving forces | [Driving forces](driving-forces.md) |
 | Structure: variables, causal links, feedback loops | Models | [Models](03-models.md), [Feedback loops](05-feedback-loops.md) |
 | Patterns: behaviour over time | Models, simulation panel | [Simulate](04-simulate.md), [Reading a simulation](reading-a-simulation.md) |
 | The scenario set and its signposts | Scenarios | [Scenarios](06-scenarios.md) |

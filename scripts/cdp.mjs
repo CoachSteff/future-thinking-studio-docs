@@ -7,12 +7,14 @@ import { join } from 'node:path';
 
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Set CHROME_PORT when this Chrome does not write DevToolsActivePort (newer headless builds) or to keep off a port in use.
+const PORT = process.env.CHROME_PORT ?? '0';
 
 export async function launch({ width = 1280, height = 800, scale = 1.5 } = {}) {
   const profile = mkdtempSync(join(tmpdir(), 'fts-shots-'));
   const proc = spawn(CHROME, [
     '--headless=new',
-    '--remote-debugging-port=0',
+    `--remote-debugging-port=${PORT}`,
     `--user-data-dir=${profile}`,
     '--no-first-run',
     '--no-default-browser-check',
@@ -23,9 +25,17 @@ export async function launch({ width = 1280, height = 800, scale = 1.5 } = {}) {
     'about:blank',
   ], { stdio: 'ignore' });
 
-  const portFile = join(profile, 'DevToolsActivePort');
-  for (let i = 0; i < 100 && !existsSync(portFile); i++) await sleep(100);
-  const port = readFileSync(portFile, 'utf8').split('\n')[0];
+  let port = PORT;
+  if (port === '0') {
+    const portFile = join(profile, 'DevToolsActivePort');
+    for (let i = 0; i < 100 && !existsSync(portFile); i++) await sleep(100);
+    port = readFileSync(portFile, 'utf8').split('\n')[0];
+  } else {
+    for (let i = 0; i < 100; i++) {
+      if (await fetch(`http://127.0.0.1:${port}/json/version`).then((r) => r.ok, () => false)) break;
+      await sleep(100);
+    }
+  }
   const targets = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
   const page = targets.find((t) => t.type === 'page');
 
