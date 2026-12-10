@@ -45,6 +45,7 @@ export default defineConfig({
           guide('11-assistant', 'The assistant'),
         ],
       },
+      { text: 'The method', items: [guide('scenario-thinking', 'Scenario thinking')] },
       { text: 'Reference', items: [guide('glossary', 'Glossary'), guide('faq', 'FAQ and troubleshooting')] },
       { text: 'Running it yourself', items: [{ text: 'Installation guide', link: '/en/installation' }] },
       { text: 'About the guide', items: [{ text: 'Contributing', link: '/CONTRIBUTING' }, { text: 'Licence (CC BY-SA 4.0)', link: '/LICENSE' }] },
