@@ -175,19 +175,28 @@ and o. They describe the direction of change, never whether an effect is good or
 
 | English | Dutch (NL) | French (FR) |
 |---|---|---|
+| Contextual environment | Contextuele omgeving | Environnement contextuel |
 | Critical uncertainty | Kritieke onzekerheid | Incertitude critique |
+| Driving force | Drijvende kracht | Force motrice |
 | Focal question | Onderzoeksvraag | Question de recherche |
 | Forecasting | Prognostiek | Prévision |
 | Performance indicator | Prestatie-indicator | Indicateur de performance |
 | Plausible future | Plausibele toekomst | Futur plausible |
+| Predetermined element | Vaststaand gegeven | Élément prédéterminé |
 | Robust strategy | Robuuste strategie | Stratégie robuste |
 | Scenario | Scenario | Scénario |
 | Scenario matrix | Scenariomatrix | Matrice de scénarios |
 | Scenario thinking | Scenariodenken | Méthode des scénarios |
+| Signpost | Vroeg signaal | Signal précurseur |
 | Strategic foresight | Strategische toekomstverkenning | Prospective stratégique |
+| Transactional environment | Transactionele omgeving | Environnement transactionnel |
 | Wind tunnelling | Windtunnelen | Test en soufflerie |
 
+**Contextual environment**: The wider world around an organisation and the parties it deals with, such as demography, technology or regulation, which it cannot influence; the ground scenarios are built on. Kees van der Heijden sets it against the transactional environment. The studio does not use the term in its interface, so the Dutch and French names here are the guide's own.
+
 **Critical uncertainty**: An external driving force that combines high potential impact on the system with high uncertainty about its future direction, making it suitable as an axis of a scenario matrix.
+
+**Driving force**: An underlying social, technological, economic, ecological, political or value-based force in the wider environment that shapes how a system and its scenarios unfold. In the studio, driving forces are collected on the Driving forces step, each with a STEEP sector, a kind and an impact.
 
 **Focal question**: The specific strategic or systemic question that anchors a modelling or scenario exercise, determining the system boundary, time horizon and relevant uncertainties.
 
@@ -197,6 +206,8 @@ and o. They describe the direction of change, never whether an effect is good or
 
 **Plausible future**: A future state that could credibly happen given current understanding of physical, social and systemic mechanisms, without assigning it a single probability.
 
+**Predetermined element**: A trend, demographic pipeline or structural constraint already set in motion whose unfolding over the time horizon is highly predictable across all plausible scenarios. It appears in every scenario, so it never makes a good axis of a scenario matrix.
+
 **Robust strategy**: A strategy that performs acceptably well across all plausible scenarios rather than being narrowly optimised for a single predicted future.
 
 **Scenario**: An internally consistent, plausible narrative of how the external environment might evolve over a chosen time horizon, constructed to test decisions rather than to predict a single outcome.
@@ -205,10 +216,14 @@ and o. They describe the direction of change, never whether an effect is good or
 
 **Scenario thinking**: A structured strategic practice of exploring multiple plausible futures to challenge assumptions, illuminate risks and opportunities, and design robust decisions under deep uncertainty.
 
+**Signpost**: An observable event or threshold, monitored over time, that shows early which scenario is starting to unfold, in time to adapt the strategy. The studio's interface calls them *Signposts* in English, *Vroege signalen* in Dutch and *Signaux précurseurs* in French.
+
 **Strategic foresight**: An organisational discipline of systematically scanning, interpreting and anticipating medium- to long-term change to inform present strategy, innovation and policy.
+
+**Transactional environment**: The part of an organisation's environment it deals with directly and can influence through its own actions: customers, suppliers, competitors and partners. Set against the contextual environment (van der Heijden); the Dutch and French names are the guide's own.
 
 **Wind tunnelling**: The process of stress-testing candidate strategies across every scenario in a scenario matrix to see where each strategy succeeds, fails or requires adaptation.
 
 ---
 
-Previous: [The assistant](11-assistant.md) · Next: [FAQ and troubleshooting](faq.md)
+Previous: [Scenario thinking](scenario-thinking.md) · Next: [FAQ and troubleshooting](faq.md)
