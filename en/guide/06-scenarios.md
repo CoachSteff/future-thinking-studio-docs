@@ -83,13 +83,22 @@ and the step itself when you have clicked neither.
 
 ## Tips for a workshop
 
-- Write the stories before you look at the wind tunnel. A scenario is a coherent story about the outside world,
-  not a convenient backdrop for your favourite strategy.
-- Choose names that people will remember and use in conversation.
-- Give every scenario at least one signpost that someone could actually notice next month. Signposts turn four
-  stories into a watch list the group can keep using after the workshop.
+The help box at the foot of the panel sums up the rules of a good scenario set in a few short lines, for the step
+and for each scenario card. Why they hold is in [The rules of a good scenario set](scenario-thinking.md#the-rules-of-a-good-scenario-set).
+
+- Put outside forces on the axes, ones the group cannot steer. Your own choices belong in the strategies of the
+  [wind tunnel](07-wind-tunnel.md).
 - The two uncertainties should be independent: if one more or less determines the other, the four quadrants
   collapse into two.
+- Treat all four scenarios as equally plausible. Give no probabilities, and push back when the group crowns one
+  the "most likely" future or splits the set into a good and a bad world.
+- Let the name carry the scenario's logic, so that *Artisanal premium* alone tells what drives that world. People
+  should remember it and use it in conversation.
+- Write each story as history, told from the last year of your time horizon: how did the world get here?
+- Write the stories before you look at the wind tunnel. A scenario is a coherent story about the outside world,
+  not a convenient backdrop for your favourite strategy.
+- Give every scenario at least one signpost that someone could actually notice next month. Signposts turn four
+  stories into a watch list the group can keep using after the workshop.
 
 ---
 
