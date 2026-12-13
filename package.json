@@ -1,7 +1,7 @@
 {
   "name": "future-thinking-studio-docs",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "User guide and installation guide for Future Thinking Studio, published as a documentation website.",
   "scripts": {

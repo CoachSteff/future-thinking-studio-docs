@@ -203,7 +203,7 @@ These are the traps the sources above warn about most, with the place in the stu
 | Structure: variables, causal links, feedback loops | Models | [Models](03-models.md), [Feedback loops](05-feedback-loops.md) |
 | Patterns: behaviour over time | Models, simulation panel | [Simulate](04-simulate.md), [Reading a simulation](reading-a-simulation.md) |
 | The scenario set and its signposts | Scenarios | [Scenarios](06-scenarios.md) |
-| Testing strategies | Windtunnel | [Wind tunnel](07-wind-tunnel.md) |
+| Testing strategies | Wind tunnel | [Wind tunnel](07-wind-tunnel.md) |
 | Telling the whole story to a group | Presentation | [Presentation](08-presentation.md) |
 
 The terms on this page, with their Dutch and French names, are in the [glossary](glossary.md#scenario-thinking).

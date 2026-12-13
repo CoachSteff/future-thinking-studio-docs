@@ -8,6 +8,12 @@ Backlog IDs (B-nnn) refer to the Future Thinking Studio backlog.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-13
+
+### Fixed
+
+- The guide calls the fifth step "Wind tunnel", as the studio does since v0.23.5, and the Wind tunnel screenshot is retaken from v0.23.5 (B-152).
+
 ## [1.0.0] - 2026-12-13
 
 ### Added
@@ -18,5 +24,6 @@ Backlog IDs (B-nnn) refer to the Future Thinking Studio backlog.
   with Dutch and French names. First versioned release; earlier history is in
   the git log.
 
-[Unreleased]: https://github.com/CoachSteff/future-thinking-studio-docs/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/CoachSteff/future-thinking-studio-docs/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/CoachSteff/future-thinking-studio-docs/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/CoachSteff/future-thinking-studio-docs/releases/tag/v1.0.0

@@ -19,7 +19,7 @@ only a few slides and a finished one tells the whole story.
 | **Behaviour over time** | The chart of a run, one slide per strategy of the wind tunnel (*Behaviour over time: Push sales*), or one for the model as it is. The text says how the performance indicators change, for example *Over 36 months: Active clients from 30 to 59*. |
 | **Four scenarios** | The scenario matrix, its two axes and the four scenarios with their stories. |
 | **Signposts** | The [signposts](06-scenarios.md#signposts) of each scenario: how will you know which future is arriving? |
-| **Windtunnel** | The [wind tunnel](07-wind-tunnel.md): each strategy's rating in each scenario and its robustness. |
+| **Wind tunnel** | The [wind tunnel](07-wind-tunnel.md): each strategy's rating in each scenario and its robustness. |
 | **Conclusion** | What the model shows, built only from its own loops, driving forces, scenarios and wind tunnel: the loops that drive the behaviour, the critical uncertainties with the highest impact, the four scenarios, and which strategies hold up in every scenario, which are fragile and which are not robust. |
 
 ![The Signposts slide, step 14 of 16: four cards, Artisanal premium, AI-powered growth, Slow squeeze and Automation race, each listing its signposts; a signpost tied to a variable shows the sentence it watches, such as Client budgets rising above 70.](../../images/presentation-signposts.png)

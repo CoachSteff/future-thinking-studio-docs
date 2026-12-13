@@ -35,7 +35,7 @@ From top to bottom:
   - **Driving forces**: the forces from outside the system, on a STEEP radar. See [Driving forces](driving-forces.md).
   - **Models**: the causal loop diagram and the simulation. See [Models](03-models.md) and [Simulate](04-simulate.md).
   - **Scenarios**: a scenario matrix of four futures. See [Scenarios](06-scenarios.md).
-  - **Windtunnel**: test strategies in every scenario. See [Wind tunnel](07-wind-tunnel.md).
+  - **Wind tunnel**: test strategies in every scenario. See [Wind tunnel](07-wind-tunnel.md).
   - **Presentation**: tell the model's whole story to a group, from driving forces to a conclusion. See
     [Presentation](08-presentation.md).
 - **Recent** lists the models you opened or changed last, up to eight. A dot marks the model that is open now.
@@ -79,7 +79,7 @@ selected it explains the step. Click a field in the panel, such as *Stock*, *Pol
 and the help explains that field instead.
 
 The other steps have a help box too: at the foot of the side panel on Scenarios, in a column on the right on
-Windtunnel, and on the page of Projects and Presentation. It explains the item you last clicked, or the step.
+Wind tunnel, and on the page of Projects and Presentation. It explains the item you last clicked, or the step.
 
 On a wide screen, the **Collapse panel** button at the top right of the panel folds it into a narrow strip with a
 vertical label: *Properties*, or the type of the selected item. Click the strip to open the panel again. The
@@ -98,7 +98,7 @@ sheet with its close button, by swiping down on its top edge, by tapping an empt
 2. On **Models**, click a variable such as *Active clients* and read the side panel and its help.
 3. Click the orange **R1** marker on the canvas to read about that feedback loop.
 4. Press **Simulate** under the canvas and watch the behaviour-over-time chart.
-5. Open **Scenarios** and **Windtunnel** to see four futures and three strategies tested in them.
+5. Open **Scenarios** and **Wind tunnel** to see four futures and three strategies tested in them.
 
 ## Your first model
 

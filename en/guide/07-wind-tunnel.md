@@ -16,7 +16,7 @@ it does not turn out unfavourable in any scenario.
 
 A **strategy** is a choice you make yourself: a value for each policy variable.
 
-![The Windtunnel step of the Agency growth and burnout starter: three strategy cards (Current policy, Push sales, Build capacity first) with sliders for Marketing push and Delivery capacity, and below them a table rating each strategy in the four scenarios, with Robustness at the bottom: Fragile, Not robust and Robust. On the right, the help column explaining the wind tunnel.](../../images/windtunnel.png)
+![The Wind tunnel step of the Agency growth and burnout starter: three strategy cards (Current policy, Push sales, Build capacity first) with sliders for Marketing push and Delivery capacity, and below them a table rating each strategy in each scenario, with a small curve per performance indicator (Active clients, Team workload, Service quality, Word of mouth). On the right, the help column explaining the wind tunnel.](../../images/windtunnel.png)
 
 - **+ Strategy** adds a strategy, up to four.
 - Each card has a **name** and a **description** you can type in, and a slider per policy variable, from very low to
