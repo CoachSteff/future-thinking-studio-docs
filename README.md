@@ -1,4 +1,31 @@
-# Future Thinking Studio documentation
+<p align="center">
+  <a href="https://coachsteff.live">
+    <img src="https://raw.githubusercontent.com/CoachSteff/future-thinking-studio-docs/main/public/logo.svg" alt="Future Thinking Studio" width="96">
+  </a>
+</p>
+
+<h1 align="center">Future Thinking Studio documentation</h1>
+
+<p align="center">
+  The user guide for Future Thinking Studio. By Steff Vanhaverbeke, <a href="https://coachsteff.live">CoachSteff.live</a>.
+</p>
+
+<p align="center">
+  <a href="https://github.com/CoachSteff/future-thinking-studio-docs/releases"><img alt="Release" src="https://img.shields.io/github/v/release/CoachSteff/future-thinking-studio-docs?color=00BFFF&label=release"></a>
+  <a href="LICENSE.md"><img alt="Licence: CC BY-SA 4.0" src="https://img.shields.io/badge/licence-CC%20BY--SA%204.0-659E2E"></a>
+  <a href="TRADEMARKS.md"><img alt="Brand: all rights reserved" src="https://img.shields.io/badge/brand-all%20rights%20reserved-393939"></a>
+  <a href="CONTRIBUTING.md"><img alt="Educational example" src="https://img.shields.io/badge/purpose-educational%20example-7E00FF"></a>
+  <a href="CONTRIBUTING.md"><img alt="Contributions: not accepted" src="https://img.shields.io/badge/contributions-not%20accepted-A61C38"></a>
+  <br>
+  <a href="CHANGELOG.md"><img alt="Keep a Changelog" src="https://img.shields.io/badge/changelog-keep%20a%20changelog-393939"></a>
+  <a href="https://semver.org"><img alt="Semantic Versioning" src="https://img.shields.io/badge/semver-2.0.0-393939"></a>
+  <a href="https://vitepress.dev"><img alt="VitePress" src="https://img.shields.io/badge/VitePress-1.6-393939?logo=vitepress&logoColor=white"></a>
+  <a href="https://futurethinkingstudio.coachsteff.live/docs/"><img alt="Read the guide online" src="https://img.shields.io/badge/read-online-00BFFF"></a>
+</p>
+
+> **An example for educational purposes.** This is the real user guide of Future Thinking Studio, published so others
+> can learn from it. Copy it freely and make it your own under its licence; please do not contribute to it. No issues
+> or pull requests, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 The user guide and installation guide for [Future Thinking Studio](https://github.com/CoachSteff/future-thinking-studio),
 a web app for learning systems thinking and scenario thinking. You collect the driving forces around your question, build a causal loop diagram, with stocks and

@@ -1,9 +1,10 @@
 #!/bin/sh
-# Builds the documentation website and uploads it to futurethinkingstudio.coachsteff.live/docs/.
+# Builds the documentation website and uploads it to the web server named in DEPLOY_TARGET
+# (an rsync target such as host:/path/to/docs/).
 # Without --live it only shows what would change (rsync --dry-run).
 set -eu
 cd "$(dirname "$0")/.."
-TARGET='hostinger-web:/var/www/sites/futurethinkingstudio.coachsteff.live/docs/'
+TARGET="${DEPLOY_TARGET:?Set DEPLOY_TARGET to an rsync target, for example host:/path/to/docs/}"
 
 npm run build
 

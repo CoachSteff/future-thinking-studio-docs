@@ -4,7 +4,7 @@
 //   node scripts/screenshots.mjs map-overview    only the shots whose name contains this text
 //
 // Needs the community edition on http://localhost:4110 (or STUDIO_URL) (npm run dev in future-thinking-studio) and, for the
-// member screens, the hosted mock on http://localhost:4120 (npm run dev:mock in future-thinking-studio-hosted).
+// member screens, the hosted mock on http://localhost:4120 (npm run dev:mock in the hosted edition's repository).
 import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
